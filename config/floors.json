@@ -1,0 +1,158 @@
+{
+  "1": {
+    "name": "Residence Hall",
+    "src": "assets/backgrounds/floor-1.jpg",
+    "markers": [
+      [
+        168,
+        448
+      ],
+      [
+        483,
+        448
+      ],
+      [
+        771,
+        448
+      ],
+      [
+        1077,
+        448
+      ],
+      [
+        1382,
+        448
+      ]
+    ]
+  },
+  "2": {
+    "name": "Brick",
+    "src": "assets/backgrounds/floor-2.jpg",
+    "markers": [
+      [
+        169,
+        448
+      ],
+      [
+        483,
+        448
+      ],
+      [
+        772,
+        448
+      ],
+      [
+        1077,
+        448
+      ],
+      [
+        1382,
+        448
+      ]
+    ]
+  },
+  "3": {
+    "name": "Winter",
+    "src": "assets/backgrounds/floor-3.jpg",
+    "markers": [
+      [
+        169,
+        448
+      ],
+      [
+        483,
+        448
+      ],
+      [
+        770,
+        448
+      ],
+      [
+        1077,
+        448
+      ],
+      [
+        1382,
+        448
+      ]
+    ]
+  },
+  "4": {
+    "name": "Special Interest Housing",
+    "src": "assets/backgrounds/floor-4.jpg",
+    "markers": [
+      [
+        167,
+        448
+      ],
+      [
+        482,
+        448
+      ],
+      [
+        772,
+        448
+      ],
+      [
+        1076,
+        448
+      ],
+      [
+        1383,
+        448
+      ]
+    ]
+  },
+  "5": {
+    "name": "After Hours",
+    "src": "assets/backgrounds/floor-5.jpg",
+    "markers": [
+      [
+        167,
+        448
+      ],
+      [
+        483,
+        448
+      ],
+      [
+        772,
+        448
+      ],
+      [
+        1077,
+        448
+      ],
+      [
+        1383,
+        448
+      ]
+    ]
+  },
+  "A": {
+    "name": "Tunnels",
+    "src": "assets/backgrounds/floor-a.svg",
+    "markers": [
+      [
+        168,
+        448
+      ],
+      [
+        484,
+        448
+      ],
+      [
+        768,
+        448
+      ],
+      [
+        1076,
+        448
+      ],
+      [
+        1384,
+        448
+      ]
+    ]
+  }
+}

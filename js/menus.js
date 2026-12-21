@@ -1,0 +1,35 @@
+import {stats,label,floors,accessible,version} from './model.js'
+import {slots,broken} from './storage.js'
+import {esc,button,back,panel,packControls,fullscreen} from './ui.js'
+export const title=()=>`<section class="title"><small>Center for Residence Life &nbsp; / &nbsp; RIT</small>
+ <h1><img src="assets/ui/hottt.svg" alt="HOTTT">Hands On Training Tabletop</h1>
+ <div>${button('start','▶ Start','gold')}<p>Press Enter to Start</p></div>
+ <img class="tiger" src="assets/sprites/ritchie/31_wave_front_variant3_01.png" alt="RITchie">
+ <span>v${version}</span></section>`
+export function files(){
+ return panel('File Select','<div class="grid slots">'+Array.from({length:4},(_,i)=>{
+  const s=slots[i],t=s&&stats(s),highest=s&&floors.slice(0,5).filter(f=>accessible(s,f)).pop()
+  return button('slot',`<img alt="" src="assets/ui/icon-${i}.svg"><small>Slot 0${i+1} / ${broken.has(i)?'Unreadable':s?.lastPlayed?'Continue':'New Game'}</small>
+  <b>${s?esc(s.name):broken.has(i)?'Recovery':'Empty file'}</b>
+  <span>Last played · ${s?.lastPlayed?new Date(s.lastPlayed).toLocaleDateString():'—'}</span>
+  <span>Floor ${highest||1} open · ${t?.r||0} scenarios · ${t?.p||0} puzzles</span>
+  <progress value="${t?.percent||0}" max="100"></progress> ${t?.percent||0}%`,'slot '+(s?'used':''),i)
+ }).join('')+'</div><nav>'+button('pick','Import Save')+back+'</nav>')
+}
+export function menu(s,i,paused){
+ const controls=paused?button('resume','Resume','gold')+button('options','Options')+button('manage','Scenario Management')+button('export','Export Save')+button('help','View Instructions')+fullscreen()+button('files','Return to File Select'):
+ button('play',s.lastPlayed?'Continue':'Play','gold')+button('options','Options')+button('manage','Scenario Management')+packControls+button('import','Import Save')+button('export','Export Save')+button('rename','Rename File')+button('reset','Reset File')+back
+ return panel(esc(s.name),'<div class="grid">'+controls+'</div>',(paused?'Session Menu':'Slot 0'+(i+1))+' / '+stats(s).percent+'% complete')
+}
+export function elevator(s){
+ return '<div class="lift">'+['5','4','3','2','1','A'].map(f=>{
+  const t=stats(s,f),here=f===s.floor,open=accessible(s,f)
+  return button('travel',`<span>${open?f==='A'?'🧩':'◆':'🔒'} ${label(f)}</span><span>${here?'Here':open?'Open':'Locked'} · ${t.n}/${t.total} ${t.full?'✓':''}</span>`,here?'gold':open?'':'locked',f)
+ }).join('')+'</div><p id="locked" role="status"></p>'
+}
+export const helpText='<p>Select a door or machine to move. Select it again to enter. Choose the elevator to change floors. A Level is open from the start.</p><p>Act out the activity together. The facilitator chooses Complete to open the debrief. Checked rooms remain available for review.</p><p>Use arrows or Tab to focus, Enter to select, Esc for Back or Menu, and F for fullscreen.</p>'
+export function notice(s,k){
+ const t=stats(s),full=k==='full'
+ if(!full&&k!=='milestone')return [label(k)+' Unlocked!','<p>The elevator can now take you to '+label(k)+'.</p>',button('ack','Continue','gold')]
+ return [full?'100% Complete!':'Training Milestone Reached!',`<p>${full?'Congratulations! You’ve completed every available activity.':'You’ve reached the Floor 5 goal. Keep exploring or finish here.'}</p><p>${t.r} scenarios · ${t.p} puzzles · ${t.total-t.n} remaining</p>${full?'<div class="grid">'+floors.map(f=>label(f)+' · '+stats(s,f).n+'/'+stats(s,f).total).map(x=>'<b>'+x+'</b>').join('')+'</div>':''}`,button('ack','Continue Exploring','gold')+button('end','Return to File Menu')+(full?button('export','Export Save'):'')]
+}

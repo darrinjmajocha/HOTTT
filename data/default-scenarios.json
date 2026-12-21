@@ -1,0 +1,518 @@
+[
+  {
+    "id": "sample-1-1",
+    "floor": "1",
+    "order": 1,
+    "title": "Sample \u00b7 The first hello",
+    "summary": "A new resident arrives after everyone has met.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      }
+    ],
+    "description": "Jordan walks into a lounge where everyone is laughing about a welcome event they missed. They turn to leave. Start a conversation without putting them on the spot.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "What gave Jordan a choice about joining in?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-1-2",
+    "floor": "1",
+    "order": 2,
+    "title": "Sample \u00b7 Lights out",
+    "summary": "Two roommates keep different hours.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Roommate"
+      }
+    ],
+    "description": "One roommate studies under a bright lamp after midnight. The other has early labs. Each thinks the other already agreed to their schedule. Help them compare expectations.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "Which detail changed your understanding of the disagreement?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-1-3",
+    "floor": "1",
+    "order": 3,
+    "title": "Sample \u00b7 The empty chair",
+    "summary": "A resident wants company at dinner.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      }
+    ],
+    "description": "Sam tells the RA they have been eating alone and would like to meet people, but large groups are tiring. Explore what a comfortable invitation might look like.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "How did you check what kind of connection Sam wanted?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-1-4",
+    "floor": "1",
+    "order": 4,
+    "title": "Sample \u00b7 Lost in the laundry",
+    "summary": "Someone moved a load of clothes.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Neighbor or teammate"
+      }
+    ],
+    "description": "Alex returns to find clean clothes in a basket. Another resident needed the washer and moved them. Help both explain what happened.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "Which words separated observations from assumptions?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-2-1",
+    "floor": "2",
+    "order": 1,
+    "title": "Sample \u00b7 The shared shelf",
+    "summary": "Roommates disagree about shared food.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Roommate"
+      }
+    ],
+    "description": "A carton marked with a name disappears. One roommate thought breakfast supplies were shared. Invite the roommates to draft their own shelf labels.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "How did each person define sharing?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-2-2",
+    "floor": "2",
+    "order": 2,
+    "title": "Sample \u00b7 Practice time",
+    "summary": "Music rehearsals overlap with studying.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Neighbor or teammate"
+      }
+    ],
+    "description": "A guitarist and a neighbor both use the hour before dinner to focus. Help them describe the impact and brainstorm alternatives.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "What made a proposed compromise specific?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-2-3",
+    "floor": "2",
+    "order": 3,
+    "title": "Sample \u00b7 Group chat gap",
+    "summary": "Plans keep changing in a private chat.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      }
+    ],
+    "description": "A resident keeps missing informal floor gatherings because details move to a chat they do not use. Ask how they would like to receive updates.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "Who else might miss the same information?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-2-4",
+    "floor": "2",
+    "order": 4,
+    "title": "Sample \u00b7 The borrowed mug",
+    "summary": "A favorite mug comes back chipped.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Roommate"
+      }
+    ],
+    "description": "A resident wants an apology. Their roommate says it was chipped before they borrowed it. Explore what repair might mean to each person.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "What could the roommates agree on despite different memories?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-3-1",
+    "floor": "3",
+    "order": 1,
+    "title": "Sample \u00b7 Snow day plans",
+    "summary": "A planned outing loses its appeal.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Neighbor or teammate"
+      }
+    ],
+    "description": "Half the group wants to stay in for board games. One organizer has spent hours planning an outdoor photo walk and feels dismissed. Facilitate a short planning conversation.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "How did you recognize the work already done?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-3-2",
+    "floor": "3",
+    "order": 2,
+    "title": "Sample \u00b7 Winter blues and routines",
+    "summary": "A resident misses familiar activities.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      }
+    ],
+    "description": "Taylor says afternoons feel long since their usual outdoor games stopped. Listen and ask about small activities they would enjoy sharing with others.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "Which question led to a concrete idea?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-3-3",
+    "floor": "3",
+    "order": 3,
+    "title": "Sample \u00b7 A crowded entryway",
+    "summary": "Wet boots fill a shared space.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Roommate"
+      }
+    ],
+    "description": "One roommate wants space to dry boots while the other wants a clear entry. Invite each to describe the room from their perspective and sketch a possible layout.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "What did a sketch reveal that words missed?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-3-4",
+    "floor": "3",
+    "order": 4,
+    "title": "Sample \u00b7 Video calls home",
+    "summary": "Calls across time zones disrupt rest.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Roommate"
+      }
+    ],
+    "description": "A roommate calls family early each morning. The other has been losing sleep. Both value privacy. Help them identify the limits on their schedules.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "Which needs did the first solution overlook?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-4-1",
+    "floor": "4",
+    "order": 1,
+    "title": "Sample \u00b7 New to the club",
+    "summary": "A beginner feels left behind.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      }
+    ],
+    "description": "A project group uses technical shorthand throughout a meeting. A newcomer asks the RA whether beginners are welcome. Discuss ways to invite questions.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "How could the group make its next meeting easier to follow?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-4-2",
+    "floor": "4",
+    "order": 2,
+    "title": "Sample \u00b7 Whose mural?",
+    "summary": "A hallway art project sparks disagreement.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Neighbor or teammate"
+      }
+    ],
+    "description": "Two residents each drafted a design. One wants a vote immediately and the other wants time to combine ideas. Facilitate a conversation about choosing a process.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "Whose input is still missing?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-4-3",
+    "floor": "4",
+    "order": 3,
+    "title": "Sample \u00b7 The invisible organizer",
+    "summary": "One resident does all the setup.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Neighbor or teammate"
+      }
+    ],
+    "description": "An organizer says they are tired of setting up every event alone. A teammate says they never know what needs doing. Help them divide the next event into tasks.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "What would make the division of work visible?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-4-4",
+    "floor": "4",
+    "order": 4,
+    "title": "Sample \u00b7 Showcase access",
+    "summary": "A presentation relies on spoken instructions.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Neighbor or teammate"
+      }
+    ],
+    "description": "A resident wants written steps for a hands-on demonstration. The presenter worries about preparation time. Explore formats together with both participants.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "How did the resident shape the proposed solution?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-5-1",
+    "floor": "5",
+    "order": 1,
+    "title": "Sample \u00b7 Late game night",
+    "summary": "A neighbor is frustrated by cheering.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Neighbor or teammate"
+      }
+    ],
+    "description": "A neighbor knocks during the last round of a tournament. The host feels embarrassed in front of friends. Invite both to describe what they need tonight.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "How did timing affect the conversation?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-5-2",
+    "floor": "5",
+    "order": 2,
+    "title": "Sample \u00b7 A message misread",
+    "summary": "A short text sounds dismissive.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Roommate"
+      }
+    ],
+    "description": "A resident reads a one-word reply as anger. Their roommate says they were rushing. Help both compare the text with what they meant.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "Where did tone change the meaning?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-5-3",
+    "floor": "5",
+    "order": 3,
+    "title": "Sample \u00b7 Last-minute visitors",
+    "summary": "Roommates have different plans for the evening.",
+    "roles": [
+      {
+        "quantity": 1,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      },
+      {
+        "quantity": 1,
+        "name": "Roommate"
+      }
+    ],
+    "description": "A resident invited friends to watch a movie just as a roommate prepared to practice a presentation. Help them make a plan for tonight and future invitations.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "What should they check with each other next time?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-5-4",
+    "floor": "5",
+    "order": 4,
+    "title": "Sample \u00b7 Passing the baton",
+    "summary": "Two RAs need a shared plan.",
+    "roles": [
+      {
+        "quantity": 2,
+        "name": "RA"
+      },
+      {
+        "quantity": 1,
+        "name": "Resident"
+      }
+    ],
+    "description": "Two RAs promised different themes for the same evening gathering. A resident arrives expecting both. Work together to explain the mix-up and plan a follow-up.",
+    "materials": "",
+    "extra": "Use fictional details. Pause when everyone has had a turn.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "How did the RAs share responsibility?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  }
+]

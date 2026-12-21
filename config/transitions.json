@@ -1,0 +1,11 @@
+{
+  "start": 1000,
+  "enter": 1000,
+  "leave": 2200,
+  "elevator": 2400,
+  "menu": 140,
+  "returnComplete": 900,
+  "diceMin": 1000,
+  "diceMax": 3000,
+  "diceStep": 60
+}

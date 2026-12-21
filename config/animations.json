@@ -1,0 +1,44 @@
+{
+  "size": 144,
+  "offsetY": 6,
+  "speed": 607,
+  "idle": {
+    "files": [
+      "01_walk_front_01.png",
+      "02_idle_front_02.png",
+      "03_walk_front_03.png",
+      "02_idle_front_02.png"
+    ],
+    "ms": 150
+  },
+  "right": {
+    "files": [
+      "13_walk_right_01.png",
+      "14_idle_right_02.png",
+      "15_walk_right_03.png",
+      "14_idle_right_02.png"
+    ],
+    "ms": 100
+  },
+  "left": {
+    "files": [
+      "25_walk_left_01.png",
+      "26_idle_left_02.png",
+      "27_walk_left_03.png",
+      "26_idle_left_02.png"
+    ],
+    "ms": 100
+  },
+  "wave": {
+    "files": [
+      "31_wave_front_variant3_01.png"
+    ],
+    "ms": 500
+  },
+  "back": {
+    "files": [
+      "17_idle_back_variant2_02.png"
+    ],
+    "ms": 0
+  }
+}

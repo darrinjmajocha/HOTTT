@@ -1,0 +1,153 @@
+// Optional development harness. Run from the HOTTT directory with Playwright available.
+const {chromium}=require('playwright')
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const types={html:'text/html',css:'text/css',js:'application/javascript',jpg:'image/jpeg',png:'image/png',json:'application/json',svg:'image/svg+xml',ttf:'font/ttf'}
+const server=require('node:http').createServer((req,res)=>{
+ const name=new URL(req.url,'http://localhost').pathname.replace(/^\/training-demo\//,'')
+ const file=path.resolve(name||'index.html')
+ if(!file.startsWith(process.cwd()+path.sep)){res.writeHead(403);res.end();return}
+ fs.readFile(file,(err,data)=>{
+  if(err){res.writeHead(404);res.end();return}
+  res.setHeader('Content-Type',types[file.split('.').pop()]||'application/octet-stream');res.end(data)
+ })
+})
+;(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+ const url='http://127.0.0.1:'+server.address().port+'/training-demo/'
+ const browser=await chromium.launch({channel:process.env.BROWSER||'chrome'})
+ try{
+ const p=await browser.newPage({viewport:{width:1280,height:720},reducedMotion:'reduce'})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('response',r=>{if(r.status()>=400&&!r.url().includes('/audio/'))errors.push(r.url())})
+ p.setDefaultTimeout(4500)
+ const btn=(id,i)=>p.locator('[data-go="'+id+'"]'+(i==null?'':'[data-i="'+i+'"]')).first()
+ const go=(...args)=>btn(...args).click()
+ const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('HOTTT:1:/training-demo/:0')))
+ const reopen=async()=>{await p.reload();await go('start');await go('slot',0);await go('play')}
+ const file=async(id,data)=>{
+  const chooser=p.waitForEvent('filechooser')
+  await go(id)
+  await (await chooser).setFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
+ }
+ await p.goto(url);await btn('start').waitFor();await p.keyboard.press('Enter')
+ await btn('slot',0).waitFor()
+ assert.equal(await p.locator('.slot').count(),4)
+ for(const i of [1,2,3,0]){await go('slot',i);await go('reset');await go('dismiss');await go('back')}
+ await go('slot',0);await go('rename');await p.fill('#name','Morning');await go('named')
+ await go('manage');await go('edit',0)
+ await p.fill('[name=title]','<b>Private title</b>');await go('back');await go('dismiss')
+ await go('add');await p.locator('[name=role]').last().fill('Guest');await go('saveEdit');await go('back')
+ await go('options');await p.uncheck('[name=randomize]');await p.uncheck('[name=sfx]')
+ await p.selectOption('[name=timer]','Elapsed');await p.selectOption('[name=textSize]','Extra Large')
+ await go('back');await go('play');await go('dismiss')
+ assert(!(await p.locator('main').innerHTML()).includes('Private'))
+ await go('dest',2);await go('travel','3');assert((await p.innerText('#locked')).includes('Floor 2'));await go('dismiss')
+ for(const [width,height] of [[1280,720],[1366,768],[1920,1080],[2560,1440],[3840,2160]]){
+  await p.setViewportSize({width,height})
+  const [ratio,delta,overflow]=await p.evaluate(()=>{
+   const box=q=>document.querySelector(q).getBoundingClientRect()
+   const a=box('.scene'),b=box('#actor'),c=box('.door[data-i="2"]')
+   return [a.width/a.height,Math.abs(b.left+b.width/2-c.left-c.width/2),document.querySelector('main').scrollWidth-innerWidth]
+  })
+  assert(Math.abs(ratio-3)<.01&&delta<1&&overflow<=1)
+ }
+ await p.setViewportSize({width:1280,height:720})
+ const move=async i=>{await go('dest',i);await p.waitForTimeout(300)}
+ await move(0);await go('dest',0)
+ assert.equal(await p.innerText('article h1'),'<b>Private title</b>')
+ assert.equal(await p.locator('article h1 b').count(),0)
+ await go('tick');await go('dice')
+ for(const n of [4,6,8,10,12,20,100]){
+  await go('roll',n);const v=Number((await p.innerText('#die')).split(/\s+/).pop());assert(v>=1&&v<=n)
+ }
+ await p.waitForTimeout(1100);await go('dismiss');await go('tick');assert.notEqual(await p.innerText('#clock'),'00:00')
+ await go('resetTimer');await go('leave');assert.equal((await state()).completed.length,0)
+ await go('dest',0);await reopen();await go('complete')
+ const before=await state()
+ assert.deepEqual(before.pending,['2'])
+ await reopen();await go('leave');await go('ack');await reopen()
+ assert.deepEqual((await state()).rooms,before.rooms)
+ await go('dest',0);assert.equal(await btn('complete').count(),0)
+ await go('review');await go('leave')
+ assert.equal((await state()).completed.length,1)
+ await go('pause');await go('files');await go('slot',0)
+ const event=p.waitForEvent('download');await go('export')
+ const data=JSON.parse(fs.readFileSync(await (await event).path()))
+ await go('back');await go('slot',1);await file('import',data)
+ await p.waitForFunction(()=>document.querySelector('h1').textContent==='Morning')
+ await file('import',{...data,schema:4});await go('dismiss')
+ await file('importPack',JSON.parse(fs.readFileSync('examples/example-scenario-pack.json')));await go('dismiss')
+ await go('play');await go('pause');await go('files');await go('slot',1);await go('reset');await go('yes')
+ assert.equal((await state()).name,'Morning')
+ console.log('PASS menus, slots, editor, hidden content, timer, dice, review, reload, import/export, sizes')
+ await go('slot',0);await go('play')
+ for(const f of ['1','2','3','4','5','A']){
+  if(f!=='1'){await move(2);await go('dest',2);await go('travel',f)}
+  for(const i of [0,1,3,4]){
+   if(f==='1'&&i===0)continue
+   await move(i);await go('dest',i);await go('complete');await go('leave')
+   if(await p.locator('dialog[open]').count())await go('ack')
+  }
+ }
+ const end=await state()
+ assert.equal(end.completed.length,24)
+ assert.deepEqual(end.seen,['2','3','4','5','milestone','full'])
+ console.log('PASS 24 activities and all notifications')
+ await p.addInitScript(()=>{Storage.prototype.setItem=()=>{throw Error('quota')}})
+ await p.goto(url);await go('start');await go('slot',3);await go('play');await go('dismiss')
+ assert(await p.isVisible('#warning'));await go('pause');await go('export')
+ // Route a generated mono 8 kHz WAV into a configured source without shipping media.
+ const wav=Buffer.alloc(16044)
+ wav.write('RIFF');wav.writeUInt32LE(16036,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16)
+ for(const [i,v] of [[20,1],[22,1],[32,2],[34,16]])wav.writeUInt16LE(v,i)
+ wav.writeUInt32LE(8000,24);wav.writeUInt32LE(16000,28);wav.write('data',36);wav.writeUInt32LE(16000,40)
+ for(let i=0;i<8000;i++)wav.writeInt16LE(Math.round(800*Math.sin(i*Math.PI/20)),44+2*i)
+ await p.route('**/tone.wav',r=>r.fulfill({body:wav,contentType:'audio/wav'}))
+ const loop=await p.evaluate(async()=>{
+  const a=await import('./js/audio.js')
+  const original=AudioBufferSourceNode.prototype.start
+  let values
+  AudioBufferSourceNode.prototype.start=function(...args){values=[this.loop,this.loopStart,this.loopEnd,args[1]];return original.apply(this,args)}
+  a.init({tracks:{test:{src:'tone.wav',loop:true,loopStart:.25,loopEnd:.75,volume:.02}},effects:{},fadeIn:10,fadeOut:10},{music:true,musicVolume:50,sfx:false,sfxVolume:0})
+  await a.music('test')
+  await new Promise(resolve=>setTimeout(resolve,1420))
+  a.music(null)
+  return values
+ })
+ assert.deepEqual(loop,[true,.25,.75,0])
+ assert.deepEqual(errors,[])
+ console.log('PASS storage fallback, missing audio, generated WAV loop and subdirectory paths')
+ const motion=await browser.newPage({reducedMotion:'no-preference',viewport:{width:1366,height:768}})
+ motion.on('pageerror',e=>errors.push(e.message))
+ motion.setDefaultTimeout(5000)
+ const click=(key,i)=>motion.click('[data-go="'+key+'"]'+(i===undefined?'':'[data-i="'+i+'"]'))
+ const delay=ms=>motion.waitForTimeout(ms)
+ await motion.goto(url);await click('start');await delay(1100)
+ await click('slot',0);await delay(220);await click('play');await delay(240);await click('dismiss')
+ const walk=async(i,expected)=>{
+  const ms=await motion.evaluate(i=>new Promise(resolve=>{
+   const marker=document.querySelectorAll('.track i')[i]
+   const observer=new MutationObserver(()=>{
+    if(marker.classList.contains('here')){
+     observer.disconnect();resolve(Math.round(performance.now()-begin))
+    }
+   })
+   observer.observe(marker,{attributes:true})
+   const begin=performance.now()
+   document.querySelector('.door[data-i="'+i+'"]').click()
+   setTimeout(()=>resolve(-1),4000)
+  }),i)
+  assert(Math.abs(ms-expected)<180,'movement '+ms)
+  console.log('Travel to marker',i,ms,'ms')
+ }
+ await walk(1,500);await walk(0,500);await walk(4,2000)
+ await click('dest',4);await delay(160);assert((await motion.getAttribute('#actor','src')).includes('31_wave'))
+ await delay(1500);await click('leave');await delay(2350);await walk(2,1000)
+ await click('dest',2);await click('travel','A');await delay(250)
+ assert((await motion.getAttribute('#actor','src')).includes('17_idle'))
+ await delay(2300);assert((await motion.innerText('.hall h1')).includes('A Level'))
+ assert.deepEqual(errors,[])
+ console.log('PASS normal movement, wave, return, elevator frame and arrival')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close())

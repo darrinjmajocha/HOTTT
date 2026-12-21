@@ -1,0 +1,13 @@
+{
+  "visibility": "Hidden",
+  "randomize": true,
+  "unlockAll": false,
+  "textSize": "Standard",
+  "reduced": false,
+  "timer": "Off",
+  "minutes": 5,
+  "music": true,
+  "sfx": true,
+  "musicVolume": 70,
+  "sfxVolume": 80
+}

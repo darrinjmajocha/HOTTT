@@ -1,0 +1,197 @@
+{
+  "fadeOut": 500,
+  "fadeIn": 750,
+  "tracks": {
+    "title": {
+      "src": "assets/audio/music/title.ogg",
+      "alternatives": [],
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": null,
+      "volume": 1
+    },
+    "file-select": {
+      "src": "assets/audio/music/file-select.ogg",
+      "alternatives": [],
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": null,
+      "volume": 1
+    },
+    "1": {
+      "src": "assets/audio/music/floor-1.ogg",
+      "alternatives": [],
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": null,
+      "volume": 1
+    },
+    "2": {
+      "src": "assets/audio/music/floor-2.ogg",
+      "alternatives": [],
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": null,
+      "volume": 1
+    },
+    "3": {
+      "src": "assets/audio/music/floor-3.ogg",
+      "alternatives": [],
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": null,
+      "volume": 1
+    },
+    "4": {
+      "src": "assets/audio/music/floor-4.ogg",
+      "alternatives": [],
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": null,
+      "volume": 1
+    },
+    "5": {
+      "src": "assets/audio/music/floor-5.ogg",
+      "alternatives": [],
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": null,
+      "volume": 1
+    },
+    "A": {
+      "src": "assets/audio/music/floor-a.ogg",
+      "alternatives": [],
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": null,
+      "volume": 1
+    }
+  },
+  "effects": {
+    "ui-select": {
+      "src": "assets/audio/sfx/ui-select.ogg",
+      "group": "sfx",
+      "notes": [
+        440
+      ]
+    },
+    "ui-confirm": {
+      "src": "assets/audio/sfx/ui-confirm.ogg",
+      "group": "sfx",
+      "notes": [
+        523,
+        784
+      ]
+    },
+    "ui-back": {
+      "src": "assets/audio/sfx/ui-back.ogg",
+      "group": "sfx",
+      "notes": [
+        392,
+        262
+      ]
+    },
+    "ui-error": {
+      "src": "assets/audio/sfx/ui-error.ogg",
+      "group": "sfx",
+      "notes": [
+        147,
+        110
+      ]
+    },
+    "door-enter": {
+      "src": "assets/audio/sfx/door-enter.ogg",
+      "group": "sfx",
+      "notes": [
+        330,
+        494
+      ]
+    },
+    "scenario-complete": {
+      "src": "assets/audio/sfx/scenario-complete.ogg",
+      "group": "sfx",
+      "notes": [
+        523,
+        659,
+        784
+      ]
+    },
+    "completion-fanfare": {
+      "src": "assets/audio/sfx/completion-fanfare.ogg",
+      "group": "sfx",
+      "notes": [
+        523,
+        659,
+        784,
+        1047,
+        988,
+        1047
+      ]
+    },
+    "floor-unlock": {
+      "src": "assets/audio/sfx/floor-unlock.ogg",
+      "group": "sfx",
+      "notes": [
+        784,
+        1175,
+        1568
+      ]
+    },
+    "elevator-depart": {
+      "src": "assets/audio/sfx/elevator-depart.ogg",
+      "group": "sfx",
+      "notes": [
+        196,
+        147
+      ]
+    },
+    "elevator-arrive": {
+      "src": "assets/audio/sfx/elevator-arrive.ogg",
+      "group": "sfx",
+      "notes": [
+        880,
+        1319
+      ]
+    },
+    "dice-roll": {
+      "src": "assets/audio/sfx/dice-roll.ogg",
+      "group": "sfx",
+      "notes": [
+        165,
+        247,
+        196
+      ]
+    },
+    "dice-result": {
+      "src": "assets/audio/sfx/dice-result.ogg",
+      "group": "sfx",
+      "notes": [
+        659,
+        988
+      ]
+    },
+    "milestone": {
+      "src": "assets/audio/sfx/milestone.ogg",
+      "group": "sfx",
+      "notes": [
+        523,
+        784,
+        1047,
+        1319
+      ]
+    },
+    "full-completion": {
+      "src": "assets/audio/sfx/full-completion.ogg",
+      "group": "sfx",
+      "notes": [
+        523,
+        659,
+        784,
+        1047,
+        1319,
+        1568,
+        2093
+      ]
+    }
+  }
+}

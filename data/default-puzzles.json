@@ -1,0 +1,78 @@
+[
+  {
+    "id": "sample-A-1",
+    "floor": "A",
+    "order": 1,
+    "title": "Sample \u00b7 Paper bridge",
+    "summary": "Build a span together.",
+    "roles": [
+      {
+        "quantity": 2,
+        "name": "Participants"
+      }
+    ],
+    "description": "Set two books a hand apart. Fold a single sheet into a bridge that holds a pencil. Compare two designs and explain why you chose one.",
+    "materials": "Paper, two books and a pencil",
+    "extra": "Compare your result as a group.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "How did the group test an assumption?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-A-2",
+    "floor": "A",
+    "order": 2,
+    "title": "Sample \u00b7 Silent sequence",
+    "summary": "Arrange a set of cards without speech.",
+    "roles": [
+      {
+        "quantity": 6,
+        "name": "Participants"
+      }
+    ],
+    "description": "Write the numbers one through six on separate cards. Shuffle and distribute them face down. Look at your own cards and arrange the group in order using gestures or written clues.",
+    "materials": "Six cards and a pen",
+    "extra": "Compare your result as a group.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "What made a signal easy to understand?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-A-3",
+    "floor": "A",
+    "order": 3,
+    "title": "Sample \u00b7 Map pairs",
+    "summary": "Reconstruct a simple floor plan.",
+    "roles": [
+      {
+        "quantity": 2,
+        "name": "Participants"
+      }
+    ],
+    "description": "One partner draws a four-room map and keeps it hidden. Describe the map using speech, signs or text while the other partner recreates it. Compare drawings.",
+    "materials": "Two sheets of paper and pencils",
+    "extra": "Compare your result as a group.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "When would a clarifying question have helped?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  },
+  {
+    "id": "sample-A-4",
+    "floor": "A",
+    "order": 4,
+    "title": "Sample \u00b7 Community quilt",
+    "summary": "Combine separate drawings into one scene.",
+    "roles": [
+      {
+        "quantity": 4,
+        "name": "Participants"
+      }
+    ],
+    "description": "Agree on where a path will cross the edges of four cards. Each person draws one section independently. Assemble the cards and adjust the joins together.",
+    "materials": "Four cards and markers",
+    "extra": "Compare your result as a group.",
+    "debriefTitle": "Things to Consider",
+    "debrief": "Which shared decision mattered most?\n\nWhat would you try differently on a second attempt?",
+    "enabled": true
+  }
+]
