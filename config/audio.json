@@ -22,49 +22,55 @@
       "src": "assets/audio/music/floor-1.ogg",
       "alternatives": [],
       "loop": true,
-      "loopStart": 0,
-      "loopEnd": null,
-      "volume": 1
+      "volume": 1,
+      "sampleRate": 44100,
+      "loopStartSample": 164164,
+      "loopEndSample": 2015939
     },
     "2": {
       "src": "assets/audio/music/floor-2.ogg",
       "alternatives": [],
       "loop": true,
-      "loopStart": 0,
-      "loopEnd": null,
-      "volume": 1
+      "volume": 1,
+      "sampleRate": 48000,
+      "loopStartSample": 0,
+      "loopEndSample": 1850560
     },
     "3": {
       "src": "assets/audio/music/floor-3.ogg",
       "alternatives": [],
       "loop": true,
-      "loopStart": 0,
-      "loopEnd": null,
-      "volume": 1
+      "volume": 1,
+      "sampleRate": 44100,
+      "loopStartSample": 595976,
+      "loopEndSample": 1358363
     },
     "4": {
       "src": "assets/audio/music/floor-4.ogg",
       "alternatives": [],
       "loop": true,
-      "loopStart": 0,
-      "loopEnd": null,
-      "volume": 1
+      "volume": 1,
+      "sampleRate": 44100,
+      "loopStartSample": 358672,
+      "loopEndSample": 1784235
     },
     "5": {
       "src": "assets/audio/music/floor-5.ogg",
       "alternatives": [],
       "loop": true,
-      "loopStart": 0,
-      "loopEnd": null,
-      "volume": 1
+      "volume": 1,
+      "sampleRate": 44100,
+      "loopStartSample": 68632,
+      "loopEndSample": 1942871
     },
     "A": {
       "src": "assets/audio/music/floor-a.ogg",
       "alternatives": [],
       "loop": true,
-      "loopStart": 0,
-      "loopEnd": null,
-      "volume": 1
+      "volume": 1,
+      "sampleRate": 44100,
+      "loopStartSample": 446693,
+      "loopEndSample": 3901251
     }
   },
   "effects": {

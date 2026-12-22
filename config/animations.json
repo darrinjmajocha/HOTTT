@@ -6,10 +6,13 @@
     "files": [
       "01_walk_front_01.png",
       "02_idle_front_02.png",
-      "03_walk_front_03.png",
+      "01_walk_front_01.png",
       "02_idle_front_02.png"
     ],
-    "ms": 150
+    "ms": 200,
+    "mirrorX": [
+      2
+    ]
   },
   "right": {
     "files": [
@@ -18,7 +21,7 @@
       "15_walk_right_03.png",
       "14_idle_right_02.png"
     ],
-    "ms": 100
+    "ms": 150
   },
   "left": {
     "files": [
@@ -27,18 +30,24 @@
       "27_walk_left_03.png",
       "26_idle_left_02.png"
     ],
-    "ms": 100
+    "ms": 150
   },
   "wave": {
     "files": [
       "31_wave_front_variant3_01.png"
     ],
-    "ms": 500
+    "ms": 550
   },
   "back": {
     "files": [
       "17_idle_back_variant2_02.png"
     ],
-    "ms": 0
+    "ms": 50
+  },
+  "victory": {
+    "files": [
+      "07_wave_front_variant1_01.png"
+    ],
+    "ms": 1050
   }
 }

@@ -1,6 +1,46 @@
 # Music and cues
 
-No music or recorded effects were supplied. The game tolerates missing files. Audio initializes on a keyboard or pointer gesture. Background playback uses one decoded buffer source at a time. The title can be brief if Start is the first interaction.
+All six floor tracks are included. Title, file selection and recorded effects remain optional.
+
+## Current audio filenames
+
+Music belongs in `assets/audio/music/`. Sample numbers use the original recording rate. The engine divides by sampleRate when setting Web Audio loop points. A loop plays the introduction once, then repeats from the start sample up to the end boundary.
+
+| Filename | Hz | Start sample | End sample |
+| --- | ---: | ---: | ---: |
+| title.ogg | — | — | — |
+| file-select.ogg | — | — | — |
+| floor-1.ogg | 44100 | 164164 | 2015939 |
+| floor-2.ogg | 48000 | 0 | 1850560 |
+| floor-3.ogg | 44100 | 595976 | 1358363 |
+| floor-4.ogg | 44100 | 358672 | 1784235 |
+| floor-5.ogg | 44100 | 68632 | 1942871 |
+| floor-a.ogg | 44100 | 446693 | 3901251 |
+
+Floor 2 requests 1,850,560 samples. Its Ogg container ends at 1,850,319. For a decoded recording up to 20 ms shorter than a requested sample boundary, playback uses the available end. Longer discrepancies trigger the usual full-track fallback. Replace the recording with a complete export to recover any trimmed samples.
+
+Every floor entrance uses a 750 ms fade to black, two seconds of black with the floor track starting halfway, then a 750 ms reveal. Reduced motion skips the opacity ramps. Edit floorFade and floorBlack in config/transitions.json. Music continues under the completion cues. A slow network or unavailable codec can delay or silence audio without blocking the reveal.
+
+Effects belong in `assets/audio/sfx/`. The following names map to the synthesized fallback cues.
+
+- `ui-select.ogg`
+- `ui-confirm.ogg`
+- `ui-back.ogg`
+- `ui-error.ogg`
+- `door-enter.ogg`
+- `scenario-complete.ogg`
+- `completion-fanfare.ogg`
+- `floor-unlock.ogg`
+- `elevator-depart.ogg`
+- `elevator-arrive.ogg`
+- `dice-roll.ogg`
+- `dice-result.ogg`
+- `milestone.ogg`
+- `full-completion.ogg`
+
+## Playback
+
+The game tolerates missing files. Audio initializes on a keyboard or pointer gesture. Background playback uses one decoded buffer source at a time. The title can be brief if Start is the first interaction.
 
 ## Add music
 
@@ -24,7 +64,7 @@ With this example the first pass starts at zero. At 72.8 seconds it returns to 5
 1. Open the final encoded track in Audacity or WavePad. Leave the introduction in place. Identify the first downbeat of the repeating phrase and the equivalent downbeat after the last bar.
 2. Zoom into the waveform. Select the repeat region. Use loop playback to listen across the boundary several times. Adjust the selection to matching waveform phases or zero crossings to minimize clicks.
 3. Display selection start and end in decimal seconds. Record the end position, not the length. If using sample positions, divide each position by the sample rate. At 48,000 Hz, sample 252,000 is 5.25 seconds.
-4. Enter these values as loopStart and loopEnd. Do not duplicate the repeated region in the file. Save valid JSON and reload the site.
+4. For sample-based tracks enter sampleRate in Hz, loopStartSample and loopEndSample. To use seconds instead, remove all three sample fields and set loopStart and loopEnd. Do not duplicate the repeated region in the file. Save valid JSON and reload the site.
 5. Listen through the introduction, first boundary and at least two repeats in each target browser. Check each fallback encoding for padding or drift. The same timestamps apply to alternative encodings of a track.
 
 Web Audio handles the repeat points directly. fadeOut and fadeIn use milliseconds (500 and 750). An activity temporarily suspends the floor track and restores its offset on return. A different floor starts at zero. Positions are temporary. No music plays over a scenario or debrief.

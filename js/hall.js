@@ -3,6 +3,7 @@ let frames={},animation,raf,config,scene,actor,start
 export function preload(settings,floors){
  config=settings
  for(const v of Object.values(settings))if(v.files)for(const file of v.files){
+  if(frames[file])continue
   const img=new Image()
   img.src='assets/sprites/ritchie/'+file
   frames[file]=img
@@ -19,6 +20,8 @@ function paint(time){
  let img=frames[animation.files[i]]
  if(!img?.naturalWidth)img=Object.values(frames).find(a=>a.naturalWidth)
  if(img&&actor.src!==img.src)actor.src=img.src
+ // Reflect across the vertical axis without changing the foot anchor.
+ actor.style.transform=animation.mirrorX?.includes(i)?'translate(-50%,-100%) scaleX(-1)':''
  actor.hidden=!img
 }
 function position(x,y){

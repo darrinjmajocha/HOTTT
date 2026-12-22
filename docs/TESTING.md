@@ -17,7 +17,7 @@ The full browser suite passed in headless Chrome and in headless Microsoft Edge 
 | --- | --- |
 | Model | Passed default progression 1/1/2/2, Floor 5 milestone after eight completions, 20 scenarios before puzzles, puzzles first, simultaneous completion, custom targets, disabled and empty floors, override removal, changed credit and save round trips |
 | Input validation | Passed invalid schema, missing assignments, bad IDs, thresholds, roles, counts and floor IDs. Dice range checks passed for 10,000 draws on each die |
-| Artwork | Inspected the supplied images and transparent frames. Reviewed Chrome screenshots for all five numbered floors, A Level, file selection, elevator, activity and red check overlay. Verified frame lists and configured 600 and 400 ms cycles |
+| Artwork | Inspected the supplied images and transparent frames. Reviewed Chrome screenshots for all five numbered floors, A Level, file selection, elevator, activity and red check overlay. Verified frame lists and original 600 and 400 ms cycles before the animation update |
 | Chrome navigation | Passed keyboard and pointer Start, four slots, rename, cancel reset, reset a second file, options, added role, literal markup, hidden preview, locked elevator text and access to A Level |
 | Chrome facilitation | Passed all 24 entries through Complete, debrief and return. Verified leaving without credit, review, seven dice, elapsed timer across dice, pause, reset, all unlock notices, milestone and full completion |
 | Chrome persistence | Passed reload in activity and debrief, pending unlock, dismissed notice, stable assignments, save download and import into another slot, incompatible save rejection, pack preview cancellation, simulated quota failure with manual export available |
@@ -25,6 +25,10 @@ The full browser suite passed in headless Chrome and in headless Microsoft Edge 
 | Motion | Passed browser reduced motion and normal travel. A Chrome run recorded 478 and 524 ms adjacent, 2005 ms across the hall and 1010 ms to the elevator. Verified wave frame 31, return and departure frame 17 |
 | Audio | Missing music and effects did not block the run. Injected a generated one-second WAV in memory. Verified a decoded source starts at zero with looping enabled at 0.25–0.75 seconds and allowed playback through multiple boundaries. Full-duration fallback validated separately |
 | Hosting | Browser suite passed from a simulated repository subdirectory. No unexpected missing assets or uncaught browser errors in the tested flows |
+
+## Floor music and animation regression checks
+
+The browser suite uses a shortened blackout for bulk activity checks. Its separate motion page uses production timing, checks the black interval and music cue on play, resume, activity exit and elevator travel, verifies reflected idle alignment and reads all six decoded music loop settings. The activity sweep checks the victory and idle frames for each floor.
 
 ## Remaining manual sign-off
 
