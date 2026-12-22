@@ -22,7 +22,12 @@ const server=require('node:http').createServer((req,res)=>{
  p.on('response',r=>{if(r.status()>=400&&!r.url().includes('/audio/'))errors.push(r.url())})
  p.setDefaultTimeout(4500)
  const btn=(id,i)=>p.locator('[data-go="'+id+'"]'+(i==null?'':'[data-i="'+i+'"]')).first()
- const go=(...args)=>btn(...args).click()
+ // Shorten only the broad flow suite. The motion page uses production timing.
+ await p.route('**/config/transitions.json',r=>r.fulfill({json:{...JSON.parse(fs.readFileSync('config/transitions.json')),floorBlack:20}}))
+ const go=async(...args)=>{
+  await btn(...args).click()
+  await p.waitForSelector('main:not([aria-busy])',{state:'attached'})
+ }
  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('HOTTT:1:/training-demo/:0')))
  const reopen=async()=>{await p.reload();await go('start');await go('slot',0);await go('play')}
  const file=async(id,data)=>{
@@ -86,7 +91,13 @@ const server=require('node:http').createServer((req,res)=>{
   if(f!=='1'){await move(2);await go('dest',2);await go('travel',f)}
   for(const i of [0,1,3,4]){
    if(f==='1'&&i===0)continue
-   await move(i);await go('dest',i);await go('complete');await go('leave')
+   await move(i);await go('dest',i);await go('complete')
+   if(i===4){
+    await btn('leave').click()
+    await p.waitForSelector('#actor[src*="07_wave"]')
+    await p.waitForSelector('main:not([aria-busy])',{state:'attached'})
+    assert((await p.getAttribute('#actor','src')).includes('01_walk'))
+   }else await go('leave')
    if(await p.locator('dialog[open]').count())await go('ack')
   }
  }
@@ -123,8 +134,41 @@ const server=require('node:http').createServer((req,res)=>{
  motion.setDefaultTimeout(5000)
  const click=(key,i)=>motion.click('[data-go="'+key+'"]'+(i===undefined?'':'[data-i="'+i+'"]'))
  const delay=ms=>motion.waitForTimeout(ms)
+ await motion.addInitScript(()=>{
+  window.cues=[]
+  const original=AudioBufferSourceNode.prototype.start
+  AudioBufferSourceNode.prototype.start=function(...args){
+   if(this.loop)window.cues.push({time:performance.now(),opacity:getComputedStyle(document.querySelector('main')).opacity,start:this.loopStart,end:this.loopEnd,duration:this.buffer.duration})
+   return original.apply(this,args)
+  }
+ })
  await motion.goto(url);await click('start');await delay(1100)
- await click('slot',0);await delay(220);await click('play');await delay(240);await click('dismiss')
+ await click('slot',0);await delay(220)
+ const entrance=async(key,i)=>{
+  const before=await motion.evaluate(()=>window.cues.length)
+  await click(key,i)
+  await motion.waitForFunction(()=>{
+   const el=document.querySelector('main.floor.black')
+   return el&&getComputedStyle(el).opacity==='0'
+  })
+  const black=await motion.evaluate(()=>performance.now())
+  await motion.waitForFunction(()=>document.querySelector('main.floor:not(.black)'))
+  const reveal=await motion.evaluate(()=>performance.now())
+  const cues=await motion.evaluate(()=>window.cues)
+  assert.equal(cues.length,before+1)
+  const cue=cues.at(-1)
+  assert.equal(+cue.opacity,0)
+  assert(Math.abs(cue.time-black-1000)<180&&Math.abs(reveal-cue.time-1000)<180,JSON.stringify({cue,black,reveal}))
+  console.log(key,'black interval',Math.round(reveal-black),'ms, music after',Math.round(cue.time-black),'ms')
+  await motion.waitForSelector('main:not([aria-busy])',{state:'attached'})
+ }
+ await entrance('play');await click('dismiss')
+ await motion.waitForFunction(()=>document.querySelector('#actor').style.transform.includes('scaleX(-1)'))
+ assert(await motion.evaluate(()=>{
+  const actor=document.querySelector('#actor'),a=actor.getBoundingClientRect(),d=document.querySelector('.door[data-i="2"]').getBoundingClientRect()
+  return actor.src.includes('01_walk')&&Math.abs(a.left+a.width/2-d.left-d.width/2)<1
+ }))
+ await click('pause');await entrance('resume')
  const walk=async(i,expected)=>{
   const ms=await motion.evaluate(i=>new Promise(resolve=>{
    const marker=document.querySelectorAll('.track i')[i]
@@ -143,10 +187,26 @@ const server=require('node:http').createServer((req,res)=>{
  }
  await walk(1,500);await walk(0,500);await walk(4,2000)
  await click('dest',4);await delay(160);assert((await motion.getAttribute('#actor','src')).includes('31_wave'))
- await delay(1500);await click('leave');await delay(2350);await walk(2,1000)
- await click('dest',2);await click('travel','A');await delay(250)
+ await delay(1600);await entrance('leave');await walk(2,1000)
+ await click('dest',2)
+ const trip=entrance('travel','A');await delay(250)
  assert((await motion.getAttribute('#actor','src')).includes('17_idle'))
- await delay(2300);assert((await motion.innerText('.hall h1')).includes('A Level'))
+ await trip;assert((await motion.innerText('.hall h1')).includes('A Level'))
+ await walk(1,500);await click('dest',1);await delay(1700)
+ await click('complete');await entrance('leave')
+ await click('dest',1);await delay(1700);await click('review');await entrance('leave')
+ const points=await motion.evaluate(async()=>{
+  const audio=await import('./js/audio.js')
+  for(const f of ['1','2','3','4','5','A'])await audio.music(f)
+  return window.cues.slice(-6)
+ })
+ const tracks=JSON.parse(fs.readFileSync('config/audio.json')).tracks
+ for(const [i,key] of ['1','2','3','4','5','A'].entries()){
+  const t=tracks[key],actual=points[i]
+  assert(Math.abs(actual.start-t.loopStartSample/t.sampleRate)<.00001)
+  assert(Math.abs(actual.end-Math.min(actual.duration,t.loopEndSample/t.sampleRate))<.00001)
+  console.log('Decoded',key,actual.start,actual.end,actual.duration)
+ }
  assert.deepEqual(errors,[])
  console.log('PASS normal movement, wave, return, elevator frame and arrival')
  }finally{await browser.close()}

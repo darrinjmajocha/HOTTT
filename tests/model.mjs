@@ -62,9 +62,15 @@ for(const mutate of [x=>x.schema++,x=>x.rooms.A.pop(),x=>x.completed.push('missi
 }
 for(const n of [4,6,8,10,12,20,100])for(let i=0;i<10000;i++){const v=m.roll(n);assert(Number.isInteger(v)&&v>=1&&v<=n)}
 const a=json('config/animations')
-for(const [name,ids,ms] of [['idle',[1,2,3,2],150],['right',[13,14,15,14],100],['left',[25,26,27,26],100],['wave',[31],500],['back',[17],0]]){
+for(const [name,ids,ms] of [['idle',[1,2,1,2],200],['right',[13,14,15,14],150],['left',[25,26,27,26],150],['wave',[31],550],['back',[17],50],['victory',[7],1050]]){
  assert.deepEqual(a[name].files.map(x=>parseInt(x)),ids);assert.equal(a[name].ms,ms)
 }
+assert.deepEqual(a.idle.mirrorX,[2])
+const tracks=json('config/audio').tracks
+for(const [f,rate,first,last] of [['1',44100,164164,2015939],['2',48000,0,1850560],['3',44100,595976,1358363],['4',44100,358672,1784235],['5',44100,68632,1942871],['A',44100,446693,3901251]]){
+ assert.deepEqual(bounds(tracks[f],120),[first/rate,last/rate])
+}
+assert.deepEqual(bounds(tracks['2'],1850319/48000),[0,1850319/48000])
 assert.equal(readdirSync('assets/sprites/ritchie').length,48)
 for(const {markers} of Object.values(json('config/floors'))){
  assert(Math.abs((markers[4][0]-markers[0][0])/a.speed-2)<.02)

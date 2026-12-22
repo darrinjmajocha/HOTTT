@@ -43,7 +43,8 @@ function render(view,focus){
   options:()=>editor.options(s),manage:()=>editor.management(s,filter),edit:()=>editor.edit(s.activities[editing]),
   floor:()=>hall.hall(s,art[s.floor]),activity:()=>play.activity(s),debrief:()=>play.activity(s)
  }
- main.className=view
+ // Replacing the screen must not reveal it before the audio lead-in ends.
+ main.className=view+(main.classList.contains('black')?' black':'')
  main.innerHTML=screens[view]()
  main.scrollTop=0
  document.title='HOTTT · '+(main.querySelector('h1')?.textContent||'Training')
@@ -75,7 +76,6 @@ function dismiss(){
 }
 function showNotice(){
  if(!s.pending.length){audio.music(s.floor);return}
- audio.music(null)
  const k=s.pending[0]
  dialogMode='notice'
  modal(...menus.notice(s,k))
@@ -114,13 +114,34 @@ function back(){
  if(dirty){stack.push(target);ask('Discard changes?','Your unsaved edits will be lost.',()=>{stack.pop();go()},'Discard')}
  else go()
 }
-function resume(){
- const paused=page==='pause'
+async function resume(){
  if(s.seed===null)assign(s)
  s.lastPlayed=iso();evaluate(s);save()
- if(!paused)audio.music(null)
- render(s.screen)
- if(page==='floor')floorReady()
+ if(s.screen!=='floor'){
+  audio.music(null)
+  return fade(t.menu,()=>render(s.screen))
+ }
+ await loadFloor(s.floor)
+ floorReady()
+}
+// Every entrance shares the same black interval. Keep navigation locked
+// until the reveal finishes, including when a slow decode finishes late.
+async function loadFloor(f,arrive=()=>{},victory=false){
+ const edge=reduced()?0:t.floorFade
+ audio.music(null)
+ audio.prepare(f)
+ main.style.transitionDuration=edge+'ms'
+ main.classList.add('black')
+ try{
+  if(edge)await wait(edge)
+  arrive()
+  render('floor')
+  await wait(t.floorBlack/2)
+  audio.music(f)
+  await wait(t.floorBlack/2)
+  if(victory)hall.pose('victory')
+ }finally{main.classList.remove('black')}
+ if(edge)await wait(edge)
 }
 async function destination(i){
  if(i===s.pos&&performance.now()-lastMove<220)return
@@ -149,16 +170,22 @@ async function travel(f){
  close();dialogMode=''
  if(f===s.floor)return
  hall.pose('back');audio.music(null);audio.restart();audio.cue('elevator-depart')
- await fade(t.elevator,()=>{s.floor=f;s.pos=2;save();audio.cue('elevator-arrive');render('floor');audio.music(f)})
+ if(!reduced())await wait(anim.back.ms)
+ await loadFloor(f,()=>{s.floor=f;s.pos=2;save();audio.cue('elevator-arrive')})
 }
 async function leave(){
  const celebrate=s.celebrate
  if(!celebrate)audio.cue('ui-back')
- await fade(celebrate?t.returnComplete:t.leave,()=>{
-  home(s);save();render('floor')
-  if(!celebrate&&!s.pending.length)audio.music(s.floor)
- })
- if(celebrate)await wait(await audio.cue('completion-fanfare'))
+ const victory=celebrate&&stats(s,s.floor).full
+ await loadFloor(s.floor,()=>{home(s);save()},victory)
+ if(celebrate){
+  const fanfare=audio.cue('completion-fanfare').then(wait)
+  if(victory){
+   await wait(anim.victory.ms)
+   hall.pose('idle')
+  }
+  await fanfare
+ }
  showNotice()
 }
 function choose(kind){importKind=kind;upload.value='';upload.click()}
@@ -209,7 +236,7 @@ async function act(id,i,el){
   index=+i
   if(broken.has(index))return ask('Unreadable slot','This local file could not be validated. Reset it or cancel and use Import Save to restore a backup.',()=>{store(index,null);render('files')},'Reset File')
   s=slots[index]||newSlot();audio.apply(s.settings);audio.restart();return fade(t.menu,()=>render('file'))
- case 'play':case 'resume':audio.cue('ui-confirm');return fade(t.menu,resume)
+ case 'play':case 'resume':audio.cue('ui-confirm');return resume()
  case 'files':save();return render('files')
  case 'pause':return render('pause')
  case 'options':case 'manage':return navigate(id)
@@ -259,7 +286,11 @@ async function act(id,i,el){
 async function guard(fn){
  if(busy)return
  busy=true
- try{await fn()}catch(e){info(e.message||'Unable to complete this action.')}finally{busy=false}
+ main.setAttribute('aria-busy','true')
+ try{await fn()}catch(e){info(e.message||'Unable to complete this action.')}finally{
+  busy=false
+  main.removeAttribute('aria-busy')
+ }
 }
 for(const event of ['pointerdown','keydown'])document.addEventListener(event,audio.unlock,{capture:true})
 document.addEventListener('click',e=>{

@@ -35,10 +35,19 @@ function load(item){
  return buffers.get(item)
 }
 export function bounds(t,duration){
- const a=t.loopStart,b=t.loopEnd===null?duration:t.loopEnd
+ // Sample indices belong to the recording, even when the device resamples it.
+ const samples=Number.isFinite(t.sampleRate)&&t.sampleRate>0
+ const a=samples?t.loopStartSample/t.sampleRate:t.loopStart
+ let b=samples?t.loopEndSample/t.sampleRate:t.loopEnd
+ if(b===null)b=duration
+ // Small codec trims (notably Floor 2) must not discard a valid intro.
+ if(samples&&b>duration&&b-duration<.02)b=duration
  if(Number.isFinite(a)&&Number.isFinite(b)&&a>=0&&a<b&&b<=duration)return [a,b]
  console.warn('Invalid loop points for',t.src,'using full duration')
  return [0,duration]
+}
+export function prepare(key){
+ if(ctx&&config.tracks[key])void load(config.tracks[key])
 }
 export async function music(key,force=false){
  if(key===wanted&&!force)return

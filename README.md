@@ -61,7 +61,7 @@ The game saves to localStorage per browser, origin and publishing directory. Use
 
 ### Limitations and troubleshooting
 
-- Final tunnel art, music, recorded effects and approved training content are outstanding. The original temporary logo, tunnel SVG, synthesized cues and fictional activities are replaceable. Missing music is silent. Optional audio requests can show 404s in developer tools.
+- Final tunnel art, title and file-select music, recorded effects and approved training content are outstanding. The original temporary logo, tunnel SVG, synthesized cues and fictional activities are replaceable. Missing music is silent. Optional audio requests can show 404s in developer tools.
 - If startup fails, read the named configuration error, check case-sensitive paths, restore valid JSON and reload over HTTP. Hard-refresh after changing assets. For silent audio, interact with the site, check slot volumes and confirm local files and codec support.
 - If a room is inaccessible, check Enabled, elevator requirements and the current slot. Changing randomization requires explicit Reshuffle Rooms after play begins. If a file is unreadable, import a known backup into a separate slot before considering reset.
 - Use one tab per live session. Timer readings, open dialogs, editor drafts, dice results and in-flight animation are temporary. Very small screens may require scrolling. Test the actual projector and sound system before training.
