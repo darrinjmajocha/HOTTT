@@ -8,6 +8,6 @@
   "minutes": 5,
   "music": true,
   "sfx": true,
-  "musicVolume": 70,
-  "sfxVolume": 80
+  "musicVolume": 30,
+  "sfxVolume": 100
 }

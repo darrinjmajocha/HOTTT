@@ -43,7 +43,10 @@ const server=require('node:http').createServer((req,res)=>{
  await go('manage');await go('edit',0)
  await p.fill('[name=title]','<b>Private title</b>');await go('back');await go('dismiss')
  await go('add');await p.locator('[name=role]').last().fill('Guest');await go('saveEdit');await go('back')
- await go('options');await p.uncheck('[name=randomize]');await p.uncheck('[name=sfx]')
+ await go('options')
+ assert.equal(await p.inputValue('[name=musicVolume]'),'30')
+ assert.equal(await p.inputValue('[name=sfxVolume]'),'100')
+ await p.uncheck('[name=randomize]');await p.uncheck('[name=sfx]')
  await p.selectOption('[name=timer]','Elapsed');await p.selectOption('[name=textSize]','Extra Large')
  await go('back');await go('play');await go('dismiss')
  assert(!(await p.locator('main').innerHTML()).includes('Private'))
@@ -100,6 +103,13 @@ const server=require('node:http').createServer((req,res)=>{
    }else await go('leave')
    if(await p.locator('dialog[open]').count())await go('ack')
   }
+  assert.equal(await p.locator('.spot.done').count(),4)
+  assert.equal(await p.locator('.door[aria-label$="completed"]').count(),4)
+  assert(await p.locator('.spot.done').evaluateAll(spots=>spots.every(el=>{
+   const marker=el.getBoundingClientRect(),door=el.nextElementSibling.getBoundingClientRect()
+   return getComputedStyle(el).backgroundImage.includes('completed.svg')&&
+    Math.abs(marker.left+marker.width/2-door.left-door.width/2)<1
+  })))
  }
  const end=await state()
  assert.equal(end.completed.length,24)
@@ -158,7 +168,7 @@ const server=require('node:http').createServer((req,res)=>{
   assert.equal(cues.length,before+1)
   const cue=cues.at(-1)
   assert.equal(+cue.opacity,0)
-  assert(Math.abs(cue.time-black-1000)<180&&Math.abs(reveal-cue.time-1000)<180,JSON.stringify({cue,black,reveal}))
+  assert(Math.abs(cue.time-black-1500)<180&&Math.abs(reveal-cue.time-1500)<180,JSON.stringify({cue,black,reveal}))
   console.log(key,'black interval',Math.round(reveal-black),'ms, music after',Math.round(cue.time-black),'ms')
   await motion.waitForSelector('main:not([aria-busy])',{state:'attached'})
  }

@@ -19,7 +19,9 @@ Music belongs in `assets/audio/music/`. Sample numbers use the original recordin
 
 Floor 2 loops the entire recording. Its `loopStart` is zero and `loopEnd` is null, so the end follows the decoded duration even if the file is replaced. For sample-based tracks, a recording up to 20 ms shorter than the requested boundary uses the available end. Longer discrepancies trigger the full-track fallback.
 
-Every floor entrance uses a 750 ms fade to black, two seconds of black with the floor track starting halfway, then a 750 ms reveal. Reduced motion skips the opacity ramps. Edit floorFade and floorBlack in config/transitions.json. Music continues under the completion cues. A slow network or unavailable codec can delay or silence audio without blocking the reveal.
+Every floor entrance uses a 750 ms fade to black, three seconds of black with the floor track starting 1.5 seconds in, then a 750 ms reveal. Reduced motion skips the opacity ramps. Edit floorFade and floorBlack in config/transitions.json. Music continues under the completion cues. A slow network or unavailable codec can delay or silence audio without blocking the reveal.
+
+New slots start at 30% music and 100% sound effects. Existing saves keep their own levels. Change them in Options under Audio.
 
 Effects belong in `assets/audio/sfx/`. The following names map to the synthesized fallback cues.
 

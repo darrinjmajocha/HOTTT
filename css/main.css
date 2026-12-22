@@ -65,9 +65,11 @@ main.floor{background:var(--ink)}
 #actor,.door,.spot{position:absolute;transform:translate(-50%,-100%)}
 #actor,.spot{pointer-events:none}
 .spot{transform:translate(-50%,-50%);width:5.45%;height:7.7%;border-radius:50%;display:grid;place-content:center;font:bold 2.35cqw/1 system-ui;color:white;z-index:1}
-.done,.off,.fallback .spot{background:#c51b29;box-shadow:0 0 0 .24cqw #501d26,inset 0 0 0 .23cqw #ff936b}
-.off,.fallback .spot:not(.done){background:#453e5c}
-.spot.done:before{content:'✓';position:absolute;bottom:10.8cqw;left:50%;transform:translateX(-50%);background:#ac182d;border:.2cqw solid white;padding:.2cqw}
+.off,.fallback .spot:not(.done){background:#453e5c;box-shadow:0 0 0 .24cqw #501d26,inset 0 0 0 .23cqw #ff936b}
+/* Cover the baked-in gold footprint in 1536 × 512 scene units. */
+.spot.done{width:calc(100% * 88 / 1536);height:calc(100% * 40 / 512);border-radius:0;background:url(../assets/ui/completed.svg) center/100% 100% no-repeat;image-rendering:pixelated}
+.scene[data-floor="A"] .done{width:calc(100% * 92 / 1536);height:calc(100% * 44 / 512);margin-top:calc(100% * 2 / 1536)}
+.spot.done:before{content:'';position:absolute;bottom:10.8cqw;left:50%;transform:translateX(-50%);width:2.8cqw;height:2.8cqw;background:#ac182d url(../assets/ui/check.svg) center/76% auto no-repeat;border:.2cqw solid white}
 #actor{z-index:2;aspect-ratio:1}
 .door{z-index:3;width:15%;height:84%;background:none;border:.34cqw solid transparent;box-shadow:none;padding:0;transform:translate(-50%,-92%)}
 .door:hover,.door:focus-visible{outline:none;border-color:var(--yellow);box-shadow:inset 0 0 0 .2cqw #22142b,0 0 0 .2cqw #22142b;background:#ffda5c12}
