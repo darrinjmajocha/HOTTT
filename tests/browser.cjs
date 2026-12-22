@@ -203,8 +203,13 @@ const server=require('node:http').createServer((req,res)=>{
  const tracks=JSON.parse(fs.readFileSync('config/audio.json')).tracks
  for(const [i,key] of ['1','2','3','4','5','A'].entries()){
   const t=tracks[key],actual=points[i]
-  assert(Math.abs(actual.start-t.loopStartSample/t.sampleRate)<.00001)
-  assert(Math.abs(actual.end-Math.min(actual.duration,t.loopEndSample/t.sampleRate))<.00001)
+  if(key==='2'){
+   assert.equal(actual.start,0)
+   assert.equal(actual.end,actual.duration)
+  }else{
+   assert(Math.abs(actual.start-t.loopStartSample/t.sampleRate)<.00001)
+   assert(Math.abs(actual.end-Math.min(actual.duration,t.loopEndSample/t.sampleRate))<.00001)
+  }
   console.log('Decoded',key,actual.start,actual.end,actual.duration)
  }
  assert.deepEqual(errors,[])

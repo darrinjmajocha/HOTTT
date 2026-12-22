@@ -11,13 +11,13 @@ Music belongs in `assets/audio/music/`. Sample numbers use the original recordin
 | title.ogg | — | — | — |
 | file-select.ogg | — | — | — |
 | floor-1.ogg | 44100 | 164164 | 2015939 |
-| floor-2.ogg | 48000 | 0 | 1850560 |
+| floor-2.ogg | 48000 | 0 | End of file |
 | floor-3.ogg | 44100 | 595976 | 1358363 |
 | floor-4.ogg | 44100 | 358672 | 1784235 |
 | floor-5.ogg | 44100 | 68632 | 1942871 |
 | floor-a.ogg | 44100 | 446693 | 3901251 |
 
-Floor 2 requests 1,850,560 samples. Its Ogg container ends at 1,850,319. For a decoded recording up to 20 ms shorter than a requested sample boundary, playback uses the available end. Longer discrepancies trigger the usual full-track fallback. Replace the recording with a complete export to recover any trimmed samples.
+Floor 2 loops the entire recording. Its `loopStart` is zero and `loopEnd` is null, so the end follows the decoded duration even if the file is replaced. For sample-based tracks, a recording up to 20 ms shorter than the requested boundary uses the available end. Longer discrepancies trigger the full-track fallback.
 
 Every floor entrance uses a 750 ms fade to black, two seconds of black with the floor track starting halfway, then a 750 ms reveal. Reduced motion skips the opacity ramps. Edit floorFade and floorBlack in config/transitions.json. Music continues under the completion cues. A slow network or unavailable codec can delay or silence audio without blocking the reveal.
 

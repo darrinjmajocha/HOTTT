@@ -32,9 +32,8 @@
       "alternatives": [],
       "loop": true,
       "volume": 1,
-      "sampleRate": 48000,
-      "loopStartSample": 0,
-      "loopEndSample": 1850560
+      "loopStart": 0,
+      "loopEnd": null
     },
     "3": {
       "src": "assets/audio/music/floor-3.ogg",

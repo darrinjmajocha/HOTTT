@@ -67,10 +67,11 @@ for(const [name,ids,ms] of [['idle',[1,2,1,2],200],['right',[13,14,15,14],150],[
 }
 assert.deepEqual(a.idle.mirrorX,[2])
 const tracks=json('config/audio').tracks
-for(const [f,rate,first,last] of [['1',44100,164164,2015939],['2',48000,0,1850560],['3',44100,595976,1358363],['4',44100,358672,1784235],['5',44100,68632,1942871],['A',44100,446693,3901251]]){
+for(const [f,rate,first,last] of [['1',44100,164164,2015939],['3',44100,595976,1358363],['4',44100,358672,1784235],['5',44100,68632,1942871],['A',44100,446693,3901251]]){
  assert.deepEqual(bounds(tracks[f],120),[first/rate,last/rate])
 }
-assert.deepEqual(bounds(tracks['2'],1850319/48000),[0,1850319/48000])
+assert.equal(tracks['2'].loop,true)
+for(const duration of [1850319/48000,47.5])assert.deepEqual(bounds(tracks['2'],duration),[0,duration])
 assert.equal(readdirSync('assets/sprites/ritchie').length,48)
 for(const {markers} of Object.values(json('config/floors'))){
  assert(Math.abs((markers[4][0]-markers[0][0])/a.speed-2)<.02)
