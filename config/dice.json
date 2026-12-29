@@ -1,0 +1,89 @@
+{
+  "context": {
+    "title": "Context Check",
+    "question": "What do I know?",
+    "direction": "Keep established facts consistent. Share essential information freely.",
+    "tiers": [
+      {
+        "title": "Very Limited Information",
+        "text": "You have very little additional information. The facilitator provides only the most basic relevant detail, if available."
+      },
+      {
+        "title": "Limited Information",
+        "text": "You remember one small detail that may help you understand the situation."
+      },
+      {
+        "title": "Some Familiarity",
+        "text": "You have a reasonable amount of background information. The facilitator provides one or two useful details."
+      },
+      {
+        "title": "Detailed Information",
+        "text": "You are familiar with the circumstances. The facilitator provides additional relevant context."
+      },
+      {
+        "title": "Extensive Information",
+        "text": "You have substantial relevant knowledge. The facilitator provides the available background information that your character could reasonably know."
+      }
+    ]
+  },
+  "resource": {
+    "title": "Resource Check",
+    "question": "What could help me?",
+    "direction": "Use known resources and essential help at any time.",
+    "tiers": [
+      {
+        "title": "Gentle Nudge",
+        "text": "Pause and identify what kind of assistance you need. The facilitator may provide a broad guiding question."
+      },
+      {
+        "title": "Helpful Reminder",
+        "text": "The facilitator provides a general hint about where you might find support or information."
+      },
+      {
+        "title": "Resource Category",
+        "text": "The facilitator identifies the type of resource or support system that may be helpful."
+      },
+      {
+        "title": "Specific Resource",
+        "text": "The facilitator identifies a relevant resource, department, staff member, or reference material."
+      },
+      {
+        "title": "Strong Resource Recall",
+        "text": "The facilitator identifies a relevant resource and explains how you could access or use it."
+      }
+    ]
+  },
+  "reaction": {
+    "title": "Reaction Check",
+    "question": "How might I react?",
+    "direction": "Use only what feels comfortable for this moment.",
+    "tiers": []
+  },
+  "outcome": {
+    "title": "Outcome Check",
+    "question": "What happens next?",
+    "direction": "Name the immediate objective first. Choose a plausible development without grading the RA.",
+    "tiers": [
+      {
+        "title": "Significant Complication",
+        "text": "The situation becomes more difficult. The facilitator introduces a substantial but realistic complication."
+      },
+      {
+        "title": "Minor Complication",
+        "text": "The intended result is not fully achieved. An additional obstacle or concern emerges."
+      },
+      {
+        "title": "Mixed Outcome",
+        "text": "Some progress is made, but an unresolved issue remains."
+      },
+      {
+        "title": "Favorable Outcome",
+        "text": "The immediate objective is largely achieved."
+      },
+      {
+        "title": "Very Favorable Outcome",
+        "text": "The immediate objective is achieved with a particularly helpful or constructive development."
+      }
+    ]
+  }
+}

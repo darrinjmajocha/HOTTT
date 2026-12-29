@@ -2,9 +2,11 @@
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import * as m from '../js/model.js'
+import {configure,newRound,recordFor} from '../js/tabletop.js'
 import {bounds} from '../js/audio.js'
 const json=p=>JSON.parse(readFileSync(p+'.json','utf8'))
 const settings={...json('config/defaults'),...json('config/progression')}
+configure({defaults:settings,people:json('config/participants'),badges:json('config/badges'),styles:json('config/interaction-styles'),reactions:json('config/reactions'),dice:json('config/dice')})
 const pack=json('examples/example-scenario-pack')
 const activities=m.validatePack(pack)
 assert.deepEqual(activities,[...json('data/default-scenarios'),...json('data/default-puzzles')])
@@ -17,6 +19,7 @@ const start=()=>{
 }
 function finish(s,f,i){
  s.floor=f;s.pos=m.doors[i];s.active=m.at(s).id;s.screen='activity'
+ s.round=newRound(m.at(s),recordFor(s,m.at(s)))
  m.complete(s);m.complete(s)
  m.validateSave(JSON.parse(JSON.stringify(s)))
  m.home(s)

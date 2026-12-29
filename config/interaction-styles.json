@@ -1,0 +1,32 @@
+[
+  {
+    "id": "collaborative",
+    "name": "Collaborative",
+    "description": "Wants to understand different perspectives and work together."
+  },
+  {
+    "id": "avoidant",
+    "name": "Avoidant",
+    "description": "Prefers to withdraw or minimize involvement in the conflict."
+  },
+  {
+    "id": "confrontational",
+    "name": "Confrontational",
+    "description": "Expresses concerns directly and challenges others."
+  },
+  {
+    "id": "accommodating",
+    "name": "Accommodating",
+    "description": "Prioritizes keeping the peace and may concede quickly."
+  },
+  {
+    "id": "compromising",
+    "name": "Compromising",
+    "description": "Looks for a middle ground."
+  },
+  {
+    "id": "freestyle",
+    "name": "Freestyle",
+    "description": "Respond naturally without a predetermined style."
+  }
+]

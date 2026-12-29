@@ -1,0 +1,89 @@
+{
+  "faces": [
+    {
+      "id": "defensive",
+      "name": "Defensive",
+      "description": "You feel blamed or misunderstood.",
+      "direction": "Explain your perspective or defend your actions.",
+      "image": "assets/reactions/defensive.png"
+    },
+    {
+      "id": "frustrated",
+      "name": "Frustrated",
+      "description": "You are becoming irritated with the situation.",
+      "direction": "Express what is bothering you.",
+      "image": "assets/reactions/frustrated.png"
+    },
+    {
+      "id": "withdrawn",
+      "name": "Withdrawn",
+      "description": "You would prefer to disengage from the conversation.",
+      "direction": "Give shorter answers or express hesitation about continuing.",
+      "image": "assets/reactions/withdrawn.png"
+    },
+    {
+      "id": "uncertain",
+      "name": "Uncertain",
+      "description": "You are unsure how to respond or what happens next.",
+      "direction": "Ask for clarification or express uncertainty.",
+      "image": "assets/reactions/uncertain.png"
+    },
+    {
+      "id": "receptive",
+      "name": "Receptive",
+      "description": "You are willing to hear another perspective.",
+      "direction": "Listen, acknowledge the concern, or ask a constructive question.",
+      "image": "assets/reactions/receptive.png"
+    },
+    {
+      "id": "cooperative",
+      "name": "Cooperative",
+      "description": "You are willing to work toward a solution.",
+      "direction": "Offer a suggestion or express willingness to help.",
+      "image": "assets/reactions/cooperative.png"
+    }
+  ],
+  "weights": {
+    "collaborative": [
+      5,
+      5,
+      5,
+      10,
+      35,
+      40
+    ],
+    "avoidant": [
+      15,
+      10,
+      40,
+      20,
+      10,
+      5
+    ],
+    "confrontational": [
+      35,
+      35,
+      5,
+      10,
+      10,
+      5
+    ],
+    "accommodating": [
+      5,
+      5,
+      15,
+      15,
+      25,
+      35
+    ],
+    "compromising": [
+      10,
+      10,
+      5,
+      15,
+      30,
+      30
+    ],
+    "freestyle": null
+  }
+}

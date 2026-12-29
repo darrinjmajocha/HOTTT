@@ -1,4 +1,35 @@
-# Acceptance record · HOTTT 0.1.0
+# Acceptance record · HOTTT 0.2.0
+
+## Tabletop update
+
+Run from the repository root. Tests use Node with ES module support and an installed browser. For optional browser testing install playwright, jsqr, pngjs, pdf-lib and jszip in a separate developer directory and point NODE_PATH at its node_modules. The production game needs none of those installations.
+
+```sh
+node --experimental-default-type=module tests/model.mjs
+node --experimental-default-type=module tests/tabletop.mjs
+node tests/browser.cjs
+node tests/tabletop-browser.cjs
+```
+
+Set BROWSER to msedge for the Edge channel. Set HOTTT_SHOTS to an existing local output directory to retain UI screenshots. Both browser suites use isolated profiles and a local /training-demo/ prefix. The activity sweep shortens the blackout for speed. The separate motion test uses production fades.
+
+### Executed checks
+
+| Suite | Results |
+| --- | --- |
+| Node model and tabletop | Passed progression, assignments, 0.1.0 migration, pack support, duplicate credit prevention, correction, all 24 stickers, all six achievements, malformed data, 100,000 D20 draws, every tier endpoint, override inheritance and 44.1/48 kHz boundaries. Negative loop tests intentionally log warnings. |
+| Reaction distributions | Passed 120,000 seeded draws per configuration for five weighted styles, freestyle, no target, invalid weights and weighting off. Each proportion was within 0.6 percentage points of the target. |
+| Chrome regression | Passed startup, file independence, no-roster play, settings, editor, all 24 activities, review, dice, storage restrictions, import/export, notifications, projector checks, walking and elevator timing. Verified six real decoded tracks, Floor 2 to file end, blackout near three seconds and audio near 1.5 seconds. |
+| Chrome and Edge tabletop | Passed setup with 16 participants including duplicate names, unused colors, late arrival, inactive and restored participants, renaming with history, manual and random casting, duplicate prevention, insufficient actors, content notice and hidden preview. Checked character cards at 1280 × 720, 1366 × 768 and 1920 × 1080. Passed page and timer continuity, manual and random styles, fixed-style cancel, reaction reroll, manual selection, pin, clear, reload, interpreted dice and overlapping input. |
+| Chrome and Edge recognition | Passed puzzle participation, reassignment, review, CSV, empty and fully earned passport rendering, PNG decode, PDF parsing, ZIP with 16 entries, independent QR image decoding with jsQR and opening the decoded link at 390 × 844 in fresh storage. Mobile PNG and PDF downloads, malformed links, disabling QR, pack isolation, old local save and pack migration, and full save transfer passed. |
+| Offline Web Audio | Passed an isolated render with a 48 kHz source reference and an 8 kHz output buffer. The introduction played once and the selected regions repeated in order. |
+| Kit | Verified all 36 runtime PNG files and both reference sheets against the ZIP. All sticker and badge images are transparent 128 × 128 RGBA and all faces are transparent 96 × 96 RGBA. |
+
+### Still manual
+
+Test physical phone cameras at room distance, real projectors, Safari and Firefox, screen readers, final recordings by ear and the approved training content with a facilitator. Browser emulation cannot determine physical scan range or room acoustics.
+
+## Earlier 0.1.0 baseline and historical measurements
 
 Run the following from the extracted project root. The hosted site itself needs no developer packages.
 

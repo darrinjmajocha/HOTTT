@@ -1,16 +1,7 @@
 // Optional development harness. Run from the HOTTT directory with Playwright available.
 const {chromium}=require('playwright')
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
-const types={html:'text/html',css:'text/css',js:'application/javascript',jpg:'image/jpeg',png:'image/png',json:'application/json',svg:'image/svg+xml',ttf:'font/ttf'}
-const server=require('node:http').createServer((req,res)=>{
- const name=new URL(req.url,'http://localhost').pathname.replace(/^\/training-demo\//,'')
- const file=path.resolve(name||'index.html')
- if(!file.startsWith(process.cwd()+path.sep)){res.writeHead(403);res.end();return}
- fs.readFile(file,(err,data)=>{
-  if(err){res.writeHead(404);res.end();return}
-  res.setHeader('Content-Type',types[file.split('.').pop()]||'application/octet-stream');res.end(data)
- })
-})
+const server=require('./server.cjs')
 ;(async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
  const url='http://127.0.0.1:'+server.address().port+'/training-demo/'
@@ -20,7 +11,7 @@ const server=require('node:http').createServer((req,res)=>{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.on('response',r=>{if(r.status()>=400&&!r.url().includes('/audio/'))errors.push(r.url())})
- p.setDefaultTimeout(4500)
+ p.setDefaultTimeout(10000)
  const btn=(id,i)=>p.locator('[data-go="'+id+'"]'+(i==null?'':'[data-i="'+i+'"]')).first()
  // Shorten only the broad flow suite. The motion page uses production timing.
  await p.route('**/config/transitions.json',r=>r.fulfill({json:{...JSON.parse(fs.readFileSync('config/transitions.json')),floorBlack:20}}))
@@ -48,7 +39,7 @@ const server=require('node:http').createServer((req,res)=>{
  assert.equal(await p.inputValue('[name=sfxVolume]'),'100')
  await p.uncheck('[name=randomize]');await p.uncheck('[name=sfx]')
  await p.selectOption('[name=timer]','Elapsed');await p.selectOption('[name=textSize]','Extra Large')
- await go('back');await go('play');await go('dismiss')
+ await go('back');await go('play');await go('skip');await go('dismiss')
  assert(!(await p.locator('main').innerHTML()).includes('Private'))
  await go('dest',2);await go('travel','3');assert((await p.innerText('#locked')).includes('Floor 2'));await go('dismiss')
  for(const [width,height] of [[1280,720],[1366,768],[1920,1080],[2560,1440],[3840,2160]]){
@@ -65,7 +56,7 @@ const server=require('node:http').createServer((req,res)=>{
  await move(0);await go('dest',0)
  assert.equal(await p.innerText('article h1'),'<b>Private title</b>')
  assert.equal(await p.locator('article h1 b').count(),0)
- await go('tick');await go('dice')
+ await go('tick');await go('dice');await go('free')
  for(const n of [4,6,8,10,12,20,100]){
   await go('roll',n);const v=Number((await p.innerText('#die')).split(/\s+/).pop());assert(v>=1&&v<=n)
  }
@@ -116,7 +107,7 @@ const server=require('node:http').createServer((req,res)=>{
  assert.deepEqual(end.seen,['2','3','4','5','milestone','full'])
  console.log('PASS 24 activities and all notifications')
  await p.addInitScript(()=>{Storage.prototype.setItem=()=>{throw Error('quota')}})
- await p.goto(url);await go('start');await go('slot',3);await go('play');await go('dismiss')
+ await p.goto(url);await go('start');await go('slot',3);await go('play');await go('skip');await go('dismiss')
  assert(await p.isVisible('#warning'));await go('pause');await go('export')
  // Route a generated mono 8 kHz WAV into a configured source without shipping media.
  const wav=Buffer.alloc(16044)
@@ -141,7 +132,7 @@ const server=require('node:http').createServer((req,res)=>{
  console.log('PASS storage fallback, missing audio, generated WAV loop and subdirectory paths')
  const motion=await browser.newPage({reducedMotion:'no-preference',viewport:{width:1366,height:768}})
  motion.on('pageerror',e=>errors.push(e.message))
- motion.setDefaultTimeout(5000)
+ motion.setDefaultTimeout(10000)
  const click=(key,i)=>motion.click('[data-go="'+key+'"]'+(i===undefined?'':'[data-i="'+i+'"]'))
  const delay=ms=>motion.waitForTimeout(ms)
  await motion.addInitScript(()=>{
@@ -172,7 +163,7 @@ const server=require('node:http').createServer((req,res)=>{
   console.log(key,'black interval',Math.round(reveal-black),'ms, music after',Math.round(cue.time-black),'ms')
   await motion.waitForSelector('main:not([aria-busy])',{state:'attached'})
  }
- await entrance('play');await click('dismiss')
+ await click('play');await delay(220);await entrance('skip');await click('dismiss')
  await motion.waitForFunction(()=>document.querySelector('#actor').style.transform.includes('scaleX(-1)'))
  assert(await motion.evaluate(()=>{
   const actor=document.querySelector('#actor'),a=actor.getBoundingClientRect(),d=document.querySelector('.door[data-i="2"]').getBoundingClientRect()

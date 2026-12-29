@@ -1,0 +1,309 @@
+[
+  {
+    "id": "activity-01",
+    "name": "First Step",
+    "image": "assets/badges/activities/activity-01.png",
+    "enabled": true,
+    "activityId": "sample-1-1",
+    "floor": "1",
+    "description": "Take part in The first hello.",
+    "code": 1
+  },
+  {
+    "id": "activity-02",
+    "name": "Key Holder",
+    "image": "assets/badges/activities/activity-02.png",
+    "enabled": true,
+    "activityId": "sample-1-2",
+    "floor": "1",
+    "description": "Take part in Lights out.",
+    "code": 2
+  },
+  {
+    "id": "activity-03",
+    "name": "Knock Knock",
+    "image": "assets/badges/activities/activity-03.png",
+    "enabled": true,
+    "activityId": "sample-1-3",
+    "floor": "1",
+    "description": "Take part in The empty chair.",
+    "code": 3
+  },
+  {
+    "id": "activity-04",
+    "name": "Hallway Helper",
+    "image": "assets/badges/activities/activity-04.png",
+    "enabled": true,
+    "activityId": "sample-1-4",
+    "floor": "1",
+    "description": "Take part in Lost in the laundry.",
+    "code": 4
+  },
+  {
+    "id": "activity-05",
+    "name": "Building Blocks",
+    "image": "assets/badges/activities/activity-05.png",
+    "enabled": true,
+    "activityId": "sample-2-1",
+    "floor": "2",
+    "description": "Take part in The shared shelf.",
+    "code": 5
+  },
+  {
+    "id": "activity-06",
+    "name": "Strong Foundation",
+    "image": "assets/badges/activities/activity-06.png",
+    "enabled": true,
+    "activityId": "sample-2-2",
+    "floor": "2",
+    "description": "Take part in Practice time.",
+    "code": 6
+  },
+  {
+    "id": "activity-07",
+    "name": "Brick by Brick",
+    "image": "assets/badges/activities/activity-07.png",
+    "enabled": true,
+    "activityId": "sample-2-3",
+    "floor": "2",
+    "description": "Take part in Group chat gap.",
+    "code": 7
+  },
+  {
+    "id": "activity-08",
+    "name": "Cornerstone",
+    "image": "assets/badges/activities/activity-08.png",
+    "enabled": true,
+    "activityId": "sample-2-4",
+    "floor": "2",
+    "description": "Take part in The borrowed mug.",
+    "code": 8
+  },
+  {
+    "id": "activity-09",
+    "name": "Snow Day",
+    "image": "assets/badges/activities/activity-09.png",
+    "enabled": true,
+    "activityId": "sample-3-1",
+    "floor": "3",
+    "description": "Take part in Snow day plans.",
+    "code": 9
+  },
+  {
+    "id": "activity-10",
+    "name": "Warm Welcome",
+    "image": "assets/badges/activities/activity-10.png",
+    "enabled": true,
+    "activityId": "sample-3-2",
+    "floor": "3",
+    "description": "Take part in Winter blues and routines.",
+    "code": 10
+  },
+  {
+    "id": "activity-11",
+    "name": "Breaking the Ice",
+    "image": "assets/badges/activities/activity-11.png",
+    "enabled": true,
+    "activityId": "sample-3-3",
+    "floor": "3",
+    "description": "Take part in A crowded entryway.",
+    "code": 11
+  },
+  {
+    "id": "activity-12",
+    "name": "Winter Warrior",
+    "image": "assets/badges/activities/activity-12.png",
+    "enabled": true,
+    "activityId": "sample-3-4",
+    "floor": "3",
+    "description": "Take part in Video calls home.",
+    "code": 12
+  },
+  {
+    "id": "activity-13",
+    "name": "Creative Spark",
+    "image": "assets/badges/activities/activity-13.png",
+    "enabled": true,
+    "activityId": "sample-4-1",
+    "floor": "4",
+    "description": "Take part in New to the club.",
+    "code": 13
+  },
+  {
+    "id": "activity-14",
+    "name": "Problem Solver",
+    "image": "assets/badges/activities/activity-14.png",
+    "enabled": true,
+    "activityId": "sample-4-2",
+    "floor": "4",
+    "description": "Take part in Whose mural?.",
+    "code": 14
+  },
+  {
+    "id": "activity-15",
+    "name": "Bright Idea",
+    "image": "assets/badges/activities/activity-15.png",
+    "enabled": true,
+    "activityId": "sample-4-3",
+    "floor": "4",
+    "description": "Take part in The invisible organizer.",
+    "code": 15
+  },
+  {
+    "id": "activity-16",
+    "name": "Connected Community",
+    "image": "assets/badges/activities/activity-16.png",
+    "enabled": true,
+    "activityId": "sample-4-4",
+    "floor": "4",
+    "description": "Take part in Showcase access.",
+    "code": 16
+  },
+  {
+    "id": "activity-17",
+    "name": "Night Owl",
+    "image": "assets/badges/activities/activity-17.png",
+    "enabled": true,
+    "activityId": "sample-5-1",
+    "floor": "5",
+    "description": "Take part in Late game night.",
+    "code": 17
+  },
+  {
+    "id": "activity-18",
+    "name": "After Hours",
+    "image": "assets/badges/activities/activity-18.png",
+    "enabled": true,
+    "activityId": "sample-5-2",
+    "floor": "5",
+    "description": "Take part in A message misread.",
+    "code": 18
+  },
+  {
+    "id": "activity-19",
+    "name": "On the Clock",
+    "image": "assets/badges/activities/activity-19.png",
+    "enabled": true,
+    "activityId": "sample-5-3",
+    "floor": "5",
+    "description": "Take part in Last-minute visitors.",
+    "code": 19
+  },
+  {
+    "id": "activity-20",
+    "name": "Guiding Light",
+    "image": "assets/badges/activities/activity-20.png",
+    "enabled": true,
+    "activityId": "sample-5-4",
+    "floor": "5",
+    "description": "Take part in Passing the baton.",
+    "code": 20
+  },
+  {
+    "id": "activity-21",
+    "name": "Puzzle Piece",
+    "image": "assets/badges/activities/activity-21.png",
+    "enabled": true,
+    "activityId": "sample-A-1",
+    "floor": "A",
+    "description": "Take part in Paper bridge.",
+    "code": 21
+  },
+  {
+    "id": "activity-22",
+    "name": "Brain Power",
+    "image": "assets/badges/activities/activity-22.png",
+    "enabled": true,
+    "activityId": "sample-A-2",
+    "floor": "A",
+    "description": "Take part in Silent sequence.",
+    "code": 22
+  },
+  {
+    "id": "activity-23",
+    "name": "Crack the Code",
+    "image": "assets/badges/activities/activity-23.png",
+    "enabled": true,
+    "activityId": "sample-A-3",
+    "floor": "A",
+    "description": "Take part in Map pairs.",
+    "code": 23
+  },
+  {
+    "id": "activity-24",
+    "name": "Tunnel Explorer",
+    "image": "assets/badges/activities/activity-24.png",
+    "enabled": true,
+    "activityId": "sample-A-4",
+    "floor": "A",
+    "description": "Take part in Community quilt.",
+    "code": 24
+  },
+  {
+    "id": "role-responding-ra",
+    "name": "Stepping Up",
+    "image": "assets/badges/participation/role-responding-ra.png",
+    "enabled": true,
+    "requires": {
+      "ra": 1
+    },
+    "description": "Respond as an RA.",
+    "code": 25
+  },
+  {
+    "id": "role-actor",
+    "name": "In Character",
+    "image": "assets/badges/participation/role-actor.png",
+    "enabled": true,
+    "requires": {
+      "actor": 1
+    },
+    "description": "Portray a character.",
+    "code": 26
+  },
+  {
+    "id": "role-puzzle",
+    "name": "Puzzle Participant",
+    "image": "assets/badges/participation/role-puzzle.png",
+    "enabled": true,
+    "requires": {
+      "puzzle": 1
+    },
+    "description": "Join a puzzle.",
+    "code": 27
+  },
+  {
+    "id": "milestone-versatile",
+    "name": "Both Sides",
+    "image": "assets/badges/milestones/milestone-versatile.png",
+    "enabled": true,
+    "requires": {
+      "ra": 1,
+      "actor": 1
+    },
+    "description": "Try both responding and acting.",
+    "code": 28
+  },
+  {
+    "id": "milestone-five",
+    "name": "High Five",
+    "image": "assets/badges/milestones/milestone-five.png",
+    "enabled": true,
+    "requires": {
+      "total": 5
+    },
+    "description": "Take part in five activities.",
+    "code": 29
+  },
+  {
+    "id": "milestone-all-floors",
+    "name": "Floor Explorer",
+    "image": "assets/badges/milestones/milestone-all-floors.png",
+    "enabled": true,
+    "requires": {
+      "floors": 5
+    },
+    "description": "Participate on each numbered floor.",
+    "code": 30
+  }
+]

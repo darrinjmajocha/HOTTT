@@ -19,7 +19,7 @@ export function files(){
 export function menu(s,i,paused){
  const controls=paused?button('resume','Resume','gold')+button('options','Options')+button('manage','Scenario Management')+button('export','Export Save')+button('help','View Instructions')+fullscreen()+button('files','Return to File Select'):
  button('play',s.lastPlayed?'Continue':'Play','gold')+button('options','Options')+button('manage','Scenario Management')+packControls+button('import','Import Save')+button('export','Export Save')+button('rename','Rename File')+button('reset','Reset File')+back
- return panel(esc(s.name),'<div class="grid">'+controls+'</div>',(paused?'Session Menu':'Slot 0'+(i+1))+' / '+stats(s).percent+'% complete')
+ return panel(esc(s.name),'<div class="grid">'+controls+'</div><nav>'+button('roster','Participants')+button('summary','Session Summary')+'</nav>',(paused?'Session Menu':'Slot 0'+(i+1))+' / '+stats(s).percent+'% complete')
 }
 export function elevator(s){
  return '<div class="lift">'+['5','4','3','2','1','A'].map(f=>{
@@ -31,5 +31,5 @@ export const helpText='<p>Select a door or machine to move. Select it again to e
 export function notice(s,k){
  const t=stats(s),full=k==='full'
  if(!full&&k!=='milestone')return [label(k)+' Unlocked!','<p>The elevator can now take you to '+label(k)+'.</p>',button('ack','Continue','gold')]
- return [full?'100% Complete!':'Training Milestone Reached!',`<p>${full?'Congratulations! You’ve completed every available activity.':'You’ve reached the Floor 5 goal. Keep exploring or finish here.'}</p><p>${t.r} scenarios · ${t.p} puzzles · ${t.total-t.n} remaining</p>${full?'<div class="grid">'+floors.map(f=>label(f)+' · '+stats(s,f).n+'/'+stats(s,f).total).map(x=>'<b>'+x+'</b>').join('')+'</div>':''}`,button('ack','Continue Exploring','gold')+button('end','Return to File Menu')+(full?button('export','Export Save'):'')]
+ return [full?'100% Complete!':'Training Milestone Reached!',`<p>${full?'Congratulations! You’ve completed every available activity.':'You’ve reached the Floor 5 goal. Keep exploring or finish here.'}</p><p>${t.r} scenarios · ${t.p} puzzles · ${t.total-t.n} remaining</p>${full?'<div class="grid">'+floors.map(f=>label(f)+' · '+stats(s,f).n+'/'+stats(s,f).total).map(x=>'<b>'+x+'</b>').join('')+'</div>':''}`,button('ack','Continue Exploring','gold')+button('noticeSummary','Session Summary')+button('end','Return to File Menu')+(full?button('export','Export Save'):'')]
 }

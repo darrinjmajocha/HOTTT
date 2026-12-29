@@ -1,5 +1,8 @@
 import {floors,copy,check,validatePack,validateSettings,validateSave,iso,fresh,assign,at,complete,home,evaluate,stats,accessible,label,needed,replaceContent} from './model.js'
-import {slots,broken,store,download} from './storage.js'
+import {slots,broken,store,download,loadSlots} from './storage.js'
+import {configure,newRound,recordFor,beginStyles,recalculate,localDate} from './tabletop.js'
+import * as people from './people.js'
+import {diceAction} from './checks.js'
 import {button,modal,close,wait,esc,$} from './ui.js'
 import * as menus from './menus.js'
 import * as editor from './editor.js'
@@ -12,7 +15,7 @@ let defaults,items,art,anim,t,s,index,page,filter='1',editing,dirty=false,busy=f
 let stack=[],confirmAction,importKind,dialogMode,origin,lastMove=0
 const reduced=()=>s?.settings.reduced||matchMedia('(prefers-reduced-motion: reduce)').matches
 const save=()=>store(index,s)
-const pack=activities=>({type:'HOTTT-Pack',schema:1,activities})
+const pack=activities=>({type:'HOTTT-Pack',schema:2,activities})
 const newSlot=()=>fresh('Training '+(index+1),defaults,items)
 const cancel=button('dismiss','Cancel')
 async function read(path){
@@ -25,8 +28,11 @@ async function read(path){
 async function boot(){
  const [d,progress,images,frames,times,sound,scenarios,puzzles]=await Promise.all(['config/defaults','config/progression','config/floors','config/animations','config/transitions','config/audio','data/default-scenarios','data/default-puzzles'].map(read))
  defaults={...d,...progress}
+ const [palette,styles,reactions,dice,badges,passports]=await Promise.all(['participants','interaction-styles','reactions','dice','badges','passports'].map(k=>read('config/'+k)))
+ configure({people:palette,styles,reactions,dice,badges,passports,defaults})
  validateSettings(defaults)
  items=validatePack(pack([...scenarios,...puzzles]))
+ loadSlots()
  art=images;anim=frames;t=times
  check(floors.every(f=>art[f]?.markers?.length===5),'Check config/floors.json for five markers per floor.')
  check(anim.speed>0&&anim.size>0,'Check config/animations.json speed and size.')
@@ -41,6 +47,8 @@ function render(view,focus){
  const screens={
   title:menus.title,files:menus.files,file:()=>menus.menu(s,index,false),pause:()=>menus.menu(s,index,true),
   options:()=>editor.options(s),manage:()=>editor.management(s,filter),edit:()=>editor.edit(s.activities[editing]),
+  roster:()=>people.roster(s,false),setup:()=>people.roster(s,true),summary:()=>people.summary(s),
+  assignment:()=>people.assignment(s),corrections:()=>people.corrections(s),correction:()=>people.assignment(s,true),
   floor:()=>hall.hall(s,art[s.floor]),activity:()=>play.activity(s),debrief:()=>play.activity(s)
  }
  // Replacing the screen must not reveal it before the audio lead-in ends.
@@ -57,8 +65,9 @@ function render(view,focus){
  }else if(['activity','debrief'].includes(view)){
   if($('#clock'))play.timer(s.settings)
   focus='article'
- }else if(view==='title'||view==='files'||view==='file'||!stack.includes('pause')&&view!=='pause')audio.music(view==='title'?'title':'file-select')
- ;(focus&&$(focus)||main.querySelector('button')||main).focus({preventScroll:true})
+ }else if(view==='assignment')audio.music(null)
+ else if(view==='title'||view==='files'||view==='file'||!stack.includes('pause')&&view!=='pause')audio.music(view==='title'?'title':'file-select')
+ ;(focus&&$(focus)||main.querySelector('#nickname,button')||main).focus({preventScroll:true})
 }
 function hint(i){if($('#hint'))$('#hint').textContent=hall.preview(s,i)}
 function ask(title,text,fn,yes='Confirm',other=''){
@@ -107,7 +116,7 @@ function back(){
  if(dialog.open)return dismiss()
  if(page==='floor')return render('pause')
  if(page==='pause')return resume()
- if(['activity','debrief'].includes(page))return leave()
+ if(['assignment','activity','debrief'].includes(page))return leave()
  if(page==='title')return
  const target=stack.pop()||(page==='files'?'title':'files')
  const go=()=>render(target,target==='files'?'.slot[data-i="'+index+'"]':target==='manage'?'[data-go=edit][data-i="'+editing+'"]':null)
@@ -115,6 +124,12 @@ function back(){
  else go()
 }
 async function resume(){
+ if(!s.rosterReady&&s.settings.profiles)return navigate('setup')
+ s.rosterReady=true
+ s.sessionDate??=localDate()
+ if(s.screen==='assignment'&&!s.settings.profiles){
+  s.round=newRound(at(s));s.screen='activity';beginStyles(at(s),s.round)
+ }
  if(s.seed===null)assign(s)
  s.lastPlayed=iso();evaluate(s);save()
  if(s.screen!=='floor'){
@@ -159,7 +174,14 @@ async function destination(i){
  hall.pose('wave')
  if(!reduced())await wait(anim.wave.ms)
  audio.cue('door-enter');audio.music(null)
- await fade(t.enter,()=>{s.active=a.id;s.screen='activity';save();render('activity')})
+ await fade(t.enter,()=>{
+  s.active=a.id
+  const review=s.completed.includes(a.id)
+  s.round=newRound(a,recordFor(s,a))
+  s.screen=!review&&s.settings.profiles?'assignment':'activity'
+  if(!review&&s.screen==='activity')beginStyles(a,s.round)
+  save();render(s.screen)
+ })
 }
 async function travel(f){
  if(!accessible(s,f)){
@@ -215,8 +237,8 @@ function option(el){
  const value=el.type==='checkbox'?el.checked:['number','range'].includes(el.type)?+el.value:el.value
  if(key.startsWith('req'))next.requirements[+key.slice(-1)]=value
  else next[key]=value
- validateSettings(next)
- const apply=()=>{s.settings=next;evaluate(s);save();audio.apply(next)}
+ try{validateSettings(next)}catch(e){el.value=s.settings[key];throw e}
+ const apply=()=>{s.settings=next;evaluate(s);if(key==='achievements')recalculate(s);save();audio.apply(next)}
  if(key.startsWith('req')||key==='unlockAll'){
   if(key.startsWith('req'))el.value=s.settings.requirements[+key.slice(-1)]
   else el.checked=s.settings.unlockAll
@@ -277,10 +299,17 @@ async function act(id,i,el){
  case 'complete':complete(s);save();audio.cue('scenario-complete');return render('debrief')
  case 'review':s.screen='debrief';save();return render('debrief')
  case 'leave':return leave()
- case 'dice':dialogMode='dice';return play.dice()
- case 'roll':return play.animateRoll(+i,reduced(),t)
+ case 'begin':beginStyles(at(s),s.round);s.screen='activity';save();return render('activity')
+ case 'page':s.round.page=1-s.round.page;save();return play.refresh(s,true)
+ case 'dice':case 'roll':case 'free':case 'last':case 'again':case 'check':case 'outcomeRoll':
+ case 'diceHelp':case 'style':case 'styles':case 'setStyle':case 'randomStyle':case 'resetStyle':
+ case 'face':case 'manualFace':case 'faceRoll':case 'setFace':case 'applyFace':case 'pin':case 'clearFace':
+  dialogMode='dice'
+  return diceAction(id,i,{s,reduced,t,save,ask,refresh:()=>play.refresh(s)})
  case 'tick':case 'resetTimer':return play.timer(s.settings,id==='resetTimer')
  case 'ack':case 'end':return ack(id==='end')
+ case 'noticeSummary':ack(false);render('pause');return navigate('summary')
+ default:return people.action(id,+i,{s,page,save,render,navigate,ask,back,resume,info})
  }
 }
 async function guard(fn){
@@ -304,7 +333,20 @@ document.addEventListener('input',e=>{
  if(e.target.closest('#edit'))dirty=true
  if(e.target.type==='range')option(e.target)
 })
-document.addEventListener('change',e=>{if(e.target.closest('#options')&&e.target.type!=='range')guard(()=>option(e.target))})
+document.addEventListener('change',e=>{
+ const el=e.target
+ if(el.matches('[data-cast],[data-puzzle]')){
+  const top=main.scrollTop
+  people.castChange(s,page==='correction',el)
+  if(page==='assignment')save()
+  render(page,el.matches('select')?'[data-cast="'+el.dataset.cast+'"]':'[data-puzzle="'+el.dataset.puzzle+'"]')
+  main.scrollTop=top
+ }
+ if(el.closest('#options')&&el.type!=='range')guard(()=>option(el))
+})
+document.addEventListener('error',e=>{
+ if(e.target.matches?.('img.face,.earned img'))e.target.hidden=true
+},true)
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 for(const event of ['pointerover','focusin'])main.addEventListener(event,e=>{const b=e.target.closest('.door');if(b&&!busy)hint(+b.dataset.i)})
 main.addEventListener('pointerout',e=>{if(e.target.closest('.door')&&!busy)hint(s.pos)})
@@ -313,6 +355,11 @@ document.addEventListener('keydown',e=>{
  const field=e.target.matches('input,textarea,select')
  if(e.key==='Escape'){e.preventDefault();if(!e.repeat&&!busy)guard(back);return}
  if(dialogMode==='rename'&&dialog.open&&e.key==='Enter'&&field){e.preventDefault();return guard(()=>act('named'))}
+ if(e.key==='Enter'&&['nickname','edit-nickname'].includes(e.target.id)){
+  e.preventDefault()
+  if(!busy&&!e.repeat)(dialog.open?dialog:main).querySelector('[data-go=editPerson],[data-go=join]')?.click()
+  return
+ }
  if(field)return
  if((busy||e.repeat)&&['Enter',' '].includes(e.key)){e.preventDefault();return}
  if(busy||e.ctrlKey||e.altKey||e.metaKey)return

@@ -44,6 +44,18 @@ Effects belong in `assets/audio/sfx/`. The following names map to the synthesize
 
 The game tolerates missing files. Audio initializes on a keyboard or pointer gesture. Background playback uses one decoded buffer source at a time. The title can be brief if Start is the first interaction.
 
+## Loop modes
+
+All indices are zero-based sample **frames** at the original source rate. The start is included and the end is exclusive. In WavePad select the intended region and use its end boundary, adding one only when reading the index of the last included frame. Do not count left and right channels separately. The player divides each index by sampleRate at full precision before applying Web Audio offsets. Device resampling does not change that calculation.
+
+This is the configured first floor.
+
+```json
+{"src":"assets/audio/music/floor-1.ogg","loop":true,"loopMode":"samples","sampleRate":44100,"loopStartSample":164164,"loopEndSample":2015939,"volume":1}
+```
+
+Set loopMode explicitly to samples or seconds. For older entries without a mode, a sampleRate selects samples. Otherwise the player uses seconds. Invalid samples, rates and ranges produce a console warning and full-track playback.
+
 ## Add music
 
 Place local files in assets/audio/music. In config/audio.json edit tracks.title, tracks.file-select, tracks.1 through tracks.5 or tracks.A. Each source path is relative to index.html. Supply encodings you have permission to distribute.
@@ -53,6 +65,7 @@ Place local files in assets/audio/music. In config/audio.json edit tracks.title,
   "src": "assets/audio/music/floor-1.ogg",
   "alternatives": ["assets/audio/music/floor-1.mp3", "assets/audio/music/floor-1.wav"],
   "loop": true,
+  "loopMode": "seconds",
   "loopStart": 5.25,
   "loopEnd": 72.8,
   "volume": 1

@@ -1,21 +1,30 @@
-# Portable saves · schema 1
+# Portable saves · schema 2
 
-Each slot is a separate JSON object in localStorage. The key contains HOTTT, schema, the site's path and a zero-based slot index. Opening an empty menu alone leaves it empty. Settings, content changes or Play initialize storage. A filename uses HOTTT-Save, a sanitized slot name and the UTC date.
+Each slot is a separate JSON object in localStorage. The key contains HOTTT, the legacy namespace 1, the site's path and a zero-based slot index. Opening an empty menu alone leaves it empty. Settings, content changes or Play initialize storage. A filename uses HOTTT-Save, a sanitized slot name and the UTC date.
 
 | Fields | Meaning |
 | --- | --- |
-| type, schema, version | HOTTT-Save, integer 1, application 0.1.0 |
+| type, schema, version | HOTTT-Save, integer 2, application 0.2.0 |
 | name, created, lastPlayed | Display name and ISO dates. Last played is null before Play |
 | settings, activities | Per-slot preferences and complete training records |
 | seed, rooms | Null seed and empty object before play. Then an unsigned 32-bit seed and four ordered IDs per floor |
 | floor, pos | String floor key and zero-based marker index. Elevator is 2 |
-| screen, active | floor, activity or debrief and current activity ID or null |
+| screen, active | floor, assignment, activity or debrief and current activity ID or null |
 | completed, unlocked | Unique IDs and earned floors. Unlock All is an independent override |
 | intro, celebrate | Pending onboarding and new completion return fanfare |
+| roster, rosterReady, sessionDate | Stable participant IDs, display names, palette slots, activity status, earned sticker and badge IDs, setup state and date |
+| round | Current cast, selected styles, temporary and pinned reactions, current page and last check |
+| records | One cast per completed activity, in role order, plus the attached sticker key |
 | pending, seen | Ordered unlock, milestone and full completion events awaiting or past dismissal |
 
 Play records the actual assignments. Asset files, music offsets and animation frames are excluded. The previous stable position survives interrupted walking. Completing records the debrief and notifications before display. An interrupted notification remains pending until dismissal. Review never adds credit.
 
 Use Export Save for backups. Import Save validates before replacement. File Select permits choosing the destination and confirms overwriting. Use a separate slot to inspect an unfamiliar file. A malformed local slot offers explicit reset or replacement by import. If browser storage fails, the page retains changes in memory and shows a warning. Export before leaving. The last persistent snapshot may be older than the session.
 
-Version 0.1.0 accepts schema 1 saves of this version only. There is no implicit migration. A future reader should copy the input, migrate one version at a time, preserve IDs and actual door order, revalidate and prompt before replacement. Keep the original export. Scenario packs use a distinct type and contain no session settings or progress.
+## Migration
+
+The storage key retains HOTTT:1 and the original path. A 0.1.0 schema 1 save is parsed into memory, extended with defaults, an empty roster and records, and validated before the slot is used. It is written on the next save action. Reading an old file alone never replaces it. An invalid import or unreadable slot leaves the original storage entry intact. A legacy session uses the last-played date as its best available session date. New sessions use the local calendar date at first play.
+
+Existing activity text, completion IDs, settings and door order are preserved. Role quantities expand into individual slots. Open Participants to add an existing group and use Correct Participation to credit previous activities if known. No participants are inferred. Reset Completion clears records, stickers and badges along with progress. Reset File clears the entire slot.
+
+Both schema 1 and 2 HOTTT-Pack files are accepted. Exports use schema 2 and contain only training activities. Participant substitutions happen in memory at display time. Full HOTTT-Save files include personal information. Store them appropriately. Unsupported versions are rejected.

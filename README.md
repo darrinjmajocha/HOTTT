@@ -1,21 +1,29 @@
 # HOTTT · Hands On Training Tabletop
 
-**Version 0.1.0 · Functional first draft**  
+**Version 0.2.0 · The Tabletop Experience Update**
 A facilitator-led residence life exercise for RIT. Project one screen for the group. RITchie travels between rooms while participants perform scenarios and physical puzzles in the room. Only the facilitator marks activities complete.
 
 ## Run a session
 
-1. Start HOTTT, choose one of four slots and select Play. Configure a new file before Play if needed.
+1. Start HOTTT, choose one of four slots and select Play. Add first names and colors in Who’s Playing or choose Play without roster. Returning groups can add names under Participants without restarting.
 2. Select a door to walk there. Select it again to enter. Use the center elevator to change floors. A Level opens immediately.
-3. Assign the displayed roles and read the prompt. Roll Dice and the optional elapsed or countdown timer are facilitation aids. Neither changes completion.
+3. Assign roles or randomly fill the empty places. Untracked roles are allowed. Select Begin Scenario, then use the page arrows for Character Profiles. For puzzles, select everyone involved. Roll Dice offers Context, Resource, Reaction, Outcome and Free Roll. The optional timer and dice never award credit.
 4. Choose Complete to save credit and reveal the discussion. Return to see the checkmark and any unlocks. Leaving early awards nothing. Re-enter a checked room to review it.
 5. Use Menu to change options, edit activities, export a backup or return to File Select. Continue restores the last stable location, activity or debrief.
 
 Use Tab, Shift+Tab or arrows to focus buttons, Enter or Space to activate, Esc to go back and F for fullscreen where supported. Focus the reading area to scroll long prompts. System reduced motion and the slot preference both suppress animation. All cues have visible equivalents.
 
+## New in 0.2.0
+
+- [Participant and character guide](docs/CHARACTER-GUIDE.md) covers the 16-person default roster, assignment, substitution, role editing and reactions.
+- [Dice guide](docs/DICE-GUIDE.md) includes public interpretations, editable probabilities and overrides.
+- [Sticker and badge guide](docs/BADGE-GUIDE.md) and [asset manifest](docs/ASSET-MANIFEST.md) map the kit PNGs to participation.
+- [Passport guide](docs/PASSPORT-GUIDE.md) covers Session Summary, corrections, CSV, PNG, PDF, ZIP and locally generated QR snapshots.
+- [Migration notes](docs/SAVE-FORMAT.md) cover old saves and packs. Export a backup before training. Keep participant names, summaries, snapshots and saves out of public repositories.
+
 ## Local preview
 
-Extract the archive. From the directory containing index.html run the following with Python 3 installed.
+Use a local checkout. From the directory containing index.html run the following with Python 3 installed.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
@@ -25,8 +33,8 @@ On Windows you can substitute `py` for `python`. Open [the local preview](http:/
 
 ## Upload to your existing GitHub repository
 
-1. Extract the ZIP. Place **the contents** in the publishing branch root. Check that index.html, .nojekyll, assets, js, css, data and config are siblings. Include the documentation, examples, tests and .gitignore too.
-2. In the repository use Add file → Upload files, drag the extracted files and folders into the upload area, review and commit. Check hidden dotfiles, using Git or GitHub Desktop if your browser skips them. Alternatively copy the contents into a local checkout, review the changes, commit and push. Keep any unrelated repository files intact.
+1. Place **the project contents** in the publishing branch root. Check that index.html, .nojekyll, assets, js, css, data and config are siblings. Include the documentation, examples, tests and .gitignore too.
+2. In the repository use Add file → Upload files, drag the project files and folders into the upload area, review and commit. Check hidden dotfiles, using Git or GitHub Desktop if your browser skips them. Alternatively copy the contents into a local checkout, review the changes, commit and push. Keep any unrelated repository files intact.
 3. In Settings → Pages choose Deploy from a branch, choose the branch you updated and /(root), then Save. Wait for the deployment to finish and open the displayed site address. Check Start, a room, and the elevator from the published subdirectory.
 
 See GitHub’s [file upload instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) and [Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
@@ -42,8 +50,11 @@ See GitHub’s [file upload instructions](https://docs.github.com/en/repositorie
 | config/animations.json | Frame filenames, ms per frame, size, foot correction and scene pixels per second |
 | config/defaults.json, config/transitions.json | New slot settings, menu fades, travel, entry, return and dice timing |
 | config/progression.json | Requirements on Floors 1–4 and Floor 5 milestone |
-| config/audio.json, assets/audio | Per-track files, alternative codecs, loop seconds, fades and replaceable effects |
+| config/audio.json, assets/audio | Per-track files, alternative codecs, loop samples or seconds, fades and replaceable effects |
 | data, examples | Twenty sample scenarios, four sample puzzles and an importable complete pack |
+| config/participants.json, interaction-styles.json, dice.json, reactions.json | Roster, behavioral choices and checks |
+| config/badges.json, passports.json | Sticker catalog, award thresholds, passport appearance and QR availability |
+| vendor | Local QR, PDF and ZIP libraries with licenses |
 | js, css | Main controller, model and validation, storage, menus, editor, hall, activity, audio, shared controls and styling |
 | docs, tests | Owner guides, test results, optional development checks |
 
@@ -64,5 +75,5 @@ The game saves to localStorage per browser, origin and publishing directory. Use
 - Final tunnel art, title and file-select music, recorded effects and approved training content are outstanding. The original temporary logo, tunnel SVG, synthesized cues and fictional activities are replaceable. Missing music is silent. Optional audio requests can show 404s in developer tools.
 - If startup fails, read the named configuration error, check case-sensitive paths, restore valid JSON and reload over HTTP. Hard-refresh after changing assets. For silent audio, interact with the site, check slot volumes and confirm local files and codec support.
 - If a room is inaccessible, check Enabled, elevator requirements and the current slot. Changing randomization requires explicit Reshuffle Rooms after play begins. If a file is unreadable, import a known backup into a separate slot before considering reset.
-- Use one tab per live session. Timer readings, open dialogs, editor drafts, dice results and in-flight animation are temporary. Very small screens may require scrolling. Test the actual projector and sound system before training.
+- Use one tab per live session. Timer readings, open dialogs, editor drafts and in-flight animation are temporary. Very small screens may require scrolling. Test the actual projector and sound system before training.
 - See [testing](docs/TESTING.md) for reproducible commands and outstanding checks. Future edits should keep paths relative, preserve IDs where appropriate and rerun the model and browser suites.

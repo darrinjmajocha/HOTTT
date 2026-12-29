@@ -9,5 +9,21 @@
   "music": true,
   "sfx": true,
   "musicVolume": 30,
-  "sfxVolume": 100
+  "sfxVolume": 100,
+  "profiles": true,
+  "randomRoles": true,
+  "prioritize": true,
+  "stickers": true,
+  "achievements": true,
+  "stickerNotice": true,
+  "context": true,
+  "resource": true,
+  "reaction": true,
+  "outcome": true,
+  "free": true,
+  "weighted": true,
+  "downloads": true,
+  "qr": true,
+  "diceMin": 1000,
+  "diceMax": 3000
 }

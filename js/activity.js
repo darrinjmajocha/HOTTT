@@ -1,7 +1,9 @@
-import {at,label,roll} from './model.js'
+import {at,label} from './model.js'
 import {room} from './hall.js'
-import {$,button,esc,modal,wait} from './ui.js'
-import {cue} from './audio.js'
+import {$,button,esc} from './ui.js'
+import {roles,person,substitute,style,face,recordFor,badge} from './tabletop.js'
+import {personTag} from './people.js'
+import {icon,diceEnabled} from './checks.js'
 let interval,elapsed,started,limit
 export function stopTimer(){clearInterval(interval)}
 function update(){
@@ -28,29 +30,57 @@ export function timer(o,reset=true){
  }
  update()
 }
-export function activity(s){
+function castLabel(s,r,i){
+ return personTag(s,person(s,s.round.cast[i]))+' · '+esc(r.name)+(r.characterName&&at(s).useParticipantNames===false?' as '+esc(r.characterName):'')
+}
+function profiles(s,a,review){
+ const round=s.round
+ return '<div class="cards">'+roles(a).map((r,i)=>{
+  const v=style(round.styles[i]),f=face(round.reactions[i])
+  return `<section class="character">
+   <h2>${castLabel(s,r,i)}</h2>
+   <ul>${r.motivations.map(m=>'<li>'+esc(substitute(s,a,m))+'</li>').join('')}</ul>
+   <div class="style"><small>Interaction style · ${esc(r.styleMode)}</small>
+    ${v?'<strong>'+esc(v.name)+'</strong><p>'+esc(v.description)+'</p>':''}
+    ${review?'':button('style',v?'Change style':'Choose or Roll','',i)}</div>
+   ${s.settings.reaction||f?`<div class="reaction"><small>Temporary reaction${round.pinned[i]?' · Pinned':''}</small>
+   ${f?icon(f)+'<strong>'+esc(f.name)+'</strong><p>'+esc(f.direction)+'</p>':''}
+   ${review||!s.settings.reaction?'':button('face',f?'Edit reaction':'Roll or choose','',i)}</div>`:''}
+   </section>`
+ }).join('')+'</div>'
+}
+export function body(s){
  const a=at(s),p=s.floor==='A',review=s.completed.includes(a.id),deb=s.screen==='debrief'
+ const show=x=>esc(substitute(s,a,x))
+ const block=(title,t)=>t?'<h3>'+title+'</h3><p>'+show(t)+'</p>':''
+ if(deb){
+  const row=recordFor(s,a),sticker=badge(row?.sticker)
+  const earned=s.celebrate&&s.settings.stickerNotice&&sticker&&row.cast.some(Boolean)
+  return (earned?'<div class="earned" role="status"><img alt="" src="'+esc(sticker.image)+'">Sticker earned · '+esc(sticker.name)+'</div>':'')+'<h1>'+show(a.debriefTitle||'Things to Consider')+'</h1>'+block(show(a.title),a.debrief)
+ }
+ if(!p&&s.round.page)return profiles(s,a,review)
+ const cast=p?a.roles.map(r=>'<strong>'+r.quantity+' '+esc(r.name)+'</strong>').join('')+s.round.cast.map(id=>personTag(s,person(s,id))).join(''):
+ roles(a).map((r,i)=>'<strong>'+castLabel(s,r,i)+'</strong>').join('')
+ return '<h1>'+show(a.title)+'</h1>'+block('Content notice',a.notice)+(cast?'<div class="roles">'+cast+'</div>':'')+
+  block('Materials',a.materials)+block(p?'Instructions':'Scenario',a.description)+block('Known context',a.context)+block(p?'Additional information':'Additional instructions',a.extra)
+}
+function pageName(s){return s.round.page?'Character Profiles · 2 / 2':'Scenario Overview · 1 / 2'}
+export function refresh(s,turn=false){
+ const article=$('article'),top=article.scrollTop
+ article.innerHTML=body(s)
+ article.scrollTop=turn?0:top
+ if($('#pageName'))$('#pageName').textContent=pageName(s)
+ if(!turn)article.focus({preventScroll:true})
+}
+export function activity(s){
+ const p=s.floor==='A',review=s.completed.includes(s.active),deb=s.screen==='debrief'
  const clock=!review&&s.settings.timer!=='Off'
- const block=(title,t)=>t?'<h3>'+title+'</h3><p>'+esc(t)+'</p>':''
- const roles=a.roles.map(r=>'<strong>'+r.quantity+' '+esc(r.name)+'</strong>').join('')
  return `<section class="reading ${['normal','large','xl'][['Standard','Large','Extra Large'].indexOf(s.settings.textSize)]}">
- <small>${label(s.floor)} / ${room(s)} / ${deb?'Debrief':review?'✓ Completed · Review':p?'Puzzle':'Scenario'}</small>
- <article tabindex="0"><h1>${esc(deb?a.debriefTitle||'Things to Consider':a.title)}</h1>
- ${deb?block(esc(a.title),a.debrief):(roles?'<h3>Required roles</h3><div class="roles">'+roles+'</div>':'')+block('Materials',a.materials)+block(p?'Instructions':'Scenario',a.description)+block(p?'Additional information':'Additional instructions',a.extra)}</article>
+ <header><small>${label(s.floor)} / ${room(s)} / ${deb?'Debrief':review?'✓ Completed · Review':p?'Puzzle':'Scenario'}</small>
+ ${s.roster.length?button('books','Passports'):''}
+ ${!p&&!deb?'<div class="pages">'+button('page','<span aria-label="Previous page">◀</span>')+'<b id="pageName" aria-live="polite">'+pageName(s)+'</b>'+button('page','<span aria-label="Next page">▶</span>')+'</div>':''}</header>
+ <article tabindex="0">${body(s)}</article>
  <nav>${clock?'<div class="timer"><b id="clock"></b><button id="tick" data-go="tick">Start</button>'+button('resetTimer','Reset')+'</div>':''}
- ${deb?'':review?button('review','View Debrief','gold'):button('dice','Roll Dice')+button('complete','Complete','gold')}
+ ${deb?'':review?button('review','View Debrief','gold'):(diceEnabled(s.settings)?button('dice','Roll Dice'):'')+button('complete','Complete','gold')}
  ${button('leave',p?'Return to A Level':'Return to Floor')}</nav></section>`
-}
-export function dice(){
- modal('Roll Dice','<div id="die" role="status">?</div><nav>'+[4,6,8,10,12,20,100].map(n=>button('roll','D'+n,'',n)).join('')+'</nav>',button('dismiss','Close'))
-}
-export async function animateRoll(n,reduced,t){
- const result=roll(n),end=performance.now()+t.diceMin+Math.random()*(t.diceMax-t.diceMin)
- cue('dice-roll')
- const die=$('#die')
- die.setAttribute('aria-live','off')
- while(!reduced&&performance.now()<end){die.textContent=roll(n);await wait(t.diceStep)}
- die.setAttribute('aria-live','polite')
- die.innerHTML='<small>D'+n+'</small> '+result
- cue('dice-result')
 }

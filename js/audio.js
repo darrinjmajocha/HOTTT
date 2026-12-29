@@ -36,13 +36,15 @@ function load(item){
 }
 export function bounds(t,duration){
  // Sample indices belong to the recording, even when the device resamples it.
- const samples=Number.isFinite(t.sampleRate)&&t.sampleRate>0
+ const mode=t.loopMode??(t.sampleRate!==undefined?'samples':'seconds')
+ const samples=mode==='samples'
  const a=samples?t.loopStartSample/t.sampleRate:t.loopStart
  let b=samples?t.loopEndSample/t.sampleRate:t.loopEnd
  if(b===null)b=duration
  // Small codec trims must not discard a valid intro.
  if(samples&&b>duration&&b-duration<.02)b=duration
- if(Number.isFinite(a)&&Number.isFinite(b)&&a>=0&&a<b&&b<=duration)return [a,b]
+ const validMode=mode==='seconds'||samples&&[t.sampleRate,t.loopStartSample,t.loopEndSample].every(Number.isSafeInteger)&&t.sampleRate>0
+ if(validMode&&Number.isFinite(a)&&Number.isFinite(b)&&a>=0&&a<b&&b<=duration)return [a,b]
  console.warn('Invalid loop points for',t.src,'using full duration')
  return [0,duration]
 }

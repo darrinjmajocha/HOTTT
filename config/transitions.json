@@ -2,8 +2,6 @@
   "start": 1000,
   "enter": 1000,
   "menu": 140,
-  "diceMin": 1000,
-  "diceMax": 3000,
   "diceStep": 60,
   "floorFade": 750,
   "floorBlack": 3000

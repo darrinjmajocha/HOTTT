@@ -6,13 +6,13 @@ The included scenarios and tabletop puzzles are fictional examples for testing. 
 
 1. Back up the session with Export Save. Open Scenario Management from its file menu, Options or the session menu.
 2. Pick a floor and a position. The number here is the default order. Randomized door numbers can differ. The ID, floor and position are fixed in the editor to protect assignment links.
-3. Edit the title, preview, role quantities and names, prompt, extra information and discussion. A Level also accepts materials. Add or remove roles as needed. Empty optional sections are omitted. Blank discussion headings use “Things to Consider”.
+3. Edit the title, preview, individual roles and names, prompt, extra information and discussion. A Level also accepts materials. Add or remove roles as needed. Empty optional sections are omitted. Blank discussion headings use “Things to Consider”.
 4. Uncheck Enabled to keep an entry unavailable. Save to apply. Cancel protects the original. Restore Default loads the sample for that position while retaining the current ID, and Save commits it.
 5. Export Scenario Pack to share the content. Import it in a different slot and review the summary before confirming. To publish a new default pack, split its activities into the two arrays in data/default-scenarios.json and data/default-puzzles.json. Update examples/example-scenario-pack.json as well to keep the test fixture in sync.
 
-## JSON schema 1
+## JSON schema 2
 
-Use the [complete example](../examples/example-scenario-pack.json) as a template. The envelope is a JSON object with type HOTTT-Pack, numeric schema 1 and an activities array of exactly 24 records. The following is one record from a hypothetical pack.
+Use the [complete example](../examples/example-scenario-pack.json) as a template. Schema 1 packs remain readable. [Character editing](CHARACTER-GUIDE.md) documents the expanded role fields and [dice overrides](DICE-GUIDE.md) can be added to any scenario. The envelope is a JSON object with type HOTTT-Pack, numeric schema 2 and an activities array of exactly 24 records. The following is one record from a hypothetical pack.
 
 ```json
 {

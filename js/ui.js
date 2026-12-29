@@ -1,6 +1,6 @@
 export const $=selector=>document.querySelector(selector)
 export const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
-export const button=(id,title,cls='',i='')=>`<button type="button" data-go="${id}" data-i="${i}" class="${cls}">${title}</button>`
+export const button=(id,title,cls='',i='')=>`<button type="button" data-go="${id}" data-i="${esc(i)}" class="${cls}">${title}</button>`
 export const back=button('back','‹ Back')
 export const panel=(title,body,sub='Hands On Training Tabletop')=>`<section class="panel"><small>${sub}</small><h1>${title}</h1>${body}</section>`
 export const packControls=button('importPack','Import Scenario Pack')+button('exportPack','Export Scenario Pack')

@@ -1,0 +1,69 @@
+{
+  "maximum": 16,
+  "colors": [
+    {
+      "name": "Crimson",
+      "hex": "#DC3545"
+    },
+    {
+      "name": "Orange",
+      "hex": "#F57C00"
+    },
+    {
+      "name": "Gold",
+      "hex": "#E5B700"
+    },
+    {
+      "name": "Lime",
+      "hex": "#8DBB31"
+    },
+    {
+      "name": "Green",
+      "hex": "#28965A"
+    },
+    {
+      "name": "Teal",
+      "hex": "#009688"
+    },
+    {
+      "name": "Cyan",
+      "hex": "#00ACC1"
+    },
+    {
+      "name": "Sky Blue",
+      "hex": "#42A5F5"
+    },
+    {
+      "name": "Blue",
+      "hex": "#2962FF"
+    },
+    {
+      "name": "Indigo",
+      "hex": "#5148C7"
+    },
+    {
+      "name": "Purple",
+      "hex": "#8E44AD"
+    },
+    {
+      "name": "Lavender",
+      "hex": "#AE86DB"
+    },
+    {
+      "name": "Magenta",
+      "hex": "#D335A4"
+    },
+    {
+      "name": "Pink",
+      "hex": "#EC6B92"
+    },
+    {
+      "name": "Brown",
+      "hex": "#9B6548"
+    },
+    {
+      "name": "Slate",
+      "hex": "#718096"
+    }
+  ]
+}
