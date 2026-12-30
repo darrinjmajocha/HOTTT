@@ -1,3 +1,4 @@
+import {portable} from './training.js'
 import {validateSave} from './model.js'
 const prefix='HOTTT:1:'+location.pathname.replace(/index\.html$/,'')+':'
 export const slots=[],broken=new Set()
@@ -22,7 +23,7 @@ export function store(i,s){
  }catch{warn()}
 }
 export function download(s,pack=false){
- const data=pack?{type:'HOTTT-Pack',schema:2,activities:s.activities}:s
+ const data=pack?{type:'HOTTT-Pack',schema:2,activities:s.activities}:portable(s)
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
  a.download=pack?'HOTTT-Scenario-Pack.json':'HOTTT-Save-'+s.name.replace(/[^a-z0-9 -]/gi,'_')+'-'+new Date().toISOString().slice(0,10)+'.json'

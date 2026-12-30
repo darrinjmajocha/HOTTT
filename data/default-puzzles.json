@@ -1,78 +1,390 @@
 [
   {
-    "id": "sample-A-1",
+    "id": "A1",
     "floor": "A",
     "order": 1,
-    "title": "Sample \u00b7 Paper bridge",
-    "summary": "Build a span together.",
-    "roles": [
-      {
-        "quantity": 2,
-        "name": "Participants"
-      }
-    ],
-    "description": "Set two books a hand apart. Fold a single sheet into a bridge that holds a pencil. Compare two designs and explain why you chose one.",
-    "materials": "Paper, two books and a pencil",
-    "extra": "Compare your result as a group.",
+    "title": "Round and Round",
+    "summary": "Sort ten situations by urgency and discuss what could change your priorities.",
+    "roles": [],
+    "description": "Ten things come up during rounds. Work together to sort them into high, medium and low urgency. Which would you address first? When you disagree, explain what you’re assuming and what new information would change your decision.",
+    "materials": "",
+    "extra": "",
+    "context": "",
+    "notice": "",
+    "useParticipantNames": false,
     "debriefTitle": "Things to Consider",
-    "debrief": "How did the group test an assumption?\n\nWhat would you try differently on a second attempt?",
-    "enabled": true
+    "debrief": "Which assumption changed your ranking the most?",
+    "enabled": true,
+    "badgeId": "activity-21",
+    "training": {
+      "version": 1,
+      "mode": "board",
+      "allowChecks": [],
+      "allowTimer": false,
+      "workbookPage": 23,
+      "group": "Whole room • 3 groups propose, question and revise",
+      "board": {
+        "kind": "urgency",
+        "columns": [
+          "High",
+          "Medium",
+          "Low"
+        ],
+        "cards": [
+          {
+            "id": "s1",
+            "text": "A shattered mirror"
+          },
+          {
+            "id": "s2",
+            "text": "A birthday dinner invitation"
+          },
+          {
+            "id": "s3",
+            "text": "Suspected cannabis odor"
+          },
+          {
+            "id": "s4",
+            "text": "An RC asks for a check-in about missed classes"
+          },
+          {
+            "id": "s5",
+            "text": "A crowd shouts “Take the shot!”"
+          },
+          {
+            "id": "s6",
+            "text": "A roommate asks for quieter music"
+          },
+          {
+            "id": "s7",
+            "text": "An offensive message on a whiteboard"
+          },
+          {
+            "id": "s8",
+            "text": "A text about event planning"
+          },
+          {
+            "id": "s9",
+            "text": "Vomit in a hallway, source unknown"
+          },
+          {
+            "id": "s10",
+            "text": "A reminder about an incident report your RC is waiting for"
+          }
+        ],
+        "discussion": [
+          "What would you do first?",
+          "What is one reason you might move a card?"
+        ],
+        "scored": false
+      },
+      "prepTopic": "Ten cards, three groups and an unscored discussion"
+    }
   },
   {
-    "id": "sample-A-2",
+    "id": "A2",
     "floor": "A",
     "order": 2,
-    "title": "Sample \u00b7 Silent sequence",
-    "summary": "Arrange a set of cards without speech.",
-    "roles": [
-      {
-        "quantity": 6,
-        "name": "Participants"
-      }
-    ],
-    "description": "Write the numbers one through six on separate cards. Shuffle and distribute them face down. Look at your own cards and arrange the group in order using gestures or written clues.",
-    "materials": "Six cards and a pen",
-    "extra": "Compare your result as a group.",
+    "title": "Program Precipice",
+    "summary": "Build an event timeline with QR or manual attendance.",
+    "roles": [],
+    "description": "You’re hosting a floor program. Rebuild the timeline together and choose how you’ll record attendance. Which tasks happen during the event? Do you need to submit anything afterward?",
+    "materials": "",
+    "extra": "",
+    "context": "",
+    "notice": "",
+    "useParticipantNames": false,
     "debriefTitle": "Things to Consider",
-    "debrief": "What made a signal easy to understand?\n\nWhat would you try differently on a second attempt?",
-    "enabled": true
+    "debrief": "If you switched from QR check-in to a handwritten list, what would change during and after the event?",
+    "enabled": true,
+    "badgeId": "activity-22",
+    "training": {
+      "version": 1,
+      "mode": "board",
+      "allowChecks": [],
+      "allowTimer": false,
+      "workbookPage": 24,
+      "group": "Whole room • planning, event and follow-up teams",
+      "board": {
+        "kind": "timeline",
+        "methods": [
+          "QR",
+          "Manual"
+        ],
+        "zones": [
+          "Before",
+          "During",
+          "After",
+          "Not needed"
+        ],
+        "tiles": [
+          {
+            "id": "proposal",
+            "text": "Submit the proposal."
+          },
+          {
+            "id": "logistics",
+            "text": "Confirm purchasing card pickup and space."
+          },
+          {
+            "id": "advertise",
+            "text": "Advertise the program."
+          },
+          {
+            "id": "host",
+            "text": "Host the program."
+          },
+          {
+            "id": "attendance",
+            "text": "Record attendance.",
+            "byMethod": {
+              "QR": "Residents scan the QR code. Attendance is recorded automatically.",
+              "Manual": "RAs write down residents’ names while hosting."
+            }
+          },
+          {
+            "id": "submit",
+            "text": "Submit the names collected by hand."
+          }
+        ],
+        "solution": {
+          "beforeOrdered": [
+            "proposal",
+            "logistics",
+            "advertise"
+          ],
+          "duringUnordered": [
+            "host",
+            "attendance"
+          ],
+          "byMethod": {
+            "QR": {
+              "after": [],
+              "notNeeded": [
+                "submit"
+              ]
+            },
+            "Manual": {
+              "after": [
+                "submit"
+              ],
+              "notNeeded": []
+            }
+          }
+        },
+        "hint": "Which jobs take place while residents are at the event?",
+        "checkDates": false
+      },
+      "prepTopic": "Fictional event date and attendance method"
+    }
   },
   {
-    "id": "sample-A-3",
+    "id": "A3",
     "floor": "A",
     "order": 3,
-    "title": "Sample \u00b7 Map pairs",
-    "summary": "Reconstruct a simple floor plan.",
-    "roles": [
-      {
-        "quantity": 2,
-        "name": "Participants"
-      }
-    ],
-    "description": "One partner draws a four-room map and keeps it hidden. Describe the map using speech, signs or text while the other partner recreates it. Compare drawings.",
-    "materials": "Two sheets of paper and pencils",
-    "extra": "Compare your result as a group.",
+    "title": "Submission Shuffle",
+    "summary": "Match five tasks with the right systems and forms.",
+    "roles": [],
+    "description": "You have five tasks and several campus systems. For each task, choose where to go and which form or action belongs there. Trade with another group and explain a match that could be confusing.",
+    "materials": "",
+    "extra": "",
+    "context": "",
+    "notice": "",
+    "useParticipantNames": false,
     "debriefTitle": "Things to Consider",
-    "debrief": "When would a clarifying question have helped?\n\nWhat would you try differently on a second attempt?",
-    "enabled": true
+    "debrief": "Which two routes are easiest to confuse? How would you verify the correct one on shift?",
+    "enabled": true,
+    "badgeId": "activity-23",
+    "training": {
+      "version": 1,
+      "mode": "board",
+      "allowChecks": [],
+      "allowTimer": false,
+      "workbookPage": 25,
+      "group": "Whole room • 5 pairs or small groups, then a cross-check",
+      "board": {
+        "kind": "submission",
+        "matches": [
+          {
+            "id": "task1",
+            "task": "Building issue",
+            "portal": "Facilities website",
+            "action": "Work order"
+          },
+          {
+            "id": "task2",
+            "task": "Program proposal or manual attendance",
+            "portal": "CampusGroups",
+            "action": "Program form"
+          },
+          {
+            "id": "task3",
+            "task": "Wellness concern",
+            "portal": "MyLife",
+            "action": "MyLife IR"
+          },
+          {
+            "id": "task4",
+            "task": "Policy violation",
+            "portal": "Maxient",
+            "action": "Maxient IR"
+          },
+          {
+            "id": "task5",
+            "task": "RC or SBCT outreach",
+            "portal": "StarRez",
+            "action": "Outreach task"
+          }
+        ],
+        "columns": [
+          "Task",
+          "System",
+          "Form or action"
+        ],
+        "hint": "Identify what you are reporting before choosing a system.",
+        "extension": {
+          "id": "A3+",
+          "title": "Report Repo",
+          "optional": true,
+          "workbookPage": 27,
+          "sharesBadgeWith": "A3",
+          "prompt": "Find eight places where this draft leaves the next reader guessing. Select a phrase and agree on a repair. If a fact is missing, say what you need to check.",
+          "draft": "Yesterday, RA Morgan met Riley somewhere in the building. Riley was obviously overreacting. Devon refused to lend Riley an ID. Noor tried to help. They said he did it on purpose. Devon was rude. Riley and Morgan also talked about their favorite cartoons. Riley left at 11:25 p.m.",
+          "issues": [
+            {
+              "id": "e1",
+              "phrase": "Yesterday",
+              "start": 0,
+              "endExclusive": 9,
+              "repair": "Confirm the calendar date and start time. Keep the known exit time."
+            },
+            {
+              "id": "e2",
+              "phrase": "somewhere",
+              "start": 31,
+              "endExclusive": 40,
+              "repair": "Identify the verified meeting location. Flag an unknown room number."
+            },
+            {
+              "id": "e3",
+              "phrase": "obviously overreacting",
+              "start": 68,
+              "endExclusive": 90,
+              "repair": "Replace judgment with what Morgan actually observed or heard."
+            },
+            {
+              "id": "e4",
+              "phrase": "Devon refused",
+              "start": 92,
+              "endExclusive": 105,
+              "repair": "Attribute the statement to Riley if Morgan did not witness it."
+            },
+            {
+              "id": "e5",
+              "phrase": "Noor",
+              "start": 127,
+              "endExclusive": 131,
+              "repair": "Clarify Noor’s role and the source of this information."
+            },
+            {
+              "id": "e6",
+              "phrase": "They said he did it on purpose",
+              "start": 147,
+              "endExclusive": 177,
+              "repair": "Clarify who said what and distinguish an inference from a fact."
+            },
+            {
+              "id": "e7",
+              "phrase": "Devon was rude",
+              "start": 179,
+              "endExclusive": 193,
+              "repair": "State the specific words or conduct if known. Remove the label."
+            },
+            {
+              "id": "e8",
+              "phrase": "favorite cartoons",
+              "start": 236,
+              "endExclusive": 253,
+              "repair": "Remove the unrelated conversation unless it explains a relevant action."
+            }
+          ],
+          "hint": "Look for a vague time, an unclear speaker or a judgment.",
+          "debrief": "Which edits required better evidence, and which only needed clearer wording?"
+        }
+      },
+      "prepTopic": "Reporting routes and the optional editing round"
+    }
   },
   {
-    "id": "sample-A-4",
+    "id": "A4",
     "floor": "A",
     "order": 4,
-    "title": "Sample \u00b7 Community quilt",
-    "summary": "Combine separate drawings into one scene.",
-    "roles": [
-      {
-        "quantity": 4,
-        "name": "Participants"
-      }
-    ],
-    "description": "Agree on where a path will cross the edges of four cards. Each person draws one section independently. Assemble the cards and adjust the joins together.",
-    "materials": "Four cards and markers",
-    "extra": "Compare your result as a group.",
+    "title": "Leadership Line-Up",
+    "summary": "Connect Residence Life staff roles with the work they do.",
+    "roles": [],
+    "description": "Build a map of the Residence Life team. Match each staff card to a role. Before you lock in a match, give one example of when an RA might reach out to that person or team.",
+    "materials": "",
+    "extra": "",
+    "context": "",
+    "notice": "",
+    "useParticipantNames": false,
     "debriefTitle": "Things to Consider",
-    "debrief": "Which shared decision mattered most?\n\nWhat would you try differently on a second attempt?",
-    "enabled": true
+    "debrief": "If the person you know is unavailable, how would you identify the right team to contact?",
+    "enabled": true,
+    "badgeId": "activity-24",
+    "training": {
+      "version": 1,
+      "mode": "board",
+      "allowChecks": [],
+      "allowTimer": false,
+      "workbookPage": 26,
+      "group": "Whole room • rotate the presenter, matcher and verifier",
+      "board": {
+        "kind": "leadership",
+        "roles": [
+          "AVP",
+          "Associate Director",
+          "Assistant Director",
+          "Residence Coordinator",
+          "Senior Staff Specialist",
+          "Operations Assistant"
+        ],
+        "practice": [
+          {
+            "id": "card1",
+            "text": "I lead Residence Life and set the department’s priorities.",
+            "role": "AVP"
+          },
+          {
+            "id": "card2",
+            "text": "I coordinate the work of several leadership teams.",
+            "role": "Associate Director"
+          },
+          {
+            "id": "card3",
+            "text": "I supervise a group of residence coordinators.",
+            "role": "Assistant Director"
+          },
+          {
+            "id": "card4",
+            "text": "I supervise the RAs in our residence hall.",
+            "role": "Residence Coordinator"
+          },
+          {
+            "id": "card5",
+            "text": "I help staff navigate complex administrative processes.",
+            "role": "Senior Staff Specialist"
+          },
+          {
+            "id": "card6",
+            "text": "I coordinate office supplies and front desk logistics.",
+            "role": "Operations Assistant"
+          }
+        ],
+        "hint": "What would you ask this person to help with?",
+        "referral": "When might an RA contact this person or team?"
+      },
+      "prepTopic": "Practice deck or verified local staff list"
+    }
   }
 ]

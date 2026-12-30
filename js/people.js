@@ -1,4 +1,5 @@
 import {cfg,person,roles,nameOf,history,counts,assignRandom,pick,recordFor,newRound,record} from './tabletop.js'
+import {accessPlan} from './training.js'
 import {at,check,label} from './model.js'
 import {esc,button as b,back,panel,$,modal} from './ui.js'
 import {downloadAll,showPassport,showQR,downloadFile,saveFile} from './passport.js'
@@ -18,7 +19,7 @@ export function roster(s,setup){
  const people=s.roster.map((p,i)=>`<div class="member">${personTag(s,p)}<span>${p.active?'':'Inactive'}</span>
  ${b('person','Edit','',i)}${b('history','History','',i)}
  ${b('active',p.active?'Deactivate':'Restore','',i)}
- ${history(s,p).length||s.round?.cast.includes(p.id)?'':b('removePerson','Remove','',i)}</div>`).join('')
+ ${history(s,p).length||s.round?.cast.includes(p.id)||s.casts.some(x=>x.cast.includes(p.id))?'':b('removePerson','Remove','',i)}</div>`).join('')
  return panel(setup?'Who’s playing?':'Participants',`<p>Add participants joining today’s session. Use a last initial for shared names.</p>
  ${s.roster.length<cfg.people.maximum?'<div class="newperson">'+fields()+b('join','+ Add','gold')+'</div>':'<p>Roster at capacity.</p>'}
  <div class="members">${people}</div>
@@ -46,22 +47,58 @@ export function corrections(s){
  return panel('Correct Participation','<p>Select a completed activity to change who took part. Corrections update stickers and badges.</p><div class="entries">'+s.activities.map((a,i)=>s.completed.includes(a.id)?b('fix',label(a.floor)+' · '+esc(a.title),'',i):'').join('')+'</div>'+back)
 }
 let correction
+function access(s,a){
+ const r=s.round,p=accessPlan(s,a),v=cfg.training.access
+ const plan=s.schedule.map((n,i)=>'<label>Encounter '+(i+1)+' <select data-schedule="'+i+'">'+Array.from({length:4},(_,k)=>'<option '+(n===k+3?'selected':'')+'>'+ (k+3)+'</option>').join('')+'</select></label>').join(' ')
+ const preference='<label>Fictional resident preference <select data-prep="preference"><option value="">Confirm together</option>'+v.options.map(x=>'<option '+(r.preference===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
+ return '<fieldset class="access"><legend>Access check · Play '+p.play+(p.prior?' · Returning':'')+'</legend><p>Check sightlines, visible alerts, readable text and preferred language. Offer ASL, writing and one speaker at a time. '+esc(v.prompt)+'</p>'+
+ '<details id="rotation"><summary>Resident rotation · '+p.count+' of '+v.target+' during plays 3–6</summary>'+plan+'<p>'+esc(v.afterWindow)+'</p></details>'+
+ (p.required||p.due?'<p class="notice">'+(p.required?'Needed this play. ':'Scheduled encounter. ')+(p.eligible?'Confirm the fictional resident’s preference.':'Confirm a resident interaction if available or choose another room. The encounter carries forward.')+'</p>':'')+
+ (p.eligible?preference+(p.window||p.play>v.window[1]?'<label><input type="checkbox" data-prep="encounter" '+(r.encounter?'checked ':'')+(p.prior||p.required?'disabled':'')+'> Deaf or hard-of-hearing resident encounter</label>':''):'')+'</fieldset>'
+}
+export function prepChange(s,el){
+ const a=at(s),r=s.round,k=el.dataset.prep
+ if(el.dataset.schedule!==undefined){
+  const i=+el.dataset.schedule
+  const other=s.schedule.indexOf(+el.value)
+  if(other!==-1)s.schedule[other]=s.schedule[i]
+  s.schedule[i]=+el.value
+  s.schedule.sort((x,y)=>x-y)
+  r.encounter=accessPlan(s,a).encounter
+ }else if(k==='preference')r.preference=el.value
+ else if(k==='optional'){
+  r.optional=el.checked
+  if(!r.optional)roles(a).forEach((role,i)=>{if(a.training.optionalRoleIds.includes(role.id))r.cast[i]=''})
+  r.encounter=accessPlan(s,a).encounter
+ }else if(k==='encounter')r.encounter=el.checked
+ else if(k==='reportRepo')s.reportRepo=el.checked
+}
 export function assignment(s,fix=false){
  const a=fix?correction.a:at(s),cast=fix?correction.cast:s.round.cast
- const people=fix?s.roster:active(s)
- const puzzle=a.floor==='A',list=roles(a)
+ const people=fix?s.roster:s.settings.profiles?active(s):[]
+ const puzzle=a.floor==='A',list=roles(a),t=a.training,optional=t?.optionalRoleIds||[]
  const visible=fix||s.settings.visibility!=='Hidden'
  const title=fix?'Correct participation':puzzle?'Puzzle participants':'Participants needed'
- const short=!puzzle&&people.length<list.length
+ const leads=list.filter(r=>r.type==='responding-ra').length
+ const min=list.length-optional.length
  const preview=(a.notice?'<p class="notice">Content notice · '+esc(a.notice)+'</p>':'')+(visible?'<h2>'+esc(a.title)+'</h2>':'')+(s.settings.visibility==='Title and Summary'?'<p>'+esc(a.summary)+'</p>':'')
+ const needs=puzzle?'<p>Whole room · Propose, check and operate in turns.</p>':'<p>'+min+(optional.length?'–'+list.length:'')+' participants · '+leads+' responding RA'+(leads===1?'':'s')+' · '+(min-leads)+' actor'+(min-leads===1?'':'s')+' · '+optional.length+' optional · '+(t?.narrated?.length||0)+' RC narrated</p>'
+ const option=!fix&&optional.length?'<label><input type="checkbox" data-prep="optional" '+(s.round.optional?'checked':'')+'> Include optional resident if contacted · confirm interaction before counting</label>':''
  const choices=puzzle?
   '<div class="choiceGrid">'+people.map(p=>'<label><input type="checkbox" data-puzzle="'+esc(p.id)+'" '+(cast.includes(p.id)?'checked':'')+'>'+personTag(s,p)+'</label>').join('')+'</div>':
-  list.map((r,i)=>`<label class="member"><b>${esc(r.name)} · ${i+1}</b>${personTag(s,person(s,cast[i]))}
-   <select data-cast="${i}" aria-label="${esc(r.name)} ${i+1}"><option value="">Untracked / facilitator</option>${people.map(p=>`<option value="${esc(p.id)}" ${cast[i]===p.id?'selected':cast.includes(p.id)?'disabled':''}>${esc(nameOf(s,p))}${p.active?'':' (inactive)'}</option>`).join('')}</select></label>`).join('')
- return panel(title,preview+(short?'<p>Fewer participants than roles. Leave open roles untracked or play them yourself.</p>':'')+choices+
- '<nav>'+(puzzle?b('everyone','Select all active'):s.settings.randomRoles?b('randomCast','Randomly fill open roles'):'')+b('clearCast','Clear assignments')+'</nav>'+
+  list.map((r,i)=>{
+   if(!fix&&optional.includes(r.id)&&!s.round.optional)return ''
+   const text=visible?esc(r.name):r.type==='responding-ra'?'Responding RA':'Actor'
+   return '<label class="member"><b>'+text+' · '+(i+1)+'</b>'+personTag(s,person(s,cast[i]))+
+    '<select data-cast="'+i+'" aria-label="'+text+' '+(i+1)+'"><option value="">Untracked / facilitator</option>'+people.map(p=>'<option value="'+esc(p.id)+'" '+(cast[i]===p.id?'selected':cast.includes(p.id)?'disabled':'')+'>'+esc(nameOf(s,p))+(p.active?'':' (inactive)')+'</option>').join('')+'</select></label>'
+  }).join('')
+ return panel(title,preview+(fix?'':needs+'<p>Pass, observe, pause or step out at any time. Leave open roles untracked or have the RC cover them.</p>'+option)+
+ (!fix&&!puzzle&&people.length<min?'<p>Fewer participants than roles.</p>':'')+
+ (people.length?choices+'<nav>'+(puzzle?b('everyone','Select all active'):s.settings.randomRoles?b('randomCast','Randomly fill open roles'):'')+b('clearCast','Clear assignments')+'</nav>':'<p>Playing without tracking.</p>')+
+ (t&&!fix&&!puzzle?access(s,a):'')+
+ (!fix&&t?.board?.extension?'<label><input data-prep="reportRepo" type="checkbox" '+(s.reportRepo?'checked':'')+'> Offer optional extra round</label>':'')+
  '<nav>'+back+(fix?b('saveCast','Save corrections','gold'):b('begin',puzzle?'Begin Puzzle':'Begin Scenario','gold'))+'</nav>',
- fix?label(a.floor):puzzle?'A Level / Machine '+[1,2,0,3,4][s.pos]:'Room '+s.floor+'-'+[1,2,0,3,4][s.pos])
+ fix?label(a.floor):puzzle?'Tunnel / Machine '+[1,2,0,3,4][s.pos]:'Room '+s.floor+'-'+[1,2,0,3,4][s.pos])
 }
 export function castChange(s,fix,el){
  const cast=fix?correction.cast:s.round.cast

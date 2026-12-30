@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 · Scenarios and Tunnel
+
+- Installed review 04, the 24 activity PNGs, public badge mapping and schema 2 example pack.
+- Added topic notices and casting without a roster, fictional communication rotation, RC narration, observer prompts and activity-specific checks.
+- Added four persistent collaborative boards, the optional Report Repo round and a local-only leadership deck.
+- Kept existing slots, legacy content, passport codes, backgrounds, transitions and audio. Added material-change previews, validation and regression tests.
+
 ## 0.2.0 · The Tabletop Experience Update
 
 - Added optional per-file rosters, color icons, role assignment, cast history and corrections.

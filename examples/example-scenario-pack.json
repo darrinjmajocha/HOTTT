@@ -3,1175 +3,1850 @@
   "schema": 2,
   "activities": [
     {
-      "id": "sample-1-1",
+      "id": "S01",
       "floor": "1",
       "order": 1,
-      "title": "Sample · The first hello",
-      "summary": "A new resident arrives after everyone has met.",
+      "title": "A new door in January",
+      "summary": "A new resident wonders how to join a club midway through the year.",
       "roles": [
         {
           "quantity": 1,
-          "name": "RA",
           "id": "ra1",
           "type": "responding-ra",
+          "name": "Responding RA",
           "characterName": "",
           "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
+            "You’ve just met.",
+            "Find out what Jordan would enjoy."
           ],
           "styleMode": "freestyle",
           "interactionStyle": ""
         },
         {
           "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
+          "id": "actor1",
           "type": "actor",
+          "name": "Resident",
           "characterName": "Jordan",
           "motivations": [
-            "Wonder if you missed your chance to join.",
-            "Prefer a quiet invitation."
+            "You like building things.",
+            "You’re excited to start here and worried the groups are already full.",
+            "You’d rather look around before committing."
           ],
           "styleMode": "open-ended",
           "interactionStyle": ""
         }
       ],
-      "description": "{{resident1}} walks into a lounge where everyone is laughing about a welcome event they missed. They turn to leave. Start a conversation without putting them on the spot.",
+      "description": "It’s January move-in. Jordan, a new first-year resident, has walked past the floor bulletin board twice. They pause outside your door. “Is it weird to show up to a club halfway through the year if you don’t know anyone?” How do you start the conversation?",
       "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "What gave Jordan a choice about joining in?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": false,
+      "extra": "",
       "context": "",
-      "notice": "",
-      "diceOverrides": {}
+      "notice": "General role-play",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhat question helped Jordan tell you something a list of clubs couldn’t?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-01",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": true,
+        "workbookPage": 3,
+        "sensitive": false,
+        "observer": "Notice what helps Jordan go from asking about clubs to talking about an interest.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1"
+        ],
+        "residentEncounter": true,
+        "rollHint": "Ask about interests before offering a resource.",
+        "prepTopic": "Club search route and options for a first visit"
+      }
     },
     {
-      "id": "sample-1-2",
+      "id": "S02",
       "floor": "1",
       "order": 2,
-      "title": "Sample · Lights out",
-      "summary": "Two roommates keep different hours.",
+      "title": "The schedule on my phone",
+      "summary": "Two RAs help a resident decide where to take a course question.",
       "roles": [
         {
           "quantity": 1,
-          "name": "RA",
           "id": "ra1",
           "type": "responding-ra",
+          "name": "Responding RA 1",
           "characterName": "",
           "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
+            "One of you opens the conversation.",
+            "The other checks what Rachel wants to do next."
           ],
           "styleMode": "freestyle",
           "interactionStyle": ""
         },
         {
           "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Need to study after work.",
-            "Think the lamp was agreed on."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Roommate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Wake up early for a lab.",
-            "Want predictable quiet."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "{{resident1}} studies under a bright lamp after midnight. {{resident2}} has early labs. Each thinks the other already agreed to their schedule. Help them compare expectations.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "Which detail changed your understanding of the disagreement?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-1-3",
-      "floor": "1",
-      "order": 3,
-      "title": "Sample · The empty chair",
-      "summary": "A resident wants company at dinner.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "Sam",
-          "motivations": [
-            "Want company at dinner.",
-            "Prefer a small group."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "{{resident1}} tells the RA they have been eating alone and would like to meet people, but large groups are tiring. Explore what a comfortable invitation might look like.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "How did you check what kind of connection Sam wanted?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": false,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-1-4",
-      "floor": "1",
-      "order": 4,
-      "title": "Sample · Lost in the laundry",
-      "summary": "Someone moved a load of clothes.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "Alex",
-          "motivations": [
-            "Feel uncomfortable about your belongings being moved.",
-            "Want someone to ask first."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Neighbor or teammate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Have a load ready to wash.",
-            "Thought the cycle had finished long ago."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "{{resident1}} returns to find clean clothes in a basket. Another resident needed the washer and moved them. Help both explain what happened.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "Which words separated observations from assumptions?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": false,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-2-1",
-      "floor": "2",
-      "order": 1,
-      "title": "Sample · The shared shelf",
-      "summary": "Roommates disagree about shared food.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Saved the carton for breakfast.",
-            "Want clearer labels."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Roommate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Thought the food was shared.",
-            "Worry about replacing it."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A carton marked with a name disappears. One roommate thought breakfast supplies were shared. Invite the roommates to draft their own shelf labels.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "How did each person define sharing?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-2-2",
-      "floor": "2",
-      "order": 2,
-      "title": "Sample · Practice time",
-      "summary": "Music rehearsals overlap with studying.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Need daily rehearsal time.",
-            "Feel most focused before dinner."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Neighbor or teammate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Need a quiet place to study.",
-            "Have commitments later."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A guitarist and a neighbor both use the hour before dinner to focus. Help them describe the impact and brainstorm alternatives.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "What made a proposed compromise specific?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-2-3",
-      "floor": "2",
-      "order": 3,
-      "title": "Sample · Group chat gap",
-      "summary": "Plans keep changing in a private chat.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Want to know about changes to plans.",
-            "Prefer a different way to get updates."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A resident keeps missing informal floor gatherings because details move to a chat they do not use. Ask how they would like to receive updates.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "Who else might miss the same information?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-2-4",
-      "floor": "2",
-      "order": 4,
-      "title": "Sample · The borrowed mug",
-      "summary": "A favorite mug comes back chipped.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Care about the mug as a keepsake.",
-            "Want an apology."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Roommate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Remember a chip already being there.",
-            "Want to be trusted."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A resident wants an apology. Their roommate says it was chipped before they borrowed it. Explore what repair might mean to each person.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "What could the roommates agree on despite different memories?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-3-1",
-      "floor": "3",
-      "order": 1,
-      "title": "Sample · Snow day plans",
-      "summary": "A planned outing loses its appeal.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Want an indoor option.",
-            "Care about including the whole group."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Neighbor or teammate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Feel your planning was overlooked.",
-            "Still hope to take a few photographs."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "Half the group wants to stay in for board games. One organizer has spent hours planning an outdoor photo walk and feels dismissed. Facilitate a short planning conversation.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "How did you recognize the work already done?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-3-2",
-      "floor": "3",
-      "order": 2,
-      "title": "Sample · Winter blues and routines",
-      "summary": "A resident misses familiar activities.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "Taylor",
-          "motivations": [
-            "Miss the games you played outside.",
-            "Want a reason to meet neighbors."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "{{resident1}} says afternoons feel long since their usual outdoor games stopped. Listen and ask about small activities they would enjoy sharing with others.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "Which question led to a concrete idea?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": false,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-3-3",
-      "floor": "3",
-      "order": 3,
-      "title": "Sample · A crowded entryway",
-      "summary": "Wet boots fill a shared space.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Need a place to dry your boots.",
-            "Want to protect the carpet."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Roommate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Need space to move through the doorway.",
-            "Want a clear path every morning."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "One roommate wants space to dry boots while the other wants a clear entry. Invite each to describe the room from their perspective and sketch a possible layout.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "What did a sketch reveal that words missed?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-3-4",
-      "floor": "3",
-      "order": 4,
-      "title": "Sample · Video calls home",
-      "summary": "Calls across time zones disrupt rest.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Have few chances to call home.",
-            "Need privacy."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Roommate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Want uninterrupted sleep.",
-            "Worry about a busy week."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A roommate calls family early each morning. The other has been losing sleep. Both value privacy. Help them identify the limits on their schedules.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "Which needs did the first solution overlook?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-4-1",
-      "floor": "4",
-      "order": 1,
-      "title": "Sample · New to the club",
-      "summary": "A beginner feels left behind.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Want to help with the project.",
-            "Feel hesitant about asking for definitions."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A project group uses technical shorthand throughout a meeting. A newcomer asks the RA whether beginners are welcome. Discuss ways to invite questions.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "How could the group make its next meeting easier to follow?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-4-2",
-      "floor": "4",
-      "order": 2,
-      "title": "Sample · Whose mural?",
-      "summary": "A hallway art project sparks disagreement.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Want a decision today.",
-            "Prefer a group vote."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Neighbor or teammate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Hope to blend the designs.",
-            "Want more time to sketch."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "Two residents each drafted a design. One wants a vote immediately and the other wants time to combine ideas. Facilitate a conversation about choosing a process.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "Whose input is still missing?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-4-3",
-      "floor": "4",
-      "order": 3,
-      "title": "Sample · The invisible organizer",
-      "summary": "One resident does all the setup.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Feel tired of setting up alone.",
-            "Want others to take initiative."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Neighbor or teammate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Want to help.",
-            "Feel unsure what needs doing."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "An organizer says they are tired of setting up every event alone. A teammate says they never know what needs doing. Help them divide the next event into tasks.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "What would make the division of work visible?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-4-4",
-      "floor": "4",
-      "order": 4,
-      "title": "Sample · Showcase access",
-      "summary": "A presentation relies on spoken instructions.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Want written steps to follow.",
-            "Care about joining in."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Neighbor or teammate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Have little time to prepare.",
-            "Want everyone to enjoy the demonstration."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A resident wants written steps for a hands-on demonstration. The presenter worries about preparation time. Explore formats together with both participants.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "How did the resident shape the proposed solution?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-5-1",
-      "floor": "5",
-      "order": 1,
-      "title": "Sample · Late game night",
-      "summary": "A neighbor is frustrated by cheering.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Want to finish the tournament.",
-            "Feel embarrassed by the interruption."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Neighbor or teammate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Want the cheering to stop.",
-            "Have been waiting to speak up."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A neighbor knocks during the last round of a tournament. The host feels embarrassed in front of friends. Invite both to describe what they need tonight.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "How did timing affect the conversation?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-5-2",
-      "floor": "5",
-      "order": 2,
-      "title": "Sample · A message misread",
-      "summary": "A short text sounds dismissive.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Read the reply as anger.",
-            "Want to know where you stand."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Roommate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Were rushing between commitments.",
-            "Did not realize how the message sounded."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A resident reads a one-word reply as anger. Their roommate says they were rushing. Help both compare the text with what they meant.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "Where did tone change the meaning?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-5-3",
-      "floor": "5",
-      "order": 3,
-      "title": "Sample · Last-minute visitors",
-      "summary": "Roommates have different plans for the evening.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Have invited friends over.",
-            "Want to avoid disappointing them."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "Roommate",
-          "id": "resident2",
-          "type": "actor",
-          "characterName": "",
-          "motivations": [
-            "Need to rehearse a talk.",
-            "Feel nervous about presenting."
-          ],
-          "styleMode": "open-ended",
-          "interactionStyle": ""
-        }
-      ],
-      "description": "A resident invited friends to watch a movie just as a roommate prepared to practice a presentation. Help them make a plan for tonight and future invitations.",
-      "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "What should they check with each other next time?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
-      "context": "",
-      "notice": "",
-      "diceOverrides": {}
-    },
-    {
-      "id": "sample-5-4",
-      "floor": "5",
-      "order": 4,
-      "title": "Sample · Passing the baton",
-      "summary": "Two RAs need a shared plan.",
-      "roles": [
-        {
-          "quantity": 1,
-          "name": "RA",
-          "id": "ra1",
-          "type": "responding-ra",
-          "characterName": "",
-          "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
-          ],
-          "styleMode": "freestyle",
-          "interactionStyle": ""
-        },
-        {
-          "quantity": 1,
-          "name": "RA",
           "id": "ra2",
           "type": "responding-ra",
+          "name": "Responding RA 2",
           "characterName": "",
           "motivations": [
-            "Respond to the reported concern.",
-            "Speak with those involved."
+            "One of you opens the conversation.",
+            "The other checks what Rachel wants to do next."
           ],
           "styleMode": "freestyle",
           "interactionStyle": ""
         },
         {
           "quantity": 1,
-          "name": "Resident",
-          "id": "resident1",
+          "id": "actor1",
           "type": "actor",
-          "characterName": "",
+          "name": "Resident",
+          "characterName": "Rachel",
           "motivations": [
-            "Expected two activities tonight.",
-            "Want to know what the group can count on."
+            "You want to switch out of Philosophy.",
+            "You heard about a Criminal Justice course and worry you’ll fall behind."
           ],
           "styleMode": "open-ended",
           "interactionStyle": ""
         }
       ],
-      "description": "Two RAs promised different themes for the same evening gathering. A resident arrives expecting both. Work together to explain the mix-up and plan a follow-up.",
+      "description": "Orientation just ended. You and your co-RA are by the bulletin board when Rachel turns back toward you, phone in hand. “If I picked the wrong class, is my whole schedule messed up?” Classes start soon. What do you say first?",
       "materials": "",
-      "extra": "Use fictional details. Pause when everyone has had a turn.",
-      "debriefTitle": "Things to Consider",
-      "debrief": "How did the RAs share responsibility?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true,
-      "useParticipantNames": true,
+      "extra": "",
       "context": "",
-      "notice": "",
-      "diceOverrides": {}
+      "notice": "General role-play",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhat could the second RA contribute without taking over the conversation?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-02",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": true,
+        "workbookPage": 4,
+        "sensitive": false,
+        "observer": "Listen for a moment when Rachel gets to make her own choice.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1"
+        ],
+        "residentEncounter": true,
+        "rollHint": "Leave decisions about course credit to an adviser.",
+        "prepTopic": "Fictional schedule, SIS and advising route"
+      }
     },
     {
-      "id": "sample-A-1",
+      "id": "S03",
+      "floor": "1",
+      "order": 3,
+      "title": "Music through the door",
+      "summary": "A neighbor reports loud music after quiet hours.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "Address the noise you noticed and its effect on the floor."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Sam",
+          "motivations": [
+            "You lost track of time.",
+            "You’re willing to lower the volume and want to know when quiet hours begin."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "It’s 11:15 p.m. on a weeknight. Quiet hours have begun in this scenario. A neighbor has an early class and messages you about music from Room 309. You can hear it clearly from the hallway. You met Sam at move-in. What happens at the door?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "General role-play",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nHow did describing what you observed change the discussion?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-03",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": true,
+        "workbookPage": 5,
+        "sensitive": false,
+        "observer": "Notice whether the RA can describe the issue without identifying the neighbor.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1"
+        ],
+        "residentEncounter": true,
+        "rollHint": "If the music is already down, continue without an Outcome roll.",
+        "prepTopic": "Quiet hours, accessible door alert and documentation"
+      }
+    },
+    {
+      "id": "S04",
+      "floor": "1",
+      "order": 4,
+      "title": "Lights out at nine?",
+      "summary": "Roommates need a plan for studying, gaming and sleep tonight.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "Give both roommates a turn."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Carla",
+          "motivations": [
+            "You need light for an exam tomorrow.",
+            "You’re frustrated by the notes."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor2",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Stephanie",
+          "motivations": [
+            "Gaming helps you unwind.",
+            "You have an early class and the overhead light keeps you awake."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "Carla shows you a sticky note from Stephanie on their lamp. It reads “Lights off at 9.” Carla says, “I’m just getting back to study then, and I can hear her games all evening.” Both roommates are willing to talk for five minutes. Where do you begin?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "General role-play",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhich part of their arrangement was a request and which part was an agreement?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-04",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": true,
+        "workbookPage": 6,
+        "sensitive": false,
+        "observer": "Listen for one need that each roommate acknowledges about the other.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1",
+          "actor2"
+        ],
+        "residentEncounter": true,
+        "rollHint": "A reaction can give a roommate a starting point.",
+        "prepTopic": "One-night lighting and study alternatives"
+      }
+    },
+    {
+      "id": "S05",
+      "floor": "2",
+      "order": 1,
+      "title": "Getting through the door",
+      "summary": "A resident wants to meet people but hesitates to arrive alone.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "Learn whether Avery actually wants a connection."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Avery",
+          "motivations": [
+            "You like singing and chemistry.",
+            "You already found a group you might enjoy.",
+            "Walking into a meeting alone feels intimidating."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "A few weeks into the semester, you see Avery in the lounge. You’ve said hello several times, but you’ve never had a real conversation. Avery skipped the last few floor events. As you pass, they ask, “Does everyone go to those things with friends?”",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "General role-play",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhat did you learn by asking about Avery’s preferences before suggesting an event?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-05",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": true,
+        "workbookPage": 7,
+        "sensitive": false,
+        "observer": "What does Avery want that an event calendar cannot provide?",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1"
+        ],
+        "residentEncounter": true,
+        "rollHint": "Share what Avery says directly. A Context check can add a prior interaction.",
+        "prepTopic": "A first visit and a quieter alternative"
+      }
+    },
+    {
+      "id": "S06",
+      "floor": "2",
+      "order": 2,
+      "title": "Guests after practice",
+      "summary": "Two roommates want different things from their guest agreement.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "Find out what each person needs from the room."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Jamie",
+          "motivations": [
+            "You have early soccer practice.",
+            "Daytime guests are fine."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor2",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Alex",
+          "motivations": [
+            "Your study group needs a place to work.",
+            "You thought quiet guests solved the problem."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "Three weeks into the semester, Jamie and Alex ask you to mediate. Jamie says, “I never know who will be in my room when I get back.” Alex says, “We’re studying quietly. I live here too.” Both agree to talk. What ground rules do you propose?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "General role-play",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nHow did you distinguish privacy from volume?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-06",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": true,
+        "workbookPage": 8,
+        "sensitive": false,
+        "observer": "Listen for the moment the conversation shifts from noise to privacy.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1",
+          "actor2"
+        ],
+        "residentEncounter": true,
+        "rollHint": "Share the mock agreement when asked. Keep its terms fixed.",
+        "prepTopic": "Mock agreement, guest guidance and a backup location"
+      }
+    },
+    {
+      "id": "S07",
+      "floor": "2",
+      "order": 3,
+      "title": "A cat at the door",
+      "summary": "A resident and an RA have different information about an animal in the hall.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "Separate what you saw from what you still need to verify."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Michael",
+          "motivations": [
+            "You’re new to campus and anxious about losing your cat.",
+            "Ask who can explain the process and what happens tonight."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "At 8 p.m. another RA messages you about a cat in Michael’s room. Your roster shows no approval for an animal. When Michael answers, you hear a meow. “I thought it was okay because she’s my support animal.” How do you respond?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Access and privacy",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nHow could you address the concern while protecting Michael’s privacy?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-07",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": false,
+        "workbookPage": 9,
+        "sensitive": true,
+        "observer": "Notice how the RA talks about an unverified record.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1"
+        ],
+        "residentEncounter": true,
+        "rollHint": "Resource hints may point to a verified office. Only roll about nonessential context, tone or follow-up.",
+        "prepTopic": "Animal status, DSO referral and who can clarify next steps"
+      }
+    },
+    {
+      "id": "S08",
+      "floor": "2",
+      "order": 4,
+      "title": "Cover my first round?",
+      "summary": "A rounds partner asks to split a shift that requires two people.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "You want to support a teammate and still cover the shift."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Co-RA",
+          "characterName": "Jorge",
+          "motivations": [
+            "You haven’t left yet.",
+            "You’re embarrassed you forgot.",
+            "You’re worried your supervisor will hear about it."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "It’s 6:45 p.m. Your rounds partner Jorge hasn’t arrived. A text comes in. “I made plans to go shopping. Can you do the first round alone? I’ll do the second. Thanks for having my back!” Your instructions for tonight require the pair to stay together. What do you do?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Staff responsibilities",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhat could you say that supports the colleague without concealing a coverage problem?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-08",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": true,
+        "workbookPage": 10,
+        "sensitive": false,
+        "observer": "Listen for what the RA tells Jorge will happen next.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1"
+        ],
+        "residentEncounter": false,
+        "rollHint": "For Outcome, only the timing of Jorge’s return can vary. Duty expectations stay fixed.",
+        "prepTopic": "Duty coverage procedure and simulated RC contact"
+      }
+    },
+    {
+      "id": "S09",
+      "floor": "3",
+      "order": 1,
+      "title": "Everyone already has friends",
+      "summary": "A resident who misses home talks about trying to fit in.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "Have two separate conversations."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Deena",
+          "motivations": [
+            "You’ve noticed a change.",
+            "You and Janissa get along but lead separate lives."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor2",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Janissa",
+          "motivations": [
+            "You miss home.",
+            "You’ve tried two events and left feeling like everyone already had a group."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "Over dinner Deena mentions that her roommate Janissa spends most evenings calling home. You’ve seen Janissa less often lately. Later, in a quiet part of the lounge, Janissa asks, “Did it take you a long time to feel like you belonged here?” How do you respond?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Belonging and homesickness",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nHow did your approach change once you learned Janissa had already tried attending?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-09",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": true,
+        "workbookPage": 11,
+        "sensitive": false,
+        "observer": "Notice what Deena can report and what only Janissa can explain.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1",
+          "actor2"
+        ],
+        "residentEncounter": true,
+        "rollHint": "Use a resource hint if another route would help.",
+        "prepTopic": "Two conversations and options for a check-in"
+      }
+    },
+    {
+      "id": "S10",
+      "floor": "3",
+      "order": 2,
+      "title": "Whose dishes are these?",
+      "summary": "Dirty plates and cups in the floor lounge sink have led to an argument.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "Ask who wants to talk and where they’d feel comfortable."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Sam",
+          "motivations": [
+            "You wanted to rinse your water bottle.",
+            "You can talk again later."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor2",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Priya",
+          "motivations": [
+            "You’ve cleared the sink several times.",
+            "You saw Leo using it earlier."
+          ],
+          "styleMode": "participant choice",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor3",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Leo",
+          "motivations": [
+            "You rinsed your cup and took it with you.",
+            "You want people to ask before assuming."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "Sam messages you about the sink in the shared lounge on your floor. It’s full of dirty plates and cups. When you arrive, Priya says, “I cleaned up last time,” and Leo says, “Those aren’t mine.” Sam has a minute before leaving. How do you open the conversation?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Shared-space conflict",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhich issue could the two residents resolve, and which issue needs a wider conversation?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-10",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "context",
+          "resource",
+          "reaction",
+          "outcome"
+        ],
+        "allowTimer": true,
+        "workbookPage": 12,
+        "sensitive": false,
+        "observer": "What did Priya see, and what did she assume?",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1",
+          "actor2",
+          "actor3"
+        ],
+        "residentEncounter": true,
+        "rollHint": "Offer Priya a reaction if requested. Keep the facts fixed.",
+        "prepTopic": "Shared lounge, three resident roles and follow-up contact"
+      }
+    },
+    {
+      "id": "S11",
+      "floor": "3",
+      "order": 3,
+      "title": "On the hallway whiteboard",
+      "summary": "Two RAs find a harmful message in a shared hallway.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA 1",
+          "characterName": "",
+          "motivations": [
+            "One person considers people in the hall.",
+            "The other considers the message and next contacts."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "ra2",
+          "type": "responding-ra",
+          "name": "Responding RA 2",
+          "characterName": "",
+          "motivations": [
+            "One person considers people in the hall.",
+            "The other considers the message and next contacts."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Maya",
+          "motivations": [
+            "If contacted, you had not seen it.",
+            "You’re upset it happened and do not feel personally targeted."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "On rounds you see an identity-based slur on the whiteboard outside Maya’s room. It’s visible to everyone using the hallway. Nobody is standing nearby. You don’t know who wrote it or whom it was aimed at. What needs attention first?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Identity-based bias",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nHow do you address harm to the community even if Maya feels safe?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-11",
+      "training": {
+        "version": 1,
+        "mode": "guided",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 13,
+        "sensitive": true,
+        "observer": "Whose needs could be missed if the RAs only check on Maya?",
+        "optionalRoleIds": [
+          "actor1"
+        ],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [],
+        "residentEncounter": true,
+        "prepTopic": "Bias notice, evidence procedure and optional role"
+      }
+    },
+    {
+      "id": "S12",
+      "floor": "3",
+      "order": 4,
+      "title": "A request for help after rounds",
+      "summary": "Two RAs talk through an emergency response after a resident asks for help.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA 1",
+          "characterName": "",
+          "motivations": [
+            "Talk through your first actions and who does what."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "ra2",
+          "type": "responding-ra",
+          "name": "Responding RA 2",
+          "characterName": "",
+          "motivations": [
+            "Talk through your first actions and who does what."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Lena",
+          "motivations": [
+            "You want help for Eli and worry you’ll both get in trouble."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "On Friday night, Lena stops you after rounds. “Eli’s been drinking. I’m scared and I can barely get a response.” At the doorway you see Eli slumped by the bed, barely responsive. Both residents are 18. What do you and your partner do immediately?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Alcohol emergency",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhat could you do at the same time, and what could wait until help was underway?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-12",
+      "training": {
+        "version": 1,
+        "mode": "guided",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 14,
+        "sensitive": true,
+        "observer": "Listen for what one RA does while the other arranges help.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [
+          {
+            "name": "Eli",
+            "cue": "Narrate Eli’s condition. Nobody performs impairment."
+          }
+        ],
+        "reactionTargets": [],
+        "residentEncounter": true,
+        "prepTopic": "Fictional location, emergency handoff and duty notification"
+      }
+    },
+    {
+      "id": "S13",
+      "floor": "4",
+      "order": 1,
+      "title": "The door is ajar",
+      "summary": "Two RAs sort out what they can observe at a noisy gathering.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA 1",
+          "characterName": "",
+          "motivations": [
+            "Decide who leads and who watches for other concerns."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "ra2",
+          "type": "responding-ra",
+          "name": "Responding RA 2",
+          "characterName": "",
+          "motivations": [
+            "Decide who leads and who watches for other concerns."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Jody",
+          "motivations": [
+            "You want to keep hosting.",
+            "Offer to put the cups away."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor2",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Karl",
+          "motivations": [
+            "You’re nervous and unsure what’s in your cup."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor3",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Marcy",
+          "motivations": [
+            "You’re willing to help calm things down."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor4",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Burner",
+          "motivations": [
+            "Question the request without shouting or threatening."
+          ],
+          "styleMode": "open-ended",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "It’s Friday at 11:30 p.m. Music carries into the hall from a partly open door. You notice red cups and an odor that could be alcohol. Jody offers to turn the speaker off. Burner says, “You’re students too. What’s the problem?” What do you know so far?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Alcohol and a group gathering",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhich concerns remain after the music stops?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-13",
+      "training": {
+        "version": 1,
+        "mode": "role-play",
+        "allowChecks": [
+          "reaction"
+        ],
+        "allowTimer": false,
+        "workbookPage": 15,
+        "sensitive": true,
+        "observer": "Notice when the pair responds to different people in the room.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [],
+        "reactionTargets": [
+          "actor1",
+          "actor2",
+          "actor3",
+          "actor4"
+        ],
+        "residentEncounter": true,
+        "rollHint": "Only use reactions for conversational tone. No roll determines safety, policy or what is in a cup.",
+        "prepTopic": "Friday expectations, observations and support contacts"
+      }
+    },
+    {
+      "id": "S14",
+      "floor": "4",
+      "order": 2,
+      "title": "Making weight",
+      "summary": "A student athlete is concerned about exhaustion and pressure to compete.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "Practice a check-in grounded in what you’ve noticed."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "Ryan, a wrestler you know, asks to talk after rounds. You’ve noticed fatigue and less time with friends. “I’m doing everything I can to make my weight class. I’m exhausted and I’m worried I’ll let the team down.” How would you start?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Eating concerns and pressure in sports",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nHow could you keep the door open if Ryan declines the first option?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-14",
+      "training": {
+        "version": 1,
+        "mode": "guided",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 16,
+        "sensitive": true,
+        "observer": "Listen for an invitation Ryan could realistically accept or decline.",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [
+          {
+            "name": "Ryan",
+            "cue": "You want to keep competing and worry about disappointing your coach. You’re willing to hear about support if you feel heard."
+          }
+        ],
+        "reactionTargets": [],
+        "residentEncounter": true,
+        "prepTopic": "Content notice and appropriate support options"
+      }
+    },
+    {
+      "id": "S15",
+      "floor": "4",
+      "order": 3,
+      "title": "What’s expected of a roommate?",
+      "summary": "A roommate asks about boundaries, expectations and privacy.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA",
+          "characterName": "",
+          "motivations": [
+            "Explore what has happened and what Julia is anticipating."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "actor1",
+          "type": "actor",
+          "name": "Resident",
+          "characterName": "Julia",
+          "motivations": [
+            "You’re worried about study time and want to be considerate.",
+            "You haven’t asked Diane what she wants."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "Julia asks for a private conversation. Her roommate Diane recently told her she’s autistic. Julia says, “What if I’m supposed to help with everything? I can’t miss labs.” You have not heard from Diane. What would you ask before offering a solution?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Disability and privacy",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhat changed when the group heard the actual request?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-15",
+      "training": {
+        "version": 1,
+        "mode": "guided",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 17,
+        "sensitive": true,
+        "observer": "Listen for a question that gives Diane a voice in the next step.",
+        "optionalRoleIds": [],
+        "offstage": [
+          "Diane"
+        ],
+        "narrated": [],
+        "reactionTargets": [],
+        "residentEncounter": true,
+        "prepTopic": "Roommate expectations and access referral"
+      }
+    },
+    {
+      "id": "S16",
+      "floor": "4",
+      "order": 4,
+      "title": "Can we talk tonight?",
+      "summary": "Two RAs talk through a disclosure and how to bring in support.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "Responding RA 1",
+          "characterName": "",
+          "motivations": [
+            "One leads the conversation.",
+            "The other explains how to bring in support."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "ra2",
+          "type": "responding-ra",
+          "name": "Responding RA 2",
+          "characterName": "",
+          "motivations": [
+            "One leads the conversation.",
+            "The other explains how to bring in support."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "Casey texts after rounds. “I’m having a really tough time and I don’t know who else to turn to.” You meet in the lounge. Casey tells you classes and friendships have been difficult and says they’ve had thoughts of hurting themselves. What do you say and do now?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Thoughts of self-harm",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nHow could you respond to the question about school while still addressing safety?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-16",
+      "training": {
+        "version": 1,
+        "mode": "guided",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 18,
+        "sensitive": true,
+        "observer": "Which concerns need attention now, and which can the RAs return to later?",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [
+          {
+            "name": "Casey",
+            "cue": "You want someone to listen. You’re comfortable discussing campus stress but want to keep family details private."
+          }
+        ],
+        "reactionTargets": [],
+        "residentEncounter": true,
+        "prepTopic": "Content notice, current safety procedure and after-hours contacts"
+      }
+    },
+    {
+      "id": "S17",
+      "floor": "5",
+      "order": 1,
+      "title": "Emily hasn’t come back",
+      "summary": "Two RA leads organize a handoff when a friend cannot reach a resident.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "RA lead 1",
+          "characterName": "",
+          "motivations": [
+            "Explain how you would stay connected with Samantha."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "ra2",
+          "type": "responding-ra",
+          "name": "RA lead 2",
+          "characterName": "",
+          "motivations": [
+            "Organize the facts for the handoff."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "At 10:30 p.m. Samantha approaches you. “I can’t reach Emily. We ate together and she said she was heading to the library. She never came back. I checked there and couldn’t find her.” What do you need to pass on, and who will take the next step?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Missing student",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhich facts belong in a staff handoff, and what would you say to a resident asking for details?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-17",
+      "training": {
+        "version": 1,
+        "mode": "discussion",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 19,
+        "sensitive": true,
+        "observer": "Separate what Samantha knows firsthand from what she expected would happen.",
+        "optionalRoleIds": [],
+        "offstage": [
+          "Emily"
+        ],
+        "narrated": [
+          {
+            "name": "Samantha",
+            "cue": "You’re worried and can describe dinner, but you don’t know where Emily went afterward."
+          }
+        ],
+        "reactionTargets": [],
+        "residentEncounter": true,
+        "prepTopic": "Confirmed sighting, last message, fictional location and missing-student procedure"
+      }
+    },
+    {
+      "id": "S18",
+      "floor": "5",
+      "order": 2,
+      "title": "Before I tell you more",
+      "summary": "A resident asks who would learn about a possible disclosure.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "RA lead 1",
+          "characterName": "",
+          "motivations": [
+            "Respond to Jeffrey’s question in plain language."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "ra2",
+          "type": "responding-ra",
+          "name": "RA lead 2",
+          "characterName": "",
+          "motivations": [
+            "Describe support options and the next contact."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "Jeffrey asks to leave the busy hallway. In a quiet study room they say, “Something happened with a classmate. I’m not sure whether it counts as harassment. If I tell you, who else will find out?” What are the next two sentences you would say?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Sexual harassment disclosure",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nHow would you explain what you must share while leaving room for Jeffrey’s choices?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-18",
+      "training": {
+        "version": 1,
+        "mode": "discussion",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 20,
+        "sensitive": true,
+        "observer": "Listen for the moment Jeffrey learns what choices are still theirs.",
+        "optionalRoleIds": [],
+        "offstage": [
+          "Classmate"
+        ],
+        "narrated": [
+          {
+            "name": "Jeffrey",
+            "cue": "You want to understand your choices before saying more. You do not want to be questioned about details."
+          }
+        ],
+        "reactionTargets": [],
+        "residentEncounter": true,
+        "prepTopic": "Reporting language, support choices and limits on privacy"
+      }
+    },
+    {
+      "id": "S19",
+      "floor": "5",
+      "order": 3,
+      "title": "Suicidal thoughts and immediate support",
+      "summary": "Two RA leads talk through immediate support and a simulated emergency handoff.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "RA lead 1",
+          "characterName": "",
+          "motivations": [
+            "Describe how you would communicate with Taylor and stay present."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "ra2",
+          "type": "responding-ra",
+          "name": "RA lead 2",
+          "characterName": "",
+          "motivations": [
+            "Describe the immediate emergency handoff and follow the duty procedure."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "It’s Monday afternoon. Taylor asks you to meet in the lounge. They’ve stopped coming to class regularly. Taylor tells you they’re thinking about suicide. Your facilitator identifies this as an emergency. Talk through the first minute together.",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Suicidal thoughts and immediate support",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nHow did the pair provide immediate support while arranging professional help?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-19",
+      "training": {
+        "version": 1,
+        "mode": "discussion",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 21,
+        "sensitive": true,
+        "observer": "What did the leads do to help Taylor understand the next step?",
+        "optionalRoleIds": [],
+        "offstage": [],
+        "narrated": [
+          {
+            "name": "Taylor",
+            "cue": "The facilitator narrates. No one performs a crisis."
+          }
+        ],
+        "reactionTargets": [],
+        "residentEncounter": true,
+        "prepTopic": "Emergency simulation, accessible contact method and handoff"
+      }
+    },
+    {
+      "id": "S20",
+      "floor": "5",
+      "order": 4,
+      "title": "I don’t feel safe going back",
+      "summary": "A resident describes a safety concern after experiencing targeted bias.",
+      "roles": [
+        {
+          "quantity": 1,
+          "id": "ra1",
+          "type": "responding-ra",
+          "name": "RA lead 1",
+          "characterName": "",
+          "motivations": [
+            "Ask what safety and support would look like for Jon Michael."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        },
+        {
+          "quantity": 1,
+          "id": "ra2",
+          "type": "responding-ra",
+          "name": "RA lead 2",
+          "characterName": "",
+          "motivations": [
+            "Identify appropriate staff contacts and how to communicate next steps."
+          ],
+          "styleMode": "freestyle",
+          "interactionStyle": ""
+        }
+      ],
+      "description": "On Sunday evening Jon Michael asks to meet in the lobby. Someone directed an identity-based slur at him at a party yesterday. “I tried to brush it off. Now I don’t feel safe going back upstairs.” How do you respond to what he needs right now?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "Targeted bias and personal safety",
+      "useParticipantNames": false,
+      "debriefTitle": "Things to Consider",
+      "debrief": "What is one thing you noticed?\n\nWhat changes when the resident tells you directly that they feel unsafe?\n\nWho, if anyone, would you contact for support?\n\nWhat report, if any, would you submit?",
+      "enabled": true,
+      "badgeId": "activity-20",
+      "training": {
+        "version": 1,
+        "mode": "discussion",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 22,
+        "sensitive": true,
+        "observer": "Listen for language that lets Jon Michael define what support would help.",
+        "optionalRoleIds": [],
+        "offstage": [
+          "Other people at the party"
+        ],
+        "narrated": [
+          {
+            "name": "Jon Michael",
+            "cue": "You want someone to take you seriously and help you find support."
+          }
+        ],
+        "reactionTargets": [],
+        "residentEncounter": true,
+        "prepTopic": "Safety response, reporting route and support options"
+      }
+    },
+    {
+      "id": "A1",
       "floor": "A",
       "order": 1,
-      "title": "Sample · Paper bridge",
-      "summary": "Build a span together.",
-      "roles": [
-        {
-          "quantity": 2,
-          "name": "Participants"
-        }
-      ],
-      "description": "Set two books a hand apart. Fold a single sheet into a bridge that holds a pencil. Compare two designs and explain why you chose one.",
-      "materials": "Paper, two books and a pencil",
-      "extra": "Compare your result as a group.",
+      "title": "Round and Round",
+      "summary": "Sort ten situations by urgency and discuss what could change your priorities.",
+      "roles": [],
+      "description": "Ten things come up during rounds. Work together to sort them into high, medium and low urgency. Which would you address first? When you disagree, explain what you’re assuming and what new information would change your decision.",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "",
+      "useParticipantNames": false,
       "debriefTitle": "Things to Consider",
-      "debrief": "How did the group test an assumption?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true
+      "debrief": "Which assumption changed your ranking the most?",
+      "enabled": true,
+      "badgeId": "activity-21",
+      "training": {
+        "version": 1,
+        "mode": "board",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 23,
+        "group": "Whole room • 3 groups propose, question and revise",
+        "board": {
+          "kind": "urgency",
+          "columns": [
+            "High",
+            "Medium",
+            "Low"
+          ],
+          "cards": [
+            {
+              "id": "s1",
+              "text": "A shattered mirror"
+            },
+            {
+              "id": "s2",
+              "text": "A birthday dinner invitation"
+            },
+            {
+              "id": "s3",
+              "text": "Suspected cannabis odor"
+            },
+            {
+              "id": "s4",
+              "text": "An RC asks for a check-in about missed classes"
+            },
+            {
+              "id": "s5",
+              "text": "A crowd shouts “Take the shot!”"
+            },
+            {
+              "id": "s6",
+              "text": "A roommate asks for quieter music"
+            },
+            {
+              "id": "s7",
+              "text": "An offensive message on a whiteboard"
+            },
+            {
+              "id": "s8",
+              "text": "A text about event planning"
+            },
+            {
+              "id": "s9",
+              "text": "Vomit in a hallway, source unknown"
+            },
+            {
+              "id": "s10",
+              "text": "A reminder about an incident report your RC is waiting for"
+            }
+          ],
+          "discussion": [
+            "What would you do first?",
+            "What is one reason you might move a card?"
+          ],
+          "scored": false
+        },
+        "prepTopic": "Ten cards, three groups and an unscored discussion"
+      }
     },
     {
-      "id": "sample-A-2",
+      "id": "A2",
       "floor": "A",
       "order": 2,
-      "title": "Sample · Silent sequence",
-      "summary": "Arrange a set of cards without speech.",
-      "roles": [
-        {
-          "quantity": 6,
-          "name": "Participants"
-        }
-      ],
-      "description": "Write the numbers one through six on separate cards. Shuffle and distribute them face down. Look at your own cards and arrange the group in order using gestures or written clues.",
-      "materials": "Six cards and a pen",
-      "extra": "Compare your result as a group.",
+      "title": "Program Precipice",
+      "summary": "Build an event timeline with QR or manual attendance.",
+      "roles": [],
+      "description": "You’re hosting a floor program. Rebuild the timeline together and choose how you’ll record attendance. Which tasks happen during the event? Do you need to submit anything afterward?",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "",
+      "useParticipantNames": false,
       "debriefTitle": "Things to Consider",
-      "debrief": "What made a signal easy to understand?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true
+      "debrief": "If you switched from QR check-in to a handwritten list, what would change during and after the event?",
+      "enabled": true,
+      "badgeId": "activity-22",
+      "training": {
+        "version": 1,
+        "mode": "board",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 24,
+        "group": "Whole room • planning, event and follow-up teams",
+        "board": {
+          "kind": "timeline",
+          "methods": [
+            "QR",
+            "Manual"
+          ],
+          "zones": [
+            "Before",
+            "During",
+            "After",
+            "Not needed"
+          ],
+          "tiles": [
+            {
+              "id": "proposal",
+              "text": "Submit the proposal."
+            },
+            {
+              "id": "logistics",
+              "text": "Confirm purchasing card pickup and space."
+            },
+            {
+              "id": "advertise",
+              "text": "Advertise the program."
+            },
+            {
+              "id": "host",
+              "text": "Host the program."
+            },
+            {
+              "id": "attendance",
+              "text": "Record attendance.",
+              "byMethod": {
+                "QR": "Residents scan the QR code. Attendance is recorded automatically.",
+                "Manual": "RAs write down residents’ names while hosting."
+              }
+            },
+            {
+              "id": "submit",
+              "text": "Submit the names collected by hand."
+            }
+          ],
+          "solution": {
+            "beforeOrdered": [
+              "proposal",
+              "logistics",
+              "advertise"
+            ],
+            "duringUnordered": [
+              "host",
+              "attendance"
+            ],
+            "byMethod": {
+              "QR": {
+                "after": [],
+                "notNeeded": [
+                  "submit"
+                ]
+              },
+              "Manual": {
+                "after": [
+                  "submit"
+                ],
+                "notNeeded": []
+              }
+            }
+          },
+          "hint": "Which jobs take place while residents are at the event?",
+          "checkDates": false
+        },
+        "prepTopic": "Fictional event date and attendance method"
+      }
     },
     {
-      "id": "sample-A-3",
+      "id": "A3",
       "floor": "A",
       "order": 3,
-      "title": "Sample · Map pairs",
-      "summary": "Reconstruct a simple floor plan.",
-      "roles": [
-        {
-          "quantity": 2,
-          "name": "Participants"
-        }
-      ],
-      "description": "One partner draws a four-room map and keeps it hidden. Describe the map using speech, signs or text while the other partner recreates it. Compare drawings.",
-      "materials": "Two sheets of paper and pencils",
-      "extra": "Compare your result as a group.",
+      "title": "Submission Shuffle",
+      "summary": "Match five tasks with the right systems and forms.",
+      "roles": [],
+      "description": "You have five tasks and several campus systems. For each task, choose where to go and which form or action belongs there. Trade with another group and explain a match that could be confusing.",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "",
+      "useParticipantNames": false,
       "debriefTitle": "Things to Consider",
-      "debrief": "When would a clarifying question have helped?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true
+      "debrief": "Which two routes are easiest to confuse? How would you verify the correct one on shift?",
+      "enabled": true,
+      "badgeId": "activity-23",
+      "training": {
+        "version": 1,
+        "mode": "board",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 25,
+        "group": "Whole room • 5 pairs or small groups, then a cross-check",
+        "board": {
+          "kind": "submission",
+          "matches": [
+            {
+              "id": "task1",
+              "task": "Building issue",
+              "portal": "Facilities website",
+              "action": "Work order"
+            },
+            {
+              "id": "task2",
+              "task": "Program proposal or manual attendance",
+              "portal": "CampusGroups",
+              "action": "Program form"
+            },
+            {
+              "id": "task3",
+              "task": "Wellness concern",
+              "portal": "MyLife",
+              "action": "MyLife IR"
+            },
+            {
+              "id": "task4",
+              "task": "Policy violation",
+              "portal": "Maxient",
+              "action": "Maxient IR"
+            },
+            {
+              "id": "task5",
+              "task": "RC or SBCT outreach",
+              "portal": "StarRez",
+              "action": "Outreach task"
+            }
+          ],
+          "columns": [
+            "Task",
+            "System",
+            "Form or action"
+          ],
+          "hint": "Identify what you are reporting before choosing a system.",
+          "extension": {
+            "id": "A3+",
+            "title": "Report Repo",
+            "optional": true,
+            "workbookPage": 27,
+            "sharesBadgeWith": "A3",
+            "prompt": "Find eight places where this draft leaves the next reader guessing. Select a phrase and agree on a repair. If a fact is missing, say what you need to check.",
+            "draft": "Yesterday, RA Morgan met Riley somewhere in the building. Riley was obviously overreacting. Devon refused to lend Riley an ID. Noor tried to help. They said he did it on purpose. Devon was rude. Riley and Morgan also talked about their favorite cartoons. Riley left at 11:25 p.m.",
+            "issues": [
+              {
+                "id": "e1",
+                "phrase": "Yesterday",
+                "start": 0,
+                "endExclusive": 9,
+                "repair": "Confirm the calendar date and start time. Keep the known exit time."
+              },
+              {
+                "id": "e2",
+                "phrase": "somewhere",
+                "start": 31,
+                "endExclusive": 40,
+                "repair": "Identify the verified meeting location. Flag an unknown room number."
+              },
+              {
+                "id": "e3",
+                "phrase": "obviously overreacting",
+                "start": 68,
+                "endExclusive": 90,
+                "repair": "Replace judgment with what Morgan actually observed or heard."
+              },
+              {
+                "id": "e4",
+                "phrase": "Devon refused",
+                "start": 92,
+                "endExclusive": 105,
+                "repair": "Attribute the statement to Riley if Morgan did not witness it."
+              },
+              {
+                "id": "e5",
+                "phrase": "Noor",
+                "start": 127,
+                "endExclusive": 131,
+                "repair": "Clarify Noor’s role and the source of this information."
+              },
+              {
+                "id": "e6",
+                "phrase": "They said he did it on purpose",
+                "start": 147,
+                "endExclusive": 177,
+                "repair": "Clarify who said what and distinguish an inference from a fact."
+              },
+              {
+                "id": "e7",
+                "phrase": "Devon was rude",
+                "start": 179,
+                "endExclusive": 193,
+                "repair": "State the specific words or conduct if known. Remove the label."
+              },
+              {
+                "id": "e8",
+                "phrase": "favorite cartoons",
+                "start": 236,
+                "endExclusive": 253,
+                "repair": "Remove the unrelated conversation unless it explains a relevant action."
+              }
+            ],
+            "hint": "Look for a vague time, an unclear speaker or a judgment.",
+            "debrief": "Which edits required better evidence, and which only needed clearer wording?"
+          }
+        },
+        "prepTopic": "Reporting routes and the optional editing round"
+      }
     },
     {
-      "id": "sample-A-4",
+      "id": "A4",
       "floor": "A",
       "order": 4,
-      "title": "Sample · Community quilt",
-      "summary": "Combine separate drawings into one scene.",
-      "roles": [
-        {
-          "quantity": 4,
-          "name": "Participants"
-        }
-      ],
-      "description": "Agree on where a path will cross the edges of four cards. Each person draws one section independently. Assemble the cards and adjust the joins together.",
-      "materials": "Four cards and markers",
-      "extra": "Compare your result as a group.",
+      "title": "Leadership Line-Up",
+      "summary": "Connect Residence Life staff roles with the work they do.",
+      "roles": [],
+      "description": "Build a map of the Residence Life team. Match each staff card to a role. Before you lock in a match, give one example of when an RA might reach out to that person or team.",
+      "materials": "",
+      "extra": "",
+      "context": "",
+      "notice": "",
+      "useParticipantNames": false,
       "debriefTitle": "Things to Consider",
-      "debrief": "Which shared decision mattered most?\n\nWhat would you try differently on a second attempt?",
-      "enabled": true
+      "debrief": "If the person you know is unavailable, how would you identify the right team to contact?",
+      "enabled": true,
+      "badgeId": "activity-24",
+      "training": {
+        "version": 1,
+        "mode": "board",
+        "allowChecks": [],
+        "allowTimer": false,
+        "workbookPage": 26,
+        "group": "Whole room • rotate the presenter, matcher and verifier",
+        "board": {
+          "kind": "leadership",
+          "roles": [
+            "AVP",
+            "Associate Director",
+            "Assistant Director",
+            "Residence Coordinator",
+            "Senior Staff Specialist",
+            "Operations Assistant"
+          ],
+          "practice": [
+            {
+              "id": "card1",
+              "text": "I lead Residence Life and set the department’s priorities.",
+              "role": "AVP"
+            },
+            {
+              "id": "card2",
+              "text": "I coordinate the work of several leadership teams.",
+              "role": "Associate Director"
+            },
+            {
+              "id": "card3",
+              "text": "I supervise a group of residence coordinators.",
+              "role": "Assistant Director"
+            },
+            {
+              "id": "card4",
+              "text": "I supervise the RAs in our residence hall.",
+              "role": "Residence Coordinator"
+            },
+            {
+              "id": "card5",
+              "text": "I help staff navigate complex administrative processes.",
+              "role": "Senior Staff Specialist"
+            },
+            {
+              "id": "card6",
+              "text": "I coordinate office supplies and front desk logistics.",
+              "role": "Operations Assistant"
+            }
+          ],
+          "hint": "What would you ask this person to help with?",
+          "referral": "When might an RA contact this person or team?"
+        },
+        "prepTopic": "Practice deck or verified local staff list"
+      }
     }
   ]
 }

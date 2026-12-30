@@ -6,6 +6,10 @@ Open Session Summary from a file, the in-game menu, the training milestone or fu
 
 The summary offers a CSV participation export, individual passport views and Download All Passports. The ZIP contains one PNG per person including inactive people. Sanitized filenames and numbered suffixes distinguish duplicates. Individual views offer PNG and single-page PDF downloads. The PDF embeds a high-resolution image. A text alternative on the web canvas names the participant, counts and earned items. The book includes the save name and local session date. Before first play it uses today's date. Empty outlines are space for future stickers.
 
+## Reviewed stickers
+
+Codes 1–24 use the updated neutral activity labels, and 25–30 keep the prior achievements. Older snapshots can show the new artwork. A3+ shares code 23. The snapshot excludes role dialogue, story titles, staff lists, communication choices and draft edits. The QR code is solely for viewing recognition. Program Precipice uses a fictional attendance method with no scan.
+
 ## QR snapshots
 
 1. Open Show QR Code for one participant. Check the displayed name before inviting them to scan. The code itself is also a link.

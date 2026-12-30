@@ -1,3 +1,7 @@
+import {prepare,begin,sanitizeRoll,portable} from './training.js'
+import {boardAction} from './board-view.js'
+import {canFinish} from './boards.js'
+import {roles,person,nameOf} from './tabletop.js'
 import {floors,copy,check,validatePack,validateSettings,validateSave,iso,fresh,assign,at,complete,home,evaluate,stats,accessible,label,needed,replaceContent} from './model.js'
 import {slots,broken,store,download,loadSlots} from './storage.js'
 import {configure,newRound,recordFor,beginStyles,recalculate,localDate} from './tabletop.js'
@@ -28,10 +32,20 @@ async function read(path){
 async function boot(){
  const [d,progress,images,frames,times,sound,scenarios,puzzles]=await Promise.all(['config/defaults','config/progression','config/floors','config/animations','config/transitions','config/audio','data/default-scenarios','data/default-puzzles'].map(read))
  defaults={...d,...progress}
- const [palette,styles,reactions,dice,badges,passports]=await Promise.all(['participants','interaction-styles','reactions','dice','badges','passports'].map(k=>read('config/'+k)))
- configure({people:palette,styles,reactions,dice,badges,passports,defaults})
+ const [palette,styles,reactions,dice,badges,passports,training]=await Promise.all(['participants','interaction-styles','reactions','dice','badges','passports','training'].map(k=>read('config/'+k)))
+ configure({people:palette,styles,reactions,dice,badges,passports,training,defaults})
  validateSettings(defaults)
+ // Only the bundled bank uses the global reflection questions. Imported
+ // packs and existing saves keep the debrief text their authors supplied.
+ for(const a of scenarios){
+  const parts=a.debrief?.split('\n\n')
+  if(parts?.length===4&&a.training){
+   const [observe,contact,report]=training.groupDebrief
+   a.debrief=[observe,parts[1],contact,report].join('\n\n')
+  }
+ }
  items=validatePack(pack([...scenarios,...puzzles]))
+ check(items.every(a=>a.training),'Missing training data in the default pack.')
  loadSlots()
  art=images;anim=frames;t=times
  check(floors.every(f=>art[f]?.markers?.length===5),'Check config/floors.json for five markers per floor.')
@@ -63,6 +77,7 @@ function render(view,focus){
   hint(s.pos)
   focus='.door[data-i="'+s.pos+'"]'
  }else if(['activity','debrief'].includes(view)){
+  audio.music(null)
   if($('#clock'))play.timer(s.settings)
   focus='article'
  }else if(view==='assignment')audio.music(null)
@@ -97,7 +112,7 @@ function ack(end){
 }
 function floorReady(){
  if(s.intro){
-  audio.music(s.floor);dialogMode='intro';modal('Welcome to HOTTT',menus.helpText,button('dismiss','Got it','gold'))
+  audio.music(s.floor);dialogMode='intro';modal('Welcome to HOTTT',menus.helpText(s),button('dismiss','Got it','gold'))
  }else showNotice()
 }
 async function fade(ms,change){
@@ -127,9 +142,8 @@ async function resume(){
  if(!s.rosterReady&&s.settings.profiles)return navigate('setup')
  s.rosterReady=true
  s.sessionDate??=localDate()
- if(s.screen==='assignment'&&!s.settings.profiles){
-  s.round=newRound(at(s));s.screen='activity';beginStyles(at(s),s.round)
- }
+ if(s.screen==='assignment'&&!s.settings.profiles)s.round.cast=s.floor==='A'?[]:roles(at(s)).map(()=>'')
+ if(s.active)sanitizeRoll(s,at(s))
  if(s.seed===null)assign(s)
  s.lastPlayed=iso();evaluate(s);save()
  if(s.screen!=='floor'){
@@ -178,8 +192,9 @@ async function destination(i){
   s.active=a.id
   const review=s.completed.includes(a.id)
   s.round=newRound(a,recordFor(s,a))
-  s.screen=!review&&s.settings.profiles?'assignment':'activity'
-  if(!review&&s.screen==='activity')beginStyles(a,s.round)
+  s.screen=!review&&(a.training||s.settings.profiles)?'assignment':'activity'
+  prepare(s,a)
+  if(!review&&s.screen==='activity')beginStyles(a,s.round,s)
   save();render(s.screen)
  })
 }
@@ -196,12 +211,12 @@ async function travel(f){
  await loadFloor(f,()=>{s.floor=f;s.pos=2;save();audio.cue('elevator-arrive')})
 }
 async function leave(){
- const celebrate=s.celebrate
+ const celebrate=s.celebrate,quiet=at(s)?.training?.sensitive
  if(!celebrate)audio.cue('ui-back')
  const victory=celebrate&&stats(s,s.floor).full
  await loadFloor(s.floor,()=>{home(s);save()},victory)
  if(celebrate){
-  const fanfare=audio.cue('completion-fanfare').then(wait)
+  const fanfare=quiet?Promise.resolve():audio.cue('completion-fanfare').then(wait)
   if(victory){
    await wait(anim.victory.ms)
    hall.pose('idle')
@@ -218,7 +233,7 @@ function replace(next,summary){
  const total=next.filter(a=>a.enabled).length
  const test=copy(s)
  replaceContent(test,next,false)
- ask('Replace training content?',summary+' · '+total+' enabled. '+test.completed.length+' of '+s.completed.length+' completion records will remain. Changed activities lose credit. Access may change. File settings stay in place. '+editor.limits(test),
+ ask('Replace training content?',summary+' · '+total+' enabled. '+test.completed.length+' of '+s.completed.length+' completion records will remain. '+(s.starts.length-test.starts.length)+' story starts and '+(Object.keys(s.boards).length-Object.keys(test.boards).length)+' boards will be cleared. '+(s.active&&!test.active?'The open activity will close. ':'')+'Changed activities lose participation and credit. Export Save first. Access may change. File settings stay in place. '+editor.limits(test),
  ()=>changeContent(next,$('#fresh').checked,page==='edit'?'manage':page),'Apply','<label><input type="checkbox" id="fresh"> Start fresh · reset all progress</label>')
 }
 async function imported(file){
@@ -227,6 +242,7 @@ async function imported(file){
  try{data=JSON.parse(await file.text())}catch{throw Error('Unreadable JSON. Choose a HOTTT JSON export.')}
  if(importKind==='pack')return replace(validatePack(data),'Import 24 entries from '+file.name)
  validateSave(data)
+ if(data.localDeck)data=portable(data)
  const apply=()=>{s=data;save();audio.apply(s.settings);render('file')}
  if(slots[index]||broken.has(index))ask('Overwrite slot '+(index+1)+'?','Replace its settings, progress and content with '+data.name+'?',apply,'Import Save')
  else apply()
@@ -238,7 +254,7 @@ function option(el){
  if(key.startsWith('req'))next.requirements[+key.slice(-1)]=value
  else next[key]=value
  try{validateSettings(next)}catch(e){el.value=s.settings[key];throw e}
- const apply=()=>{s.settings=next;evaluate(s);if(key==='achievements')recalculate(s);save();audio.apply(next)}
+ const apply=()=>{s.settings=next;evaluate(s);if(s.active)sanitizeRoll(s,at(s));if(key==='achievements')recalculate(s);save();audio.apply(next)}
  if(key.startsWith('req')||key==='unlockAll'){
   if(key.startsWith('req'))el.value=s.settings.requirements[+key.slice(-1)]
   else el.checked=s.settings.unlockAll
@@ -247,6 +263,37 @@ function option(el){
   apply()
   if(el.type==='range')el.nextElementSibling.textContent=value+'%'
  }
+}
+function board(key,el){
+ if(page!=='activity')return
+ return boardAction(key,{s,el,save,ask,info,refresh:()=>play.refresh(s)})
+}
+function finish(){
+ const a=at(s),w=s.boards[a.id]
+ if(a.training?.board&&!canFinish(a.training.board,w,w?.local?s.localDeck:null))return info('Finish the board and confirm the discussion first.')
+ const commit=()=>{
+  if(!complete(s))return info('Finish the activity first.')
+  save()
+  if(!a.training?.sensitive)audio.cue('scenario-complete')
+  render('debrief')
+ }
+ if(!a.training)return commit()
+ const optional=a.training.optionalRoleIds||[]
+ const cast=s.round.cast.map((id,i)=>{
+  const p=person(s,id)
+  return p?'<label><input type="checkbox" data-credit="'+i+'" checked> '+esc(nameOf(s,p))+' · '+esc(roles(a)[i]?.name||'Puzzle')+'</label>':''
+ }).join('')
+ const confirm=optional.length&&s.round.optional?'<label><input type="checkbox" id="contact"> The optional resident participated</label>':''
+ ask('RC · Complete activity?',cast?'Confirm who took part. Uncheck anyone who passed.':'Confirm the group has finished. No named participation will be recorded.',()=>{
+  for(const field of dialog.querySelectorAll('[data-credit]'))if(!field.checked)s.round.cast[+field.dataset.credit]=''
+  if(a.floor==='A')s.round.cast=s.round.cast.filter(Boolean)
+  if($('#contact')&&!$('#contact').checked){
+   s.round.optional=false;s.round.encounter=false
+   const entry=s.starts.find(x=>x.id===a.id)
+   entry.encounter=false;entry.preference=''
+  }
+  commit()
+ },'Complete',confirm+cast)
 }
 async function act(id,i,el){
  if(!['dest','travel','roll','complete','leave','dismiss','back','yes','play','resume'].includes(id))audio.cue('ui-confirm')
@@ -262,7 +309,7 @@ async function act(id,i,el){
  case 'files':save();return render('files')
  case 'pause':return render('pause')
  case 'options':case 'manage':return navigate(id)
- case 'help':dialogMode='help';return modal('How to play',menus.helpText)
+ case 'help':dialogMode='help';return modal('How to play',menus.helpText(s))
  case 'fullscreen':return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
  case 'rename':
   dialogMode='rename'
@@ -280,33 +327,38 @@ async function act(id,i,el){
  case 'remove':dirty=true;el.closest('.role').remove();return
  case 'saveEdit':{
   if(!$('#edit').reportValidity())return
-  const next=editor.readEdit(s,editing)
+  const next=editor.readEdit(s,editing,items)
   const apply=()=>{stack.pop();changeContent(next,false,'manage')}
   const warning=editor.limits({...s,activities:next})
-  if(s.lastPlayed||warning)return ask('Save changes?','Editing activity text or roles clears its completion. Access may change. '+warning,apply,'Save')
+  if(s.lastPlayed||warning)return ask('Save changes?','Changed definitions clear their participation, story start and board moves. Access may change. '+warning,apply,'Save')
   return apply()
  }
  case 'restore':{
-  const a=s.activities[editing],b=items.find(x=>x.floor===a.floor&&x.order===a.order)
-  return ask('Restore entry?','Replace unsaved fields with the sample for this position. Choose Save to apply.',()=>{main.innerHTML=editor.edit({...b,id:a.id});dirty=true},'Restore')
+  const a=s.activities[editing],b=items.find(x=>x.id===a.id)||items.find(x=>x.floor===a.floor&&x.order===a.order)
+  return ask('Restore entry?','Replace unsaved fields with the approved default, including its ID. Changed entries lose progress. Choose Save to apply.',()=>{main.innerHTML=editor.edit(b);dirty=true},'Restore')
  }
- case 'defaults':return replace(items,'Restore the sample pack')
+ case 'defaults':return replace(items,'Restore the approved pack')
  case 'clear':return ask('Reset Completion?','Remove all credit and milestones and return to Floor 1. Content and settings stay in place.',()=>changeContent(s.activities,true,page),'Reset')
  case 'shuffle':if(s.seed===null)return info('Room order will be set on first play using the current randomization preference.')
   return ask('Reassign rooms?',(s.settings.randomize?'Shuffle each numbered floor.':'Restore default room order.')+' This exits any open activity. Completion stays with the activity.',()=>{home(s);assign(s);save();info('Room assignments updated.')},'Apply')
  case 'dest':return destination(+i)
  case 'travel':return travel(i)
- case 'complete':complete(s);save();audio.cue('scenario-complete');return render('debrief')
- case 'review':s.screen='debrief';save();return render('debrief')
+ case 'board':return board(i,el)
+ case 'complete':if(page==='activity'&&s.screen==='activity'&&!s.completed.includes(s.active))return finish();return
+ case 'review':if(!s.completed.includes(s.active))return;s.screen='debrief';save();return render('debrief')
  case 'leave':return leave()
- case 'begin':beginStyles(at(s),s.round);s.screen='activity';save();return render('activity')
+ case 'begin':
+  if(page!=='assignment'||s.screen!=='assignment')return
+  begin(s,at(s));beginStyles(at(s),s.round,s);sanitizeRoll(s,at(s))
+  s.screen='activity';save();return render('activity')
  case 'page':s.round.page=1-s.round.page;save();return play.refresh(s,true)
  case 'dice':case 'roll':case 'free':case 'last':case 'again':case 'check':case 'outcomeRoll':
  case 'diceHelp':case 'style':case 'styles':case 'setStyle':case 'randomStyle':case 'resetStyle':
  case 'face':case 'manualFace':case 'faceRoll':case 'setFace':case 'applyFace':case 'pin':case 'clearFace':
+  if(page!=='activity')return
   dialogMode='dice'
   return diceAction(id,i,{s,reduced,t,save,ask,refresh:()=>play.refresh(s)})
- case 'tick':case 'resetTimer':return play.timer(s.settings,id==='resetTimer')
+ case 'tick':case 'resetTimer':if(!$('#clock')||at(s).training?.allowTimer===false)return;return play.timer(s.settings,id==='resetTimer')
  case 'ack':case 'end':return ack(id==='end')
  case 'noticeSummary':ack(false);render('pause');return navigate('summary')
  default:return people.action(id,+i,{s,page,save,render,navigate,ask,back,resume,info})
@@ -335,6 +387,14 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const el=e.target
+ if(el.id==='verified'){s.verified=el.checked;save();return}
+ if(page==='assignment'&&el.matches('[data-prep],[data-schedule]')){
+  const top=main.scrollTop
+  people.prepChange(s,el);save()
+  render(page,el.dataset.prep?'[data-prep="'+el.dataset.prep+'"]':'[data-schedule="'+el.dataset.schedule+'"]')
+  if(el.dataset.schedule!==undefined){$('#rotation').open=true;$('[data-schedule="'+el.dataset.schedule+'"]').focus({preventScroll:true})}
+  main.scrollTop=top;return
+ }
  if(el.matches('[data-cast],[data-puzzle]')){
   const top=main.scrollTop
   people.castChange(s,page==='correction',el)
@@ -345,7 +405,7 @@ document.addEventListener('change',e=>{
  if(el.closest('#options')&&el.type!=='range')guard(()=>option(el))
 })
 document.addEventListener('error',e=>{
- if(e.target.matches?.('img.face,.earned img'))e.target.hidden=true
+ if(e.target.matches?.('img.face,.earned img')){e.target.hidden=true;if(e.target.closest('.earned'))e.target.previousElementSibling.hidden=false}
 },true)
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 for(const event of ['pointerover','focusin'])main.addEventListener(event,e=>{const b=e.target.closest('.door');if(b&&!busy)hint(+b.dataset.i)})

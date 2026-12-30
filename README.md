@@ -1,25 +1,37 @@
 # HOTTT · Hands On Training Tabletop
 
-**Version 0.2.0 · The Tabletop Experience Update**
-A facilitator-led residence life exercise for RIT. Project one screen for the group. RITchie travels between rooms while participants perform scenarios and physical puzzles in the room. Only the facilitator marks activities complete.
+**Version 0.3.0 · Reviewed scenarios and collaborative Tunnel boards**
 
-## Run a session
+HOTTT is a facilitator-led residence life exercise for RIT. One operator projects the game for the room. A new slot includes 20 fictional scenarios and four interactive boards. Participants can sign, speak, write, point, observe or pass. The Residence Coordinator (RC) operates the controls and decides when to close each activity.
 
-1. Start HOTTT, choose one of four slots and select Play. Add first names and colors in Who’s Playing or choose Play without roster. Returning groups can add names under Participants without restarting.
-2. Select a door to walk there. Select it again to enter. Use the center elevator to change floors. A Level opens immediately.
-3. Assign roles or randomly fill the empty places. Untracked roles are allowed. Select Begin Scenario, then use the page arrows for Character Profiles. For puzzles, select everyone involved. Roll Dice offers Context, Resource, Reaction, Outcome and Free Roll. The optional timer and dice never award credit.
-4. Choose Complete to save credit and reveal the discussion. Return to see the checkmark and any unlocks. Leaving early awards nothing. Re-enter a checked room to review it.
-5. Use Menu to change options, edit activities, export a backup or return to File Select. Continue restores the last stable location, activity or debrief.
+## Before a session
 
-Use Tab, Shift+Tab or arrows to focus buttons, Enter or Space to activate, Esc to go back and F for fullscreen where supported. Focus the reading area to scroll long prompts. System reduced motion and the slot preference both suppress animation. All cues have visible equivalents.
+1. Verify current local contacts, duty and emergency procedures, reporting wording, event timelines, attendance methods, access needs and any staff list off the projector. Keep the separately supplied RC cards on the facilitator’s device. All calls, reports and check-ins in play are fictional.
+2. Choose a fresh slot to try the approved bank. To adopt it in an older file, first **Export Save**, then choose **Scenario Management → Restore Default Content**. Review the impact before applying. Unchanged entries keep credit. Replacing the old samples clears their credit. Cancel leaves the file alone.
+3. Select Play. Add up to 16 aliases or play without tracking. Read the “Say or sign” opening, confirm the RC checklist and review Help whenever needed. Check display size, light, sightlines, visual alerts and communication preferences. Test a board and a backup before the group arrives.
 
-## New in 0.2.0
+## Operator walkthrough
 
-- [Participant and character guide](docs/CHARACTER-GUIDE.md) covers the 16-person default roster, assignment, substitution, role editing and reactions.
-- [Dice guide](docs/DICE-GUIDE.md) includes public interpretations, editable probabilities and overrides.
-- [Sticker and badge guide](docs/BADGE-GUIDE.md) and [asset manifest](docs/ASSET-MANIFEST.md) map the kit PNGs to participation.
-- [Passport guide](docs/PASSPORT-GUIDE.md) covers Session Summary, corrections, CSV, PNG, PDF, ZIP and locally generated QR snapshots.
-- [Migration notes](docs/SAVE-FORMAT.md) cover old saves and packs. Export a backup before training. Keep participant names, summaries, snapshots and saves out of public repositories.
+Select a door to walk, then select it again for preparation. Hidden mode shows a topic notice and counts. Confirm the cast, access arrangements and any optional role. Select Begin to see the ID, then use it to find the separate RC card. A shuffled door number can differ from the story ID. The elevator starts with Floor 1 and the Tunnel open.
+
+- **Ordinary room** · In S01 use Scenario Overview, then Character Profiles. Give known facts freely. Ask for the action and goal before offering a permitted check. An actor may request a reaction cue.
+- **Guided scene** · In S12 cast the two leads and Lena. The RC narrates Eli. Keep the scene untimed, simulate contact and allow a pause or a pass.
+- **Round and Round** · Select each card and an urgency column. Move cards freely. Discuss all ten placements and confirm the discussion. Every arrangement is valid.
+- **Program Precipice** · Choose QR or Manual. Arrange the before-event sequence and place both concurrent tasks during the event. Manual attendance also requires follow-up. Switch paths to compare, then Check and confirm.
+- **Submission Shuffle** · Choose a system and action for each task, Check and retry or explicitly review unresolved rows. Play or skip Report Repo. In the optional round select phrases and discuss repairs, then close it at any time. It shares the original sticker.
+- **Leadership Line-Up** · Use the fictional Practice clues or enter approved local display labels in a private setting before projection. Match cards, Check and discuss referrals. Resetting the deck clears only that board’s moves.
+
+For each board rotate proposers, checkers and the operator. Use Undo to go back or confirm Reset to start the board over. After the exercise the RC selects Complete and confirms who participated. Uncheck anyone who passed. Read the debrief and return for the checkmark and unlocks. Re-enter for read-only review. Leaving early earns nothing. Pause gives access to settings, backups and the session menu.
+
+Use Tab, Shift+Tab or arrows to focus buttons, Enter or Space to activate, Esc to go back and F for fullscreen where supported. Focus the reading area to scroll. Both system and slot reduced motion suppress animation.
+
+## Guides
+
+- [Character guide](docs/CHARACTER-GUIDE.md) covers access, casting, aliases and corrections.
+- [Dice guide](docs/DICE-GUIDE.md) describes check limits, interpretations and reaction weights.
+- [Badge guide](docs/BADGE-GUIDE.md) and [asset manifest](docs/ASSET-MANIFEST.md) map all sticker PNGs.
+- [Passport guide](docs/PASSPORT-GUIDE.md) covers Session Summary, corrections, CSV, PNG, PDF, ZIP and individual QR snapshots.
+- [Save format](docs/SAVE-FORMAT.md) explains migration, local decks and portable files.
 
 ## Local preview
 
@@ -31,27 +43,21 @@ python -m http.server 8000 --bind 127.0.0.1
 
 On Windows you can substitute `py` for `python`. Open [the local preview](http://127.0.0.1:8000/) and use Ctrl+C in the terminal to stop. Any static HTTP server serving standard JS and JSON types works. Opening index.html through file:// can block modules and fetch. The hosted game needs no installation, build, account, backend or CDN.
 
-## Upload to your existing GitHub repository
+## Publishing and privacy
 
-1. Place **the project contents** in the publishing branch root. Check that index.html, .nojekyll, assets, js, css, data and config are siblings. Include the documentation, examples, tests and .gitignore too.
-2. In the repository use Add file → Upload files, drag the project files and folders into the upload area, review and commit. Check hidden dotfiles, using Git or GitHub Desktop if your browser skips them. Alternatively copy the contents into a local checkout, review the changes, commit and push. Keep any unrelated repository files intact.
-3. In Settings → Pages choose Deploy from a branch, choose the branch you updated and /(root), then Save. Wait for the deployment to finish and open the displayed site address. Check Start, a room, and the elevator from the published subdirectory.
+Keep the existing relative-path Pages setup. Review changes on a branch, inspect the changed paths and run the [checks](docs/TESTING.md) before the owner merges and verifies Pages. Keep the handoff, RC reference materials, staff lists, saves, aliases and private data outside the site. Public JSON includes puzzle solutions. Hidden presentation mode cannot protect files from inspection.
 
-See GitHub’s [file upload instructions](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) and [Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-
-**Privacy.** Anyone who can visit a public site can read its packaged content, including JSON and examples. Keep resident information, private scenarios and exported saves out of the repository. Imports stay in this browser. Use fictional details during training. Hidden previews are a presentation preference, not access control.
-
-## Customize the draft
+## Customization
 
 | Location | What to change |
 | --- | --- |
-| assets/backgrounds, assets/sprites/ritchie, assets/ui | Five original JPEGs, temporary A Level, 48 original frames, original title, icons and Hall Pixel lettering |
+| assets/backgrounds, assets/sprites/ritchie, assets/ui | Five original JPEGs, Tunnel SVG, 48 original frames, original title, icons and Hall Pixel lettering |
 | config/floors.json | Background src and five [x,y] anchors, left to right in a 1536 × 512 scene |
 | config/animations.json | Frame filenames, ms per frame, size, foot correction and scene pixels per second |
 | config/defaults.json, config/transitions.json | New slot settings, menu fades, travel, entry, return and dice timing |
 | config/progression.json | Requirements on Floors 1–4 and Floor 5 milestone |
 | config/audio.json, assets/audio | Per-track files, alternative codecs, loop samples or seconds, fades and replaceable effects |
-| data, examples | Twenty sample scenarios, four sample puzzles and an importable complete pack |
+| data, examples | Twenty approved scenarios, four boards and an importable complete pack |
 | config/participants.json, interaction-styles.json, dice.json, reactions.json | Roster, behavioral choices and checks |
 | config/badges.json, passports.json | Sticker catalog, award thresholds, passport appearance and QR availability |
 | vendor | Local QR, PDF and ZIP libraries with licenses |
@@ -62,17 +68,17 @@ For artwork replacement, anchor adjustments and movement see the [asset guide](d
 
 ### Training content and progression
 
-Open Scenario Management, choose a floor, edit one of four positions, then Save. A Level holds puzzles. Edit discussion prompts in the same form. Restore Default loads the sample into the editor for review. Export Scenario Pack downloads reusable training content without a session. Import Scenario Pack previews the replacement and offers a fresh start. The [content guide](docs/CONTENT-GUIDE.md) covers JSON fields, identity, roles and replacement rules.
+Open Scenario Management, choose a floor, edit one of four positions, then Save. The Tunnel holds the boards. Edit discussion prompts in the same form. Restore Default loads the approved default into the editor for review. Export Scenario Pack downloads reusable training content without a session. Import Scenario Pack previews the replacement and offers a fresh start. The [content guide](docs/CONTENT-GUIDE.md) covers JSON fields, identity, roles and replacement rules.
 
 One unique completion on Floor 1 opens 2. One on 2 opens 3. Two on 3 open 4 and two on 4 open 5. Two on 5 earn the training milestone. Full completion requires every enabled activity, normally 20 scenarios plus four puzzles. Options permits per-slot thresholds, Unlock All and explicit reassignment. Changes to packaged defaults apply to fresh slots. Export existing work before replacing content or resetting.
 
 ### Saving and portability
 
-The game saves to localStorage per browser, origin and publishing directory. Use Export Save to download a complete JSON snapshot, then Import Save into a chosen slot on the other device. The overwrite prompt protects occupied files. Browser cleanup, private sessions, a different address or blocked storage can affect availability. Export before closing, especially if the warning appears. See [save format](docs/SAVE-FORMAT.md).
+The game saves to localStorage per browser, origin and publishing directory. Use Export Save to download a JSON snapshot excluding the local staff deck and its matches, then Import Save into a chosen slot on the other device. The overwrite prompt protects occupied files. Browser cleanup, private sessions, a different address or blocked storage can affect availability. Export before closing, especially if the warning appears. See [save format](docs/SAVE-FORMAT.md).
 
 ### Limitations and troubleshooting
 
-- Final tunnel art, title and file-select music, recorded effects and approved training content are outstanding. The original temporary logo, tunnel SVG, synthesized cues and fictional activities are replaceable. Missing music is silent. Optional audio requests can show 404s in developer tools.
+- The original logo, Tunnel SVG and synthesized cues remain replaceable. Missing music is silent. Optional audio requests can show 404s in developer tools.
 - If startup fails, read the named configuration error, check case-sensitive paths, restore valid JSON and reload over HTTP. Hard-refresh after changing assets. For silent audio, interact with the site, check slot volumes and confirm local files and codec support.
 - If a room is inaccessible, check Enabled, elevator requirements and the current slot. Changing randomization requires explicit Reshuffle Rooms after play begins. If a file is unreadable, import a known backup into a separate slot before considering reset.
 - Use one tab per live session. Timer readings, open dialogs, editor drafts and in-flight animation are temporary. Very small screens may require scrolling. Test the actual projector and sound system before training.

@@ -76,7 +76,7 @@ export function preview(s,i){
 }
 export function hall(s,f){
  const count=stats(s,s.floor)
- return `<section class="hall"><header><div><small>HOTTT / ${f.name}</small><h1>${label(s.floor)} <span>${count.n} / ${count.total} complete</span></h1></div><nav><button data-go="help">? Instructions</button><button data-go="pause">☰ Menu</button></nav></header>
+ return `<section class="hall"><header><div><small>HOTTT / ${s.floor==='A'?'Collaborative puzzles':'Hands On Training Tabletop'}</small><h1>${label(s.floor)} <span>${count.n} / ${count.total} complete</span></h1></div><nav><button data-go="help">? Instructions</button><button data-go="pause">☰ Menu</button></nav></header>
  <div class="scene" data-floor="${s.floor}"><img class="art" alt="" src="${f.src}">${f.markers.map(([x,y],i)=>{
   const a=at(s,i),done=a&&s.completed.includes(a.id),off=a&&!a.enabled
   const xy='left:'+x/15.36+'%;top:'+y/5.12+'%'

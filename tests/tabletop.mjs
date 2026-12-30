@@ -1,4 +1,5 @@
 // Run from the root with node --experimental-default-type=module tests/tabletop.mjs
+import {exercise} from './exercise.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as m from '../js/model.js'
@@ -7,7 +8,7 @@ import {bounds} from '../js/audio.js'
 import {encode,decode,snapshot} from '../js/passport.js'
 const load=k=>JSON.parse(readFileSync(k+'.json','utf8')),c=k=>load('config/'+k)
 const defaults={...c('defaults'),...c('progression')}
-t.configure({defaults,people:c('participants'),badges:c('badges'),styles:c('interaction-styles'),dice:c('dice'),reactions:c('reactions'),passports:c('passports')})
+t.configure({training:c('training'),defaults,people:c('participants'),badges:c('badges'),styles:c('interaction-styles'),dice:c('dice'),reactions:c('reactions'),passports:c('passports')})
 const items=m.validatePack(load('examples/example-scenario-pack'))
 const s=m.fresh('Group B',defaults,items)
 m.assign(s,709)
@@ -21,13 +22,14 @@ for(const f of m.floors)for(const pos of m.doors){
  const a=m.at(s)
  s.active=a.id;s.screen='activity';s.round=t.newRound(a)
  if(f==='A')s.round.cast=[p.id]
- else s.round.cast[a.order===2?t.roles(a).length-1:0]=p.id
+ else s.round.cast[a.order===2&&t.roles(a).at(-1).type==='actor'?t.roles(a).length-1:0]=p.id
+ exercise(s)
  m.complete(s);m.complete(s)
  assert(p.stickers.includes(t.stickerFor(a).id))
  m.validateSave(m.copy(s));m.home(s)
 }
 assert.equal(p.stickers.length,24)
-assert.deepEqual(t.counts(s,p),{ra:15,actor:5,puzzle:4,total:24,floors:5})
+assert.deepEqual(t.counts(s,p),{ra:17,actor:3,puzzle:4,total:24,floors:5})
 assert.equal(p.badges.length,6)
 assert.equal(s.records.length,24)
 const payload=encode(snapshot(s,p))
@@ -44,9 +46,9 @@ assert.equal(cast[0],'p1');assert.equal(cast[1],'p0');assert.equal(cast[2],'')
 assert.equal(t.assignRandom(s,items[1],['p0','',''])[0],'p0')
 const a=items[1];s.active=a.id;s.round=t.newRound(a)
 s.round.cast=['p1','p0','']
-assert.equal(t.substitute(s,a,'{{ra1}} and {{resident1}} meet {{ra1}}'),'Alex R. and Alex M. meet Alex R.')
-assert.equal(t.substitute(s,items[0],'{{resident1}}'),'Jordan')
-assert(a.description.includes('{{resident1}}'))
+assert.equal(t.substitute(s,{...a,useParticipantNames:true,roles:[a.roles[0],{...a.roles[2],id:'resident1'}]},'{{ra1}} and {{resident1}} meet {{ra1}}'),'Alex R. and Alex M. meet Alex R.')
+assert.equal(t.substitute(s,items[0],'{{actor1}}'),'Jordan')
+assert(a.description.includes('Rachel'))
 for(const kind of t.checks){
  for(const n of [1,4,5,8,9,12,13,16,17,20]){
   const i=Math.floor((n-1)/4),tier=t.interpret(kind,n,a)
@@ -77,6 +79,7 @@ const legacy=m.fresh('Retained',defaults,items)
 legacy.schema=1;legacy.version='0.1.0'
 for(const k of ['roster','records','round','sessionDate','rosterReady'])delete legacy[k]
 for(const k of [...t.flags,'diceMin','diceMax'])delete legacy.settings[k]
+legacy.activities.forEach(a=>{delete a.training;a.id='old-'+a.id})
 legacy.activities[0].roles=[{name:'RA',quantity:1},{name:'Resident',quantity:2}]
 legacy.activities[0].description='Custom text'
 m.assign(legacy,981)
