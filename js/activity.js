@@ -1,7 +1,9 @@
+import {boardView} from './board-view.js'
+import {permit} from './training.js'
 import {at,label} from './model.js'
 import {room} from './hall.js'
 import {$,button,esc} from './ui.js'
-import {roles,person,substitute,style,face,recordFor,badge} from './tabletop.js'
+import {cfg,roles,person,substitute,style,face,recordFor,badge} from './tabletop.js'
 import {personTag} from './people.js'
 import {icon,diceEnabled} from './checks.js'
 let interval,elapsed,started,limit
@@ -33,17 +35,20 @@ export function timer(o,reset=true){
 function castLabel(s,r,i){
  return personTag(s,person(s,s.round.cast[i]))+' · '+esc(r.name)+(r.characterName&&at(s).useParticipantNames===false?' as '+esc(r.characterName):'')
 }
+function visible(s,a,r){return !a.training?.optionalRoleIds?.includes(r.id)||s.round.optional}
 function profiles(s,a,review){
  const round=s.round
  return '<div class="cards">'+roles(a).map((r,i)=>{
+  if(!visible(s,a,r))return ''
+  const can=permit(s,a,'reaction',i)
   const v=style(round.styles[i]),f=face(round.reactions[i])
   return `<section class="character">
    <h2>${castLabel(s,r,i)}</h2>
    <ul>${r.motivations.map(m=>'<li>'+esc(substitute(s,a,m))+'</li>').join('')}</ul>
-   <div class="style"><small>Interaction style · ${esc(r.styleMode)}</small>
+   ${can?`<div class="style"><small>Interaction style · ${esc(r.styleMode)}</small>
     ${v?'<strong>'+esc(v.name)+'</strong><p>'+esc(v.description)+'</p>':''}
-    ${review?'':button('style',v?'Change style':'Choose or Roll','',i)}</div>
-   ${s.settings.reaction||f?`<div class="reaction"><small>Temporary reaction${round.pinned[i]?' · Pinned':''}</small>
+    ${review?'':button('style',v?'Change style':'Choose or Roll','',i)}</div>`:''}
+   ${can?`<div class="reaction"><small>Temporary reaction${round.pinned[i]?' · Pinned':''}</small>
    ${f?icon(f)+'<strong>'+esc(f.name)+'</strong><p>'+esc(f.direction)+'</p>':''}
    ${review||!s.settings.reaction?'':button('face',f?'Edit reaction':'Roll or choose','',i)}</div>`:''}
    </section>`
@@ -56,13 +61,17 @@ export function body(s){
  if(deb){
   const row=recordFor(s,a),sticker=badge(row?.sticker)
   const earned=s.celebrate&&s.settings.stickerNotice&&sticker&&row.cast.some(Boolean)
-  return (earned?'<div class="earned" role="status"><img alt="" src="'+esc(sticker.image)+'">Sticker earned · '+esc(sticker.name)+'</div>':'')+'<h1>'+show(a.debriefTitle||'Things to Consider')+'</h1>'+block(show(a.title),a.debrief)
+  return (earned?'<div class="earned" role="status"><span class="stickerFallback" hidden>★</span><img alt="'+esc(sticker.alt||sticker.name)+'" src="'+esc(sticker.image)+'">Sticker earned · '+esc(sticker.name)+'</div>':'')+'<h1>'+show(a.debriefTitle||'Things to Consider')+'</h1>'+block(show(a.title),a.debrief)+(s.boards[a.id]?.extension==='closed'?block('Report Repo',a.training.board.extension.debrief):'')
  }
- if(!p&&s.round.page)return profiles(s,a,review)
+ const t=a.training,entry=s.starts.find(x=>x.id===a.id)
+ const shared=t&&!p?'<div class="brief">'+(entry?.preference?block('Communication',entry.preference):'')+
+  t.narrated.map(x=>block('RC reads · '+esc(x.name),x.cue)).join('')+
+  block('Offstage',t.offstage.join(', '))+block('Observers',t.observer)+'</div>':''
+ if(!p&&s.round.page)return '<p>Use these cues in your own words. You can always pass.</p>'+profiles(s,a,review)+shared
  const cast=p?a.roles.map(r=>'<strong>'+r.quantity+' '+esc(r.name)+'</strong>').join('')+s.round.cast.map(id=>personTag(s,person(s,id))).join(''):
- roles(a).map((r,i)=>'<strong>'+castLabel(s,r,i)+'</strong>').join('')
+ roles(a).map((r,i)=>visible(s,a,r)?'<strong>'+castLabel(s,r,i)+'</strong>':'').join('')
  return '<h1>'+show(a.title)+'</h1>'+block('Content notice',a.notice)+(cast?'<div class="roles">'+cast+'</div>':'')+
-  block('Materials',a.materials)+block(p?'Instructions':'Scenario',a.description)+block('Known context',a.context)+block(p?'Additional information':'Additional instructions',a.extra)
+  block('Materials',a.materials)+block(p?'Instructions':'Scenario',a.description)+block('Known context',a.context)+block(p?'Additional information':'Additional instructions',a.extra)+shared+(t?.board?boardView(s,a,review):'')+(t?'<p class="sim">'+esc(cfg.training.simulationReminder)+'</p>':'')
 }
 function pageName(s){return s.round.page?'Character Profiles · 2 / 2':'Scenario Overview · 1 / 2'}
 export function refresh(s,turn=false){
@@ -74,13 +83,13 @@ export function refresh(s,turn=false){
 }
 export function activity(s){
  const p=s.floor==='A',review=s.completed.includes(s.active),deb=s.screen==='debrief'
- const clock=!review&&s.settings.timer!=='Off'
+ const clock=!review&&s.settings.timer!=='Off'&&at(s).training?.allowTimer!==false
  return `<section class="reading ${['normal','large','xl'][['Standard','Large','Extra Large'].indexOf(s.settings.textSize)]}">
- <header><small>${label(s.floor)} / ${room(s)} / ${deb?'Debrief':review?'✓ Completed · Review':p?'Puzzle':'Scenario'}</small>
- ${s.roster.length?button('books','Passports'):''}
+ <header><small>${p?'Tunnel':label(s.floor)} / ${room(s)} / ${at(s).training?esc(s.active)+' / ':''} ${deb?'Debrief':review?'✓ Completed · Review':p?'Puzzle':'Scenario'}</small>
+ ${s.roster.length?button('books','Passports'):''}${button('pause','Pause')}
  ${!p&&!deb?'<div class="pages">'+button('page','<span aria-label="Previous page">◀</span>')+'<b id="pageName" aria-live="polite">'+pageName(s)+'</b>'+button('page','<span aria-label="Next page">▶</span>')+'</div>':''}</header>
  <article tabindex="0">${body(s)}</article>
  <nav>${clock?'<div class="timer"><b id="clock"></b><button id="tick" data-go="tick">Start</button>'+button('resetTimer','Reset')+'</div>':''}
- ${deb?'':review?button('review','View Debrief','gold'):(diceEnabled(s.settings)?button('dice','Roll Dice'):'')+button('complete','Complete','gold')}
- ${button('leave',p?'Return to A Level':'Return to Floor')}</nav></section>`
+ ${deb?'':review?button('review','View Debrief','gold'):(diceEnabled(s)?button('dice','Roll Dice'):'')+button('complete','Complete','gold')}
+ ${button('leave',p?'Return to Tunnel':'Return to Floor')}</nav></section>`
 }

@@ -4,3 +4,9 @@ node_modules/
 HOTTT-Save-*.json
 *.zip
 *.log
+facilitator/
+HOTTT-Update/
+HOTTT-Codex-Prompt.txt
+rc-guide.json
+RC-Cards.html
+HOTTT-Activity-Review.pdf

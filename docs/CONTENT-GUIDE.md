@@ -1,62 +1,37 @@
 # Preparing activities
 
-The included scenarios and tabletop puzzles are fictional examples for testing. Replace them with reviewed training material before a live session. Do not include private resident information.
+The default bank is review 04. [Scenarios](../data/default-scenarios.json) and [puzzles](../data/default-puzzles.json) are the authored arrays. [The example pack](../examples/example-scenario-pack.json) combines them in order with type `HOTTT-Pack` and integer schema 2. When updating the defaults, regenerate the example and run the model checks. No file here should contain private notes, real reports, contact lists or a staff deck.
 
-## Edit a slot
+## Apply or edit a bank
 
-1. Back up the session with Export Save. Open Scenario Management from its file menu, Options or the session menu.
-2. Pick a floor and a position. The number here is the default order. Randomized door numbers can differ. The ID, floor and position are fixed in the editor to protect assignment links.
-3. Edit the title, preview, individual roles and names, prompt, extra information and discussion. A Level also accepts materials. Add or remove roles as needed. Empty optional sections are omitted. Blank discussion headings use “Things to Consider”.
-4. Uncheck Enabled to keep an entry unavailable. Save to apply. Cancel protects the original. Restore Default loads the sample for that position while retaining the current ID, and Save commits it.
-5. Export Scenario Pack to share the content. Import it in a different slot and review the summary before confirming. To publish a new default pack, split its activities into the two arrays in data/default-scenarios.json and data/default-puzzles.json. Update examples/example-scenario-pack.json as well to keep the test fixture in sync.
+1. Export Save and keep the backup private. New slots start with the reviewed content. Existing slots retain the bank they started with.
+2. In Scenario Management choose Restore Default Content or Import Scenario Pack. Compare the number of retained completions and lost board and story records. Apply only after reviewing the impact. Start fresh resets progress. Cancel leaves the saved bank intact.
+3. To edit an entry choose its floor and title. Restore Default loads the approved version by ID or original position into the editor. Save commits it after validation. Restoring a sample can change its ID. For a mixed or heavily reordered bank, restore the whole pack to avoid duplicate IDs.
+4. Use Training rules and board JSON for structured changes. Keep authored text on the shared screen suitable for projection. Only the separately supplied RC cards contain private preparation, later lines and closing guidance. The review ID appears after Begin. All JSON shipped to a browser is inspectable.
 
-## JSON schema 2
+## Identity and fields
 
-Use the [complete example](../examples/example-scenario-pack.json) as a template. Schema 1 packs remain readable. [Character editing](CHARACTER-GUIDE.md) documents the expanded role fields and [dice overrides](DICE-GUIDE.md) can be added to any scenario. The envelope is a JSON object with type HOTTT-Pack, numeric schema 2 and an activities array of exactly 24 records. The following is one record from a hypothetical pack.
+Use a unique string `id`, a string `floor` from 1 through 5 or A, integer `order` from 1 to 4 once per floor, and boolean `enabled`. Keep titles, descriptions and debriefs nonempty. Use string summary, extra, materials, debriefTitle, context and notice fields. Use `badgeId` from the catalog. The [character guide](CHARACTER-GUIDE.md) explains the role schema. The reviewed bank uses fictional names with `useParticipantNames` false. Empty puzzle roles let everyone participate. Legacy all-text packs can still use grouped roles and puzzle instructions.
 
-```json
-{
-  "id": "hall-1-introduction",
-  "floor": "1",
-  "order": 1,
-  "title": "Sample · First meeting",
-  "summary": "A new neighbor joins an existing group.",
-  "roles": [
-    {"quantity": 1, "name": "RA"},
-    {"quantity": 2, "name": "Residents"}
-  ],
-  "description": "Invite a new neighbor into a conversation.\\n\\nGive them time to decide.",
-  "materials": "",
-  "extra": "Switch roles after a minute.",
-  "debriefTitle": "Things to Consider",
-  "debrief": "Which invitation made it easy to decline?",
-  "enabled": true
-}
-```
+Seeded first-play assignments shuffle each numbered floor once. A1 through A4 stay fixed. Options → Reshuffle Rooms exits the open activity and preserves work by ID. Turning randomization off makes an explicit reshuffle use canonical order. Reordering or disabling alone preserves credit. Changes to text, cast, IDs, floor, checks, training data, badge or board remove affected records, assignments and history. The existing 1/1/2/2 requirements use distinct enabled completions and cap targets at the enabled total.
 
-Use four entries per floor with string floor keys 1 through 5 and A. Each floor must have each integer order from 1 through 4 once. IDs are unique nonempty strings. Use a new ID for an unrelated activity. All text fields are strings, including unused fields. Title, description and debrief must contain text. Use plain text and JSON newline escapes. HTML is displayed literally. Each scenario requires at least one role with a nonblank name and an integer quantity from 1 to 999. Puzzles can use an empty roles array.
+## Training version 1
 
-```json
-{
-  "id": "tunnel-bridge",
-  "floor": "A",
-  "order": 1,
-  "title": "Sample · Fold a bridge",
-  "summary": "Test a paper span.",
-  "roles": [],
-  "materials": "Paper and two books",
-  "description": "Fold a sheet to span the gap.",
-  "extra": "",
-  "debriefTitle": "",
-  "debrief": "What did each person contribute?",
-  "enabled": true
-}
-```
+The editable [training configuration](../config/training.json) supplies the opening, before-play reminders, access choices and suggested plays, group questions, floor names, board introduction and simulation reminder. Keep the two distinct suggested plays inside 3–6. Scenario debrief strings already contain the three common questions around one unique question. For fresh defaults and Restore Default the configuration supplies the three common lines around the second paragraph. Keep the example pack synchronized. Imported packs and saved edits retain their own text.
 
-## Progress and replacement
+Each reviewed activity includes version 1, mode, workbookPage, prepTopic, allowTimer and allowChecks. Prep topics are excluded from previews. Scenario modes are role-play, guided and discussion. Include observer text, sensitive and residentEncounter booleans, narrated entries with name and cue, offstage labels, optionalRoleIds and reactionTargets. Reference individual actor IDs only. When removing or renaming a role, update these arrays. The editor rejects dangling references. See [check rules](DICE-GUIDE.md). Use the supplied definitions as templates.
 
-An import keeps assignments for surviving IDs on the same floor. New IDs fill vacant positions in order. Previously earned credit is preserved only for matching ID, floor, text, materials and role list. A pure order or enabled change retains credit. Disabled entries are excluded from active counts. Enable them again to resume. Starting fresh clears credit, notices and position while keeping slot settings. Use Reshuffle Rooms for a new assignment, or disable randomization first to apply the new default order. A Level follows configured order on assignment.
+## Board definitions
 
-By default Floor 1 and A are open. Set requirements to four integers from 0 to 4 in config/progression.json. Each governs the next floor in sequence. A zero skips that requirement. Effective targets are capped at each floor’s enabled count, so an empty floor passes through once reached. If Floor 5 has only one enabled scenario the default milestone requires one. If it has none that milestone is off. Full completion always requires at least one enabled activity. If both events coincide, full completion takes precedence. Unlock All changes access only. Turning it off on an unearned floor returns the session to Floor 1.
+Set mode to board with a group instruction, empty allowChecks and allowTimer false. Edit only the fields for the selected kind. Use unique IDs, plain text and fictional examples. Card order is shuffled independently of machine position. Check, Retry and Undo operate on the current slot. Revisit a completed board in read-only mode.
 
-Reset Completion clears credit and announcements without changing the training text. Reset File removes all slot data. For a different group that needs new assignments and fresh onboarding, start an empty slot and import the content pack.
+| Kind | Required structure |
+| --- | --- |
+| urgency | Ten cards with id and text, three column labels, two discussion questions and scored false. Every complete arrangement is valid. |
+| timeline | Six named tiles. Retain the solution IDs, three beforeOrdered and two duringUnordered tasks, four zones and QR and Manual branches. Edit attendance wording in byMethod. Keep checkDates false. |
+| submission | Five unique task, portal and action rows, three headings and an optional extension. Choosing an option already placed swaps choices. Review unresolved rows explicitly. |
+| leadership | Six fixed roles with one Practice clue each, a hint and a referral prompt. Enter approved local labels only through Local deck during play. Repeated roles change capacities. Deck changes reset this board. |
+
+Report Repo stays inside A3 with optional true and sharesBadgeWith A3. For its eight issues, use ordered, non-overlapping JavaScript string offsets. Each draft slice from start through endExclusive, excluding the end, must equal phrase. Keep the verified exit time. Proposed wording is for human review. Changes are stored separately from the draft. Disable the offer during preparation or skip it after the five matches. No additional credit or machine is created.
+
+Review the [save format](SAVE-FORMAT.md) before changing anything mid-session. Check the [operator walkthrough](../README.md) and [test guide](TESTING.md) before training.

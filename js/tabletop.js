@@ -1,3 +1,4 @@
+import {permit,setupTraining,validateConfig} from './training.js'
 // Session-only state lives in roster, records and round. Never attach it to a role definition.
 export const cfg={}
 export const modes=['predetermined','participant choice','facilitator choice','random','freestyle','open-ended']
@@ -21,13 +22,14 @@ export const category=r=>r.type==='responding-ra'?'ra':'actor'
 export const pick=xs=>xs[Math.floor(Math.random()*xs.length)]
 export function configure(data){
  Object.assign(cfg,data)
+ if(data.training)validateConfig(data.training)
  valid(cfg.people.maximum>0&&cfg.people.colors.every(c=>/^#[\da-f]{6}$/i.test(c.hex))&&cfg.people.colors.length,'Check participants.json')
  valid(cfg.styles.every(x=>id(x.id))&&style('freestyle')&&cfg.reactions.faces.length===6,'Check interaction styles and reaction faces')
  valid(cfg.badges.every(x=>id(x.id)&&Number.isSafeInteger(x.code)&&x.code>0)&&unique(cfg.badges.map(x=>x.id))&&unique(cfg.badges.map(x=>x.code)),'Badge keys and passport codes must be unique')
 }
 export function setup(s){
  Object.assign(s,{roster:[],records:[],round:null,sessionDate:null,rosterReady:false})
- return s
+ return setupTraining(s)
 }
 export function migrate(s){
  if(s?.type==='HOTTT-Save'&&s.schema===1&&s.version==='0.1.0'){
@@ -37,6 +39,11 @@ export function migrate(s){
   s.rosterReady=!!s.lastPlayed
   s.sessionDate=s.lastPlayed?localDate(new Date(s.lastPlayed)):null
   if(s.active)s.round=newRound(s.activities.find(a=>a.id===s.active))
+ }
+ if(s?.type==='HOTTT-Save'&&s.schema===2&&s.version==='0.2.0'){
+  setupTraining(s)
+  if(s.round)Object.assign(s.round,{optional:false,encounter:false,preference:''})
+  s.version='0.3.0'
  }
  return s
 }
@@ -70,11 +77,11 @@ export function validateFields(a){
 export function newRound(a,record){
  const cast=record?.cast.slice()||[]
  const list=a.floor==='A'?[]:roles(a)
- return {page:0,cast:list.length?list.map((_,i)=>cast[i]||''):cast,styles:list.map(r=>r.styleMode==='predetermined'?r.interactionStyle:r.styleMode==='freestyle'?'freestyle':''),
+ return {page:0,optional:!!record&&list.some((r,i)=>a.training?.optionalRoleIds?.includes(r.id)&&cast[i]),preference:'',encounter:false,cast:list.length?list.map((_,i)=>cast[i]||''):cast,styles:list.map(r=>r.styleMode==='predetermined'?r.interactionStyle:r.styleMode==='freestyle'?'freestyle':''),
   reactions:list.map(()=>''),pinned:list.map(()=>false),result:null}
 }
-export function beginStyles(a,round){
- roles(a).forEach((r,i)=>{if(r.styleMode==='random'&&!round.styles[i])round.styles[i]=pick(cfg.styles).id})
+export function beginStyles(a,round,s){
+ roles(a).forEach((r,i)=>{if(r.styleMode==='random'&&!round.styles[i]&&permit(s,a,'reaction',i))round.styles[i]=pick(cfg.styles).id})
 }
 export const recordFor=(s,a)=>s.records.find(x=>x.activity===a.id)
 export function displayName(s,a,r,i){
@@ -105,6 +112,7 @@ export function counts(s,p){
 export function assignRandom(s,a,cast){
  const used=new Set(cast)
  return roles(a).map((r,i)=>{
+  if(a.training?.optionalRoleIds?.includes(r.id)&&!s.round?.optional)return ''
   if(cast[i])return cast[i]
   let options=s.roster.filter(p=>p.active&&!used.has(p.id))
   if(s.settings.prioritize){

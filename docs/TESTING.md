@@ -1,4 +1,35 @@
-# Acceptance record · HOTTT 0.2.0
+# Acceptance record · HOTTT 0.3.0
+
+Run from the repository root with Node 20.12 or later. Keep Playwright, jsqr, pngjs, pdf-lib and jszip in a separate developer folder. Point NODE_PATH there and install the browser channel locally. Tests use isolated profiles, a loopback HTTP server, fictional data and temporary downloads. Set BROWSER to msedge to run Edge. HOTTT_SHOTS can point to an existing folder outside the site.
+
+```sh
+node --experimental-default-type=module tests/model.mjs
+node --experimental-default-type=module tests/tabletop.mjs
+node --experimental-default-type=module tests/training.mjs
+node tests/browser.cjs
+node tests/tabletop-browser.cjs
+node tests/training-browser.cjs
+```
+
+## Results for this update
+
+| Check | Observed |
+| --- | --- |
+| Kit and staged tree | Ran the separate kit verifier. Compared both data files, both configurations, the example pack, public reference sheet and 24 runtime PNGs byte for byte. Scanned staged paths for private files and confirmed case-sensitive catalog paths and documentation links. |
+| Three Node suites | Passed. Checked independent seeds, canonical and fixed orders, thresholds, review, full map, replacement, all approved IDs, role restrictions and cues, D20 tiers, weighted reaction samples, offstage roles, access scheduling, blocked stale rolls and malformed data. Negative audio cases log expected warnings. |
+| Board rules | Passed two unscored rankings, nine-card rejection, both attendance paths and switches, swapped portal rows, explicit RC review, A3+ disabled, skipped, early and full exits, immutable spans, repeated local roles, missing deck transfer, undo and invalid saved placements. |
+| Chrome at /training-demo/ | Passed all 24 completions, movement, visible markers, editor, free dice on legacy content, blocked storage, save transfer, notifications, quiet return and six decoded tracks. Final motion run measured approximately 3 seconds of black and a 1.5-second music lead-in. The activity sweep shortens only the blackout. |
+| Chrome and Edge at /training-demo/ | Passed roster, duplicate names, inactive and late arrivals, corrections, character cards, reaction changes, legacy migration, CSV, PNG, parsed PDF, ZIP, independently decoded QR and phone-size passport opening. |
+| Chrome and Edge at site root | Passed all 24 approved openings and debriefs, notice and preview modes with and without tracking, confirmed participation, timer and check controls, keyboard-only and touch-emulated board interactions, reset cancellation, review, per-board active transfers, isolation and staff redaction. The suite seeds the initial door for each case in isolated storage. |
+| Layout and extra checks | Inspected Chrome screenshots at 1280 × 720, 1920 × 1080 and 390 × 844 with large text and reduced motion. Checked six roles and six leadership columns. Additional Chrome checks cover CSS zoom at 125%, visible button naming, board JSON retention, Restore Default, impact preview and missing sticker fallback. |
+
+## Before live use
+
+- Confirm local procedures, staff deck and communications with the RC. Test on a fresh slot, export a backup and try transfer into a different empty slot. Walk through [one room and the boards](../README.md).
+- Physical projectors, real touch devices, phone cameras, live room acoustics, screen readers, Firefox, Safari, real staff information and a facilitated session remain untested. Browser automation cannot verify them. Edge ran the tabletop and training suites only. CSS zoom and browser touch emulation are approximations.
+- After owner review and deployment, verify the published path, persistence and audio again. No production deployment or live session was performed for 0.3.0.
+
+# Historical results · HOTTT 0.2.0
 
 ## Tabletop update
 

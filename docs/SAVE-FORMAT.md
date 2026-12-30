@@ -4,7 +4,7 @@ Each slot is a separate JSON object in localStorage. The key contains HOTTT, the
 
 | Fields | Meaning |
 | --- | --- |
-| type, schema, version | HOTTT-Save, integer 2, application 0.2.0 |
+| type, schema, version | HOTTT-Save, integer 2, application 0.3.0 |
 | name, created, lastPlayed | Display name and ISO dates. Last played is null before Play |
 | settings, activities | Per-slot preferences and complete training records |
 | seed, rooms | Null seed and empty object before play. Then an unsigned 32-bit seed and four ordered IDs per floor |
@@ -20,6 +20,16 @@ Each slot is a separate JSON object in localStorage. The key contains HOTTT, the
 Play records the actual assignments. Asset files, music offsets and animation frames are excluded. The previous stable position survives interrupted walking. Completing records the debrief and notifications before display. An interrupted notification remains pending until dismissal. Review never adds credit.
 
 Use Export Save for backups. Import Save validates before replacement. File Select permits choosing the destination and confirms overwriting. Use a separate slot to inspect an unfamiliar file. A malformed local slot offers explicit reset or replacement by import. If browser storage fails, the page retains changes in memory and shows a warning. Export before leaving. The last persistent snapshot may be older than the session.
+
+## Training state
+
+Schema 2 keeps the same path and four slot keys. The 0.2.0 migration initializes the new fields in memory. Only new slots receive the approved bank automatically. To adopt it, export a backup, open Scenario Management, choose Restore Default Content, read the preview and confirm. A similarly numbered legacy sticker cannot award a new story.
+
+- `starts` stores distinct reviewed story IDs in first-play order, fictional encounter flags and preferred communication options. `schedule` stores two target plays, and `verified` records the session checklist.
+- `round` keeps active cast, page, optional role, access choices and temporary cues. `casts` remembers unfinished assignments after returning to the floor. Disabled or disallowed checks cannot be restored.
+- `boards` is keyed by activity ID. It stores shuffled indices, choices, placements, attempts, attendance path, discussion and RC confirmations, optional report edits and up to 24 undo states. `reportRepo` controls the offer. Use only fictional text in proposals. Portable saves can include these proposals. Reusable packs and passports exclude them.
+- `localDeck` stays in browser storage. Export strips this deck, its matches and undo history and sets `missingDeck`. Transferred A4 credit remains valid. For unfinished play, use Practice or enter the approved deck again and restart A4.
+- Reset Completion clears records, board state, temporary assignments, activity starts and scheduling choices. Material replacements remove affected history. Enabled and order changes alone keep credit.
 
 ## Migration
 

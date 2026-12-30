@@ -1,4 +1,5 @@
 import {cfg,roles,person,face,pick,interpret,reaction,substitute,nameOf} from './tabletop.js'
+import {permit} from './training.js'
 import {at,roll} from './model.js'
 import {$,button as b,esc,modal,wait,close} from './ui.js'
 import {personTag} from './people.js'
@@ -6,15 +7,16 @@ import {cue} from './audio.js'
 
 const dismiss=b('dismiss','Close')
 export const icon=f=>'<img class="face" alt="" src="'+esc(f.image)+'">'
-export const diceEnabled=o=>['free',...Object.keys(cfg.dice)].some(k=>o[k])
+export const diceEnabled=s=>['free',...Object.keys(cfg.dice)].some(k=>permit(s,at(s),k))
+const guidance=a=>a.training?'<p>State an action and goal first. Give known facts and essential help freely. Never roll for access, safety, consent, privacy, policy or reporting. '+esc(a.training.rollHint||'')+'</p>':''
 function title(s,i){
  const r=roles(at(s))[i]
  return r?personTag(s,person(s,s.round.cast[i]))+' · '+esc(r.name)+' '+(i+1):'Open reaction'
 }
 function menu(s){
- const o=s.settings
- const buttons=Object.entries(cfg.dice).map(([k,v])=>o[k]?b('check',esc(v.title)+'<span>'+esc(v.question)+'</span>','',k):'').join('')
- modal('Roll Dice','<div class="grid purposes">'+buttons+'</div>',(o.free?b('free','Free Roll'):'')+b('diceHelp','When should I roll?')+(s.round.result?b('last','Last result'):'')+dismiss)
+ const a=at(s)
+ const buttons=Object.entries(cfg.dice).map(([k,v])=>permit(s,a,k)?b('check',esc(v.title)+'<span>'+esc(v.question)+'</span>','',k):'').join('')
+ modal('Roll Dice',guidance(a)+'<div class="grid purposes">'+buttons+'</div>',(permit(s,a,'free')?b('free','Free Roll'):'')+b('diceHelp','When should I roll?')+(s.round.result?b('last','Last result'):'')+dismiss)
 }
 function result(s){
  const {kind,value,target,max}=s.round.result
@@ -28,7 +30,7 @@ function result(s){
  }
  if(kind==='free')return modal('Free Roll','<div id="die" role="status"><small>D'+max+'</small> '+value+'</div>'+freeButtons(),again+dismiss)
  const tier=interpret(kind,value,at(s)),show=x=>esc(substitute(s,at(s),x))
- modal(esc(name.title),'<div class="readingDie"><div id="die" role="status">'+value+'</div><h2>'+show(tier.title)+'</h2><p>'+show(tier.text)+'</p><p class="direction">'+esc(name.direction)+'</p></div>',again+dismiss)
+ modal(esc(name.title),'<div class="readingDie"><div id="die" role="status">'+value+'</div><h2>'+show(tier.title)+'</h2><p>'+show(tier.text)+'</p><p class="direction">'+esc(name.direction)+'</p>'+guidance(at(s))+'</div>',again+dismiss)
 }
 const freeButtons=()=>'<nav>'+[4,6,8,10,12,20,100].map(n=>b('roll','D'+n,'',n)).join('')+'</nav>'
 async function animate(s,heading,draw,reduced,t){
@@ -44,8 +46,18 @@ async function animate(s,heading,draw,reduced,t){
 }
 export async function diceAction(id,i,{s,reduced,t,save,ask,refresh}){
  const a=at(s),round=s.round,o=s.settings
+ const allowed=(k,target)=>s.screen==='activity'&&a?.id===s.active&&!s.completed.includes(a.id)&&permit(s,a,k,target)
+ if(!round||s.screen!=='activity'||s.completed.includes(s.active)||!diceEnabled(s))return
+ const d=round.result
+ if(['last','again'].includes(id)&&(!d||!allowed(d.kind,d.target)))return
+ if(['free','roll'].includes(id)&&!allowed('free')||id==='check'&&!allowed(i)||id==='outcomeRoll'&&!allowed('outcome'))return
+ if(['style','styles','setStyle','randomStyle','resetStyle','face','manualFace','faceRoll','setFace','applyFace','pin','clearFace'].includes(id)){
+  const [n,value]=String(i).split('|')
+  if(!allowed('reaction',+n)||+n<0&&!['manualFace','setFace','applyFace','faceRoll'].includes(id))return
+  if(id==='setStyle'&&!cfg.styles.some(x=>x.id===value)||id==='setFace'&&!face(value)||id==='applyFace'&&d?.kind!=='reaction')return
+ }
  async function run(kind,target=-1,max=20){
-  if(!o[kind])return menu(s)
+  if(!allowed(kind,target)||kind==='free'&&![4,6,8,10,12,20,100].includes(max))return
   const isFace=kind==='reaction'
   if(kind!=='free')max=20
   const value=isFace?reaction(round.styles[target],o.weighted).id:roll(max)
@@ -65,9 +77,9 @@ export async function diceAction(id,i,{s,reduced,t,save,ask,refresh}){
  case 'dice':return menu(s)
  case 'diceHelp':return modal('When should I roll?','<p>Need background? Use Context Check.</p><p>Need help recalling a resource? Use Resource Check.</p><p>Need direction for an actor? Use Reaction Check.</p><p>Unsure how a situation develops? Use Outcome Check.</p><p>Already know what happens? No roll is necessary. Never gate essential help or facts behind dice.</p>',b('dice','Back')+dismiss)
  case 'check':
-  if(i==='outcome')return modal('Outcome Check','<p>What happens next? Agree on the immediate objective before rolling. Keep established consequences in place.</p>',b('outcomeRoll','Roll D20','gold')+dismiss)
+  if(i==='outcome')return modal('Outcome Check',guidance(a)+'<p>What happens next? Agree on the immediate objective before rolling. Keep established consequences in place.</p>',b('outcomeRoll','Roll D20','gold')+dismiss)
   if(i!=='reaction'||s.floor==='A')return run(i)
-  return modal('Who is reacting?','<div class="entries">'+b('faceRoll','No target · equal chances','',-1)+roles(a).map((_,n)=>b('faceRoll',title(s,n),'',n)).join('')+'</div>',dismiss)
+  return modal('Who is reacting?','<div class="entries">'+(a.training?'':b('faceRoll','No target · equal chances','',-1))+roles(a).map((_,n)=>allowed('reaction',n)?b('faceRoll',title(s,n),'',n):'').join('')+'</div>',dismiss)
  case 'outcomeRoll':return run('outcome')
  case 'free':return modal('Free Roll',freeButtons(),b('dice','Back')+dismiss)
  case 'roll':return run('free',-1,+i)
@@ -96,6 +108,7 @@ export async function diceAction(id,i,{s,reduced,t,save,ask,refresh}){
  case 'applyFace':{
   const n=+i<0?Number($('#target')?.value??-1):+i
   if(n<0){$('#target')?.focus();return}
+  if(!allowed('reaction',n))return
   if(round.pinned[n])return modal('Reaction pinned','<p>Clear or unpin this reaction on the character card first. Your new roll is in Last result.</p>',dismiss)
   const apply=()=>{round.reactions[n]=round.result.value;return commit()}
   if(round.reactions[n])return ask('Replace current reaction?',face(round.reactions[n]).name+' will change to '+face(round.result.value).name+'.',apply,'Replace')

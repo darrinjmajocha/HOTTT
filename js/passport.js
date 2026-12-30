@@ -88,7 +88,7 @@ export async function draw(d){
  }
  for(const [i,f] of ['1','2','3','4','5','A'].entries()){
   const y=510+135*i
-  text(f==='A'?'A Level':'Floor '+f,150,y+14,30,border,176,true)
+  text(f==='A'?'Tunnel':'Floor '+f,150,y+14,30,border,176,true)
   for(const [j,b] of cfg.badges.filter(b=>b.floor===f).entries())await stamp(b,351+224*j,y,210)
  }
  rect(62,1294,1076,55,border);text('Participation badges',600,1333,32,paper,1000,true)

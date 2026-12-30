@@ -1,3 +1,4 @@
+import {cfg} from './tabletop.js'
 import {stats,label,floors,accessible,version} from './model.js'
 import {slots,broken} from './storage.js'
 import {esc,button,back,panel,packControls,fullscreen} from './ui.js'
@@ -24,10 +25,13 @@ export function menu(s,i,paused){
 export function elevator(s){
  return '<div class="lift">'+['5','4','3','2','1','A'].map(f=>{
   const t=stats(s,f),here=f===s.floor,open=accessible(s,f)
-  return button('travel',`<span>${open?f==='A'?'🧩':'◆':'🔒'} ${label(f)}</span><span>${here?'Here':open?'Open':'Locked'} · ${t.n}/${t.total} ${t.full?'✓':''}</span>`,here?'gold':open?'':'locked',f)
+  return button('travel',`<span>${open?f==='A'?'🧩':'◆':'🔒'} ${f==='A'?'Tunnel':label(f)}</span><span>${here?'Here':open?'Open':'Locked'} · ${t.n}/${t.total} ${t.full?'✓':''}</span>`,here?'gold':open?'':'locked',f)
  }).join('')+'</div><p id="locked" role="status"></p>'
 }
-export const helpText='<p>Select a door or machine to move. Select it again to enter. Choose the elevator to change floors. A Level is open from the start.</p><p>Act out the activity together. The facilitator chooses Complete to open the debrief. Checked rooms remain available for review.</p><p>Use arrows or Tab to focus, Enter to select, Esc for Back or Menu, and F for fullscreen.</p>'
+export function helpText(s){
+ const c=cfg.training
+ return '<h3>Say or sign</h3><p>'+esc(c.opening)+'</p><ul>'+c.beforePlay.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>Select a door or machine to move. Select it again to prepare. Use the elevator to change floors. The Tunnel is open from the start. The RC selects Complete after the activity. Checked rooms stay available for review.</p><p>Use arrows or Tab to focus, Enter to select, Esc for Back or Menu, and F for fullscreen.</p><label><input type="checkbox" id="verified" '+(s.verified?'checked':'')+'> RC checked local contacts, duty and emergency procedures, reporting wording, attendance and any staff list for this session.</label>'
+}
 export function notice(s,k){
  const t=stats(s),full=k==='full'
  if(!full&&k!=='milestone')return [label(k)+' Unlocked!','<p>The elevator can now take you to '+label(k)+'.</p>',button('ack','Continue','gold')]

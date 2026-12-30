@@ -14,7 +14,7 @@ function role(r,puzzle){
  ${input('character','Fictional name',r.characterName)}
  ${select('mode','Style assignment',modes.map(v=>[v,v]),r.styleMode)}
  ${select('fixed','Predetermined style',[['','Select if fixed'],...cfg.styles.map(v=>[v.id,v.name])],r.interactionStyle)}
- </div><label>Motivations · 2–4 lines<textarea name="motivations" rows="3" required>${esc(r.motivations.join('\n'))}</textarea></label></div>`
+ </div><label>Motivations · 1–4 lines<textarea name="motivations" rows="3" required>${esc(r.motivations.join('\n'))}</textarea></label></div>`
 }
 export function addRole(){
  const used=[...document.querySelectorAll('[name=key]')].map(el=>el.value)
@@ -37,22 +37,29 @@ function extraFields(a){
 export function edit(a){
  const puzzle=a.floor==='A'
  const field=(key,title,required=false,lines=0)=>lines?'<label>'+title+'<textarea rows="'+lines+'" name="'+key+'" '+(required?'required':'')+'>'+esc(a[key]||'')+'</textarea></label>':input(key,title,a[key],required)
- return panel(puzzle?'Edit Puzzle':'Edit Scenario',`<form id="edit" data-puzzle="${puzzle}">${toggle('enabled','Enabled',a.enabled)}${field('title','Title',true)}${field('summary','Short summary',false,2)}
+ return panel(puzzle?'Edit Puzzle':'Edit Scenario',`<form id="edit" data-puzzle="${puzzle}" data-id="${esc(a.id)}">${toggle('enabled','Enabled',a.enabled)}${field('title','Title',true)}${field('summary','Short summary',false,2)}
  ${field('notice','Content notice · visible before assignment')}
  ${select('badgeId','Activity sticker',[['','Automatic by activity ID'],...cfg.badges.filter(b=>b.activityId).map(b=>[b.id,b.name])],a.badgeId)}
  <fieldset><legend>Required roles</legend><div id="roles">${(puzzle?a.roles:roles(a)).map(r=>role(r,puzzle)).join('')}</div>${button('add','+ Add role')}</fieldset>
  ${puzzle?field('materials','Materials',false,2):extraFields(a)}${field('description',puzzle?'Instructions':'Full scenario',true,6)}${field('extra',puzzle?'Additional information':'Additional instructions',false,3)}${field('debriefTitle','Debrief title')}${field('debrief','Debrief content',true,5)}
+ <details><summary>Training rules and board JSON</summary><p>Update target and optional role IDs when changing role keys. Use fictional content only. Configure staff separately on the leadership board.</p>
+ <label>Training definition<textarea name="training" rows="18" spellcheck="false">${esc(a.training?JSON.stringify(a.training,null,2):'')}</textarea></label></details>
  <nav>${button('saveEdit','Save','gold')}${button('back','Cancel')}${button('restore','Restore Default')}</nav></form>`,label(a.floor)+' / Order '+a.order+' / ID '+esc(a.id))
 }
-export function readEdit(s,i){
- const items=copy(s.activities),a=items[i],form=$('#edit')
+export function readEdit(s,i,itemsDefault){
+ const items=copy(s.activities),form=$('#edit')
+ if(form.dataset.id!==items[i].id)items[i]=copy(itemsDefault.find(x=>x.id===form.dataset.id))
+ const a=items[i]
+ if(form.elements.training.value.trim()){
+  try{a.training=JSON.parse(form.elements.training.value)}catch{throw Error('Invalid JSON in the training definition.')}
+ }else delete a.training
  for(const key of ['title','summary','description','materials','extra','debriefTitle','debrief','notice','context','badgeId'])if(form.elements[key])a[key]=form.elements[key].value.trim()
  a.roles=[...form.querySelectorAll('.role')].map(row=>{
   const value=k=>row.querySelector('[name="'+k+'"]').value.trim()
   const name=value('role')
   if(a.floor==='A')return {quantity:+value('quantity'),name}
   const motivations=value('motivations').split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
-  if(motivations.length<2||motivations.length>4)throw Error('Provide two to four motivation lines for '+name+'.')
+  if(motivations.length<1||motivations.length>4)throw Error('Provide one to four motivation lines for '+name+'.')
   return {quantity:1,name,id:value('key'),type:value('type'),characterName:value('character'),motivations,styleMode:value('mode'),interactionStyle:value('fixed')}
  })
  a.enabled=form.elements.enabled.checked

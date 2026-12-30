@@ -31,6 +31,10 @@ const server=require('./server.cjs')
  assert.equal(await p.locator('.slot').count(),4)
  for(const i of [1,2,3,0]){await go('slot',i);await go('reset');await go('dismiss');await go('back')}
  await go('slot',0);await go('rename');await p.fill('#name','Morning');await go('named')
+ const custom=JSON.parse(fs.readFileSync('examples/example-scenario-pack.json'))
+ custom.activities[0].id='legacy-free'
+ delete custom.activities[0].training
+ await file('importPack',custom);await go('yes')
  await go('manage');await go('edit',0)
  await p.fill('[name=title]','<b>Private title</b>');await go('back');await go('dismiss')
  await go('add');await p.locator('[name=role]').last().fill('Guest');await go('saveEdit');await go('back')
@@ -85,7 +89,16 @@ const server=require('./server.cjs')
   if(f!=='1'){await move(2);await go('dest',2);await go('travel',f)}
   for(const i of [0,1,3,4]){
    if(f==='1'&&i===0)continue
-   await move(i);await go('dest',i);await go('complete')
+   await move(i);await go('dest',i)
+   const a=(await state()).activities.find(a=>a.id===(f==='A'?'A'+([0,1,3,4].indexOf(i)+1):'S'+String((Number(f)-1)*4+[0,1,3,4].indexOf(i)+1).padStart(2,'0')))
+   assert(!(await p.innerText('main')).replace(a.notice,'').includes(a.title),a.id)
+   if(await p.locator('[data-prep=encounter]:checked').count())await p.selectOption('[data-prep=preference]','ASL')
+   await go('begin')
+   assert.equal(await p.innerText('article h1'),a.title)
+   assert((await p.innerText('article')).includes(a.description))
+   if(f==='A')await require('./play-board.cjs')(p,a.id)
+   await go('complete');await go('yes')
+   assert((await p.textContent('article')).includes(a.debrief))
    if(i===4){
     await btn('leave').click()
     await p.waitForSelector('#actor[src*="07_wave"]')
@@ -188,13 +201,13 @@ const server=require('./server.cjs')
  }
  await walk(1,500);await walk(0,500);await walk(4,2000)
  await click('dest',4);await delay(160);assert((await motion.getAttribute('#actor','src')).includes('31_wave'))
- await delay(1600);await entrance('leave');await walk(2,1000)
+ await delay(1600);await click('begin');await entrance('leave');await walk(2,1000)
  await click('dest',2)
  const trip=entrance('travel','A');await delay(250)
  assert((await motion.getAttribute('#actor','src')).includes('17_idle'))
- await trip;assert((await motion.innerText('.hall h1')).includes('A Level'))
+ await trip;assert((await motion.innerText('.hall h1')).includes('Tunnel'))
  await walk(1,500);await click('dest',1);await delay(1700)
- await click('complete');await entrance('leave')
+ await click('begin');await require('./play-board.cjs')(motion,'A2');await click('complete');await click('yes');await entrance('leave')
  await click('dest',1);await delay(1700);await click('review');await entrance('leave')
  const points=await motion.evaluate(async()=>{
   const audio=await import('./js/audio.js')

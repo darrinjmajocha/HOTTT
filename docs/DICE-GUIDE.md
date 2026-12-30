@@ -2,7 +2,15 @@
 
 Roll only when uncertainty would help. Participants can always use known information, essential help and established procedures. A facilitator can ignore an implausible result, keep earlier facts consistent, or proceed without rolling. No dice affect evaluation, participation or completion.
 
-Roll Dice opens four purpose buttons. Free Roll retains D4, D6, D8, D10, D12, D20 and D100. Last result recalls the latest check during that activity. Three checks use a uniform D20 with four values per tier, giving each tier a 20% chance. Reroll only when the question or circumstances warrant it.
+The activity's allowed checks and the slot switches must both allow a roll. State the action and immediate goal first. Never roll for access, consent, privacy, safety, policy, reporting, required help or known facts.
+
+| Activities | Options |
+| --- | --- |
+| S01–S10 | Context, Resource, actor Reaction and Outcome. S07 excludes animal approval. S08 Outcome changes return timing only. S10 leaves responsibility unresolved. |
+| S13 | Actor Reaction for conversational tone only. Cup contents stay unknown. |
+| S11–S12, S14–S20 and the Tunnel | No checks, random styles or timers. |
+
+Only listed actors can receive reactions in this bank. S10 offers Priya a choice and Leo freestyle. The group can always improvise. Timers default off and only appear when the activity permits them. Legacy Free Roll retains D4, D6, D8, D10, D12, D20 and D100. Last result recalls the latest check during that activity. Three checks use a uniform D20 with four values per tier, giving each tier a 20% chance. Reroll only when the question or circumstances warrant it.
 
 ## Context Check · What do I know?
 

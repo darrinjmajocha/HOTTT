@@ -1,243 +1,267 @@
 [
   {
     "id": "activity-01",
-    "name": "First Step",
+    "name": "Welcome In",
     "image": "assets/badges/activities/activity-01.png",
     "enabled": true,
-    "activityId": "sample-1-1",
+    "activityId": "S01",
     "floor": "1",
-    "description": "Take part in The first hello.",
-    "code": 1
+    "description": "Participation · Welcome In",
+    "code": 1,
+    "alt": "Orange door ajar with warm light inside"
   },
   {
     "id": "activity-02",
-    "name": "Key Holder",
+    "name": "Finding Your Way",
     "image": "assets/badges/activities/activity-02.png",
     "enabled": true,
-    "activityId": "sample-1-2",
+    "activityId": "S02",
     "floor": "1",
-    "description": "Take part in Lights out.",
-    "code": 2
+    "description": "Participation · Finding Your Way",
+    "code": 2,
+    "alt": "Folded map and red location pin on a teal square"
   },
   {
     "id": "activity-03",
-    "name": "Knock Knock",
+    "name": "Quiet Hours",
     "image": "assets/badges/activities/activity-03.png",
     "enabled": true,
-    "activityId": "sample-1-3",
+    "activityId": "S03",
     "floor": "1",
-    "description": "Take part in The empty chair.",
-    "code": 3
+    "description": "Participation · Quiet Hours",
+    "code": 3,
+    "alt": "Ivory headphones on a periwinkle disc"
   },
   {
     "id": "activity-04",
-    "name": "Hallway Helper",
+    "name": "Middle Ground",
     "image": "assets/badges/activities/activity-04.png",
     "enabled": true,
-    "activityId": "sample-1-4",
+    "activityId": "S04",
     "floor": "1",
-    "description": "Take part in Lost in the laundry.",
-    "code": 4
+    "description": "Participation · Middle Ground",
+    "code": 4,
+    "alt": "Magenta desk lamp with a yellow light"
   },
   {
     "id": "activity-05",
-    "name": "Building Blocks",
+    "name": "Finding Your People",
     "image": "assets/badges/activities/activity-05.png",
     "enabled": true,
-    "activityId": "sample-2-1",
+    "activityId": "S05",
     "floor": "2",
-    "description": "Take part in The shared shelf.",
-    "code": 5
+    "description": "Participation · Finding Your People",
+    "code": 5,
+    "alt": "Two joined cream musical notes on a mint disc"
   },
   {
     "id": "activity-06",
-    "name": "Strong Foundation",
+    "name": "Shared Space",
     "image": "assets/badges/activities/activity-06.png",
     "enabled": true,
-    "activityId": "sample-2-2",
+    "activityId": "S06",
     "floor": "2",
-    "description": "Take part in Practice time.",
-    "code": 6
+    "description": "Participation · Shared Space",
+    "code": 6,
+    "alt": "Two crossed gold room keys"
   },
   {
     "id": "activity-07",
-    "name": "Brick by Brick",
+    "name": "A Closer Look",
     "image": "assets/badges/activities/activity-07.png",
     "enabled": true,
-    "activityId": "sample-2-3",
+    "activityId": "S07",
     "floor": "2",
-    "description": "Take part in Group chat gap.",
-    "code": 7
+    "description": "Participation · A Closer Look",
+    "code": 7,
+    "alt": "Lavender magnifying glass with a purple paw print"
   },
   {
     "id": "activity-08",
-    "name": "Cornerstone",
+    "name": "On Duty Together",
     "image": "assets/badges/activities/activity-08.png",
     "enabled": true,
-    "activityId": "sample-2-4",
+    "activityId": "S08",
     "floor": "2",
-    "description": "Take part in The borrowed mug.",
-    "code": 8
+    "description": "Participation · On Duty Together",
+    "code": 8,
+    "alt": "Two mint walkie-talkies on a blue square"
   },
   {
     "id": "activity-09",
-    "name": "Snow Day",
+    "name": "An Open Invitation",
     "image": "assets/badges/activities/activity-09.png",
     "enabled": true,
-    "activityId": "sample-3-1",
+    "activityId": "S09",
     "floor": "3",
-    "description": "Take part in Snow day plans.",
-    "code": 9
+    "description": "Participation · An Open Invitation",
+    "code": 9,
+    "alt": "Orange and pink mugs side by side"
   },
   {
     "id": "activity-10",
-    "name": "Warm Welcome",
+    "name": "Shared Responsibility",
     "image": "assets/badges/activities/activity-10.png",
     "enabled": true,
-    "activityId": "sample-3-2",
+    "activityId": "S10",
     "floor": "3",
-    "description": "Take part in Winter blues and routines.",
-    "code": 10
+    "description": "Participation · Shared Responsibility",
+    "code": 10,
+    "alt": "Blue cup resting on white plates"
   },
   {
     "id": "activity-11",
-    "name": "Breaking the Ice",
+    "name": "Everyone Belongs",
     "image": "assets/badges/activities/activity-11.png",
     "enabled": true,
-    "activityId": "sample-3-3",
+    "activityId": "S11",
     "floor": "3",
-    "description": "Take part in A crowded entryway.",
-    "code": 11
+    "description": "Participation · Everyone Belongs",
+    "code": 11,
+    "alt": "Arch of rainbow-colored bricks"
   },
   {
     "id": "activity-12",
-    "name": "Winter Warrior",
+    "name": "Calling for Support",
     "image": "assets/badges/activities/activity-12.png",
     "enabled": true,
-    "activityId": "sample-3-4",
+    "activityId": "S12",
     "floor": "3",
-    "description": "Take part in Video calls home.",
-    "code": 12
+    "description": "Participation · Calling for Support",
+    "code": 12,
+    "alt": "Yellow telephone handset on a raspberry disc"
   },
   {
     "id": "activity-13",
-    "name": "Creative Spark",
+    "name": "Staying Grounded",
     "image": "assets/badges/activities/activity-13.png",
     "enabled": true,
-    "activityId": "sample-4-1",
+    "activityId": "S13",
     "floor": "4",
-    "description": "Take part in New to the club.",
-    "code": 13
+    "description": "Participation · Staying Grounded",
+    "code": 13,
+    "alt": "Gold anchor on a blue disc"
   },
   {
     "id": "activity-14",
-    "name": "Problem Solver",
+    "name": "Care Without Judgment",
     "image": "assets/badges/activities/activity-14.png",
     "enabled": true,
-    "activityId": "sample-4-2",
+    "activityId": "S14",
     "floor": "4",
-    "description": "Take part in Whose mural?.",
-    "code": 14
+    "description": "Participation · Care Without Judgment",
+    "code": 14,
+    "alt": "Green sprout in an orange planter"
   },
   {
     "id": "activity-15",
-    "name": "Bright Idea",
+    "name": "Ask First",
     "image": "assets/badges/activities/activity-15.png",
     "enabled": true,
-    "activityId": "sample-4-3",
+    "activityId": "S15",
     "floor": "4",
-    "description": "Take part in The invisible organizer.",
-    "code": 15
+    "description": "Participation · Ask First",
+    "code": 15,
+    "alt": "Pink speech bubble with a cream question mark"
   },
   {
     "id": "activity-16",
-    "name": "Connected Community",
+    "name": "Here to Listen",
     "image": "assets/badges/activities/activity-16.png",
     "enabled": true,
-    "activityId": "sample-4-4",
+    "activityId": "S16",
     "floor": "4",
-    "description": "Take part in Showcase access.",
-    "code": 16
+    "description": "Participation · Here to Listen",
+    "code": 16,
+    "alt": "Teal speech bubble with a cream heart"
   },
   {
     "id": "activity-17",
-    "name": "Night Owl",
+    "name": "Coordinating Help",
     "image": "assets/badges/activities/activity-17.png",
     "enabled": true,
-    "activityId": "sample-5-1",
+    "activityId": "S17",
     "floor": "5",
-    "description": "Take part in Late game night.",
-    "code": 17
+    "description": "Participation · Coordinating Help",
+    "code": 17,
+    "alt": "Purple compass with a red and ivory needle"
   },
   {
     "id": "activity-18",
-    "name": "After Hours",
+    "name": "Explaining Choices",
     "image": "assets/badges/activities/activity-18.png",
     "enabled": true,
-    "activityId": "sample-5-2",
+    "activityId": "S18",
     "floor": "5",
-    "description": "Take part in A message misread.",
-    "code": 18
+    "description": "Participation · Explaining Choices",
+    "code": 18,
+    "alt": "Teal and gold arrows pointing in opposite directions"
   },
   {
     "id": "activity-19",
-    "name": "On the Clock",
+    "name": "Steady Presence",
     "image": "assets/badges/activities/activity-19.png",
     "enabled": true,
-    "activityId": "sample-5-3",
+    "activityId": "S19",
     "floor": "5",
-    "description": "Take part in Last-minute visitors.",
-    "code": 19
+    "description": "Participation · Steady Presence",
+    "code": 19,
+    "alt": "Teal lantern with a steady amber light"
   },
   {
     "id": "activity-20",
-    "name": "Guiding Light",
+    "name": "Standing Together",
     "image": "assets/badges/activities/activity-20.png",
     "enabled": true,
-    "activityId": "sample-5-4",
+    "activityId": "S20",
     "floor": "5",
-    "description": "Take part in Passing the baton.",
-    "code": 20
+    "description": "Participation · Standing Together",
+    "code": 20,
+    "alt": "Blue and violet umbrella with a gold handle"
   },
   {
     "id": "activity-21",
-    "name": "Puzzle Piece",
+    "name": "Setting Priorities",
     "image": "assets/badges/activities/activity-21.png",
     "enabled": true,
-    "activityId": "sample-A-1",
+    "activityId": "A1",
     "floor": "A",
-    "description": "Take part in Paper bridge.",
-    "code": 21
+    "description": "Participation · Setting Priorities",
+    "code": 21,
+    "alt": "Stack of pink, yellow and teal cards"
   },
   {
     "id": "activity-22",
-    "name": "Brain Power",
+    "name": "Planning Ahead",
     "image": "assets/badges/activities/activity-22.png",
     "enabled": true,
-    "activityId": "sample-A-2",
+    "activityId": "A2",
     "floor": "A",
-    "description": "Take part in Silent sequence.",
-    "code": 22
+    "description": "Participation · Planning Ahead",
+    "code": 22,
+    "alt": "Lavender calendar with four pale squares"
   },
   {
     "id": "activity-23",
-    "name": "Crack the Code",
+    "name": "The Right Form",
     "image": "assets/badges/activities/activity-23.png",
     "enabled": true,
-    "activityId": "sample-A-3",
+    "activityId": "A3",
     "floor": "A",
-    "description": "Take part in Map pairs.",
-    "code": 23
+    "description": "Participation · The Right Form",
+    "code": 23,
+    "alt": "Orange folder with a sheet of paper"
   },
   {
     "id": "activity-24",
-    "name": "Tunnel Explorer",
+    "name": "Campus Connections",
     "image": "assets/badges/activities/activity-24.png",
     "enabled": true,
-    "activityId": "sample-A-4",
+    "activityId": "A4",
     "floor": "A",
-    "description": "Take part in Community quilt.",
-    "code": 24
+    "description": "Participation · Campus Connections",
+    "code": 24,
+    "alt": "Ivory campus building on a green disc"
   },
   {
     "id": "role-responding-ra",
