@@ -80,6 +80,18 @@ assert.deepEqual(restore(older),narration)
 t.record(narration,story,['','','','p1'])
 assert.equal(t.counts(narration,narration.roster[0]).actor,1)
 assert.deepEqual(restore(narration).records[0].cast,['','','','p1'])
+const oldRounds=fresh()
+enter(oldRounds,'A1')
+b.move(oldRounds,m.at(oldRounds),'place',3,1)
+oldRounds.version='0.3.3'
+const oldCards=m.at(oldRounds).training.board.cards
+oldCards[3].text='An RC asks for a check-in about missed classes'
+oldCards[9].text='A reminder about an incident report your RC is waiting for'
+const revised=restore(oldRounds)
+assert.deepEqual(revised.boards,oldRounds.boards)
+assert.deepEqual(revised.activities,items)
+oldCards[3].text='Custom prompt'
+assert.equal(m.at(restore(oldRounds)).training.board.cards[3].text,'Custom prompt')
 const stable=fresh().rooms
 for(const f of m.floors)assert.deepEqual(stable[f],items.filter(a=>a.floor===f).map(a=>a.id))
 const seeds=Array.from({length:30},(_,i)=>fresh(i,true))

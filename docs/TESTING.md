@@ -1,4 +1,8 @@
-# Acceptance record · HOTTT 0.3.3
+# Acceptance record · HOTTT 0.3.4
+
+The four Node and four Chrome suites below cover the revised Tunnel reminder, the two Round and Round cards, saved placements and custom wording, paused session controls, exports, and concise check results. The browser checks compare the displayed outcome to the configured tier for the number rolled.
+
+# Historical results · HOTTT 0.3.3
 
 All four Node suites and all four Chrome suites passed using the commands below. The interaction suite also passed in Edge. Tests used synthetic participants, temporary profiles and local storage. The projection checks used browser viewports. No physical projector, room speaker or mobile device was used.
 

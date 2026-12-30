@@ -51,6 +51,8 @@ Name the immediate objective first. Choose a plausible development without gradi
 
 ## Tailor a check
 
+Check results show the check name, roll and outcome title. Reaction checks use a face icon for the roll. The editor retains explanations for compatibility with saved packs. These stay off the result screen.
+
 Edit config/dice.json for universal text. In Scenario Management open Dice interpretations and replace a tier's title, explanation or both. A blank field inherits the default. For example, this fragment changes the 9–12 Context Check explanation. Tier keys run from 0 to 4.
 
 ```json

@@ -1,7 +1,7 @@
 import {cfg} from './tabletop.js'
 import {stats,label,floors,accessible,version} from './model.js'
 import {slots,broken} from './storage.js'
-import {esc,button,back,panel,packControls,fullscreen} from './ui.js'
+import {esc,button,back,panel,packControls} from './ui.js'
 export const title=()=>`<section class="title"><small>Center for Residence Life &nbsp; / &nbsp; RIT</small>
  <h1><img src="assets/ui/hottt.svg" alt="HOTTT">Hands On Training Tabletop</h1>
  <div>${button('start','▶ Start','gold')}<p>Press Enter to Start</p></div>
@@ -18,7 +18,7 @@ export function files(){
  }).join('')+'</div><nav>'+button('pick','Import Save')+back+'</nav>')
 }
 export function menu(s,i,paused){
- const controls=paused?button('resume','Resume','gold')+button('options','Options')+button('manage','Scenario Management')+button('export','Export Save')+button('help','View Instructions')+fullscreen()+button('files','Return to File Select'):
+ const controls=paused?button('resume','Resume','gold')+button('options','Options')+button('help','View Instructions')+button('files','Return to File Select'):
  button('play',s.lastPlayed?'Continue':'Play','gold')+button('options','Options')+button('manage','Scenario Management')+packControls+button('import','Import Save')+button('export','Export Save')+button('rename','Rename File')+button('reset','Reset File')+back
  return panel(esc(s.name),'<div class="grid">'+controls+'</div><nav>'+button('roster','Participants')+button('summary','Session Summary')+'</nav>',(paused?'Session Menu':'Slot 0'+(i+1))+' / '+stats(s).percent+'% complete')
 }
@@ -34,7 +34,7 @@ export function helpText(){
 }
 export function notice(s,k){
  const t=stats(s),full=k==='full'
- if(k==='tunnel')return ['Explore the Tunnel!', '<p>You’ve completed '+t.r+' scenarios. Take the elevator to <strong>A · Tunnel</strong> for a team puzzle.</p>',button('ack','Continue','gold')]
+ if(k==='tunnel')return ['Explore the Tunnel!', '<p>Consider exploring the A*Tunnel level! The tunnels feature various team puzzles for the group to work together on!</p>',button('ack','Continue','gold')]
  if(!full&&k!=='milestone')return [label(k)+' Unlocked!','<p>The elevator can now take you to '+label(k)+'.</p>',button('ack','Continue','gold')]
  return [full?'100% Complete!':'Training Milestone Reached!',`<p>${full?'Congratulations! You’ve completed every available activity.':'You’ve reached the Floor 5 goal. Keep exploring or finish here.'}</p><p>${t.r} scenarios · ${t.p} puzzles · ${t.total-t.n} remaining</p>${full?'<div class="grid">'+floors.map(f=>label(f)+' · '+stats(s,f).n+'/'+stats(s,f).total).map(x=>'<b>'+x+'</b>').join('')+'</div>':''}`,button('ack','Continue Exploring','gold')+button('noticeSummary','Session Summary')+button('end','Return to File Menu')+(full?button('export','Export Save'):'')]
 }

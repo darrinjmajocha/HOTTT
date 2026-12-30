@@ -1,6 +1,6 @@
 # HOTTT · Hands On Training Tabletop
 
-**Version 0.3.3 · Scenario controls, five-step planning and new achievement artwork**
+**Version 0.3.4 · Tunnel prompts, session options and shorter check results**
 
 HOTTT is a facilitator-led residence life exercise for RIT. One operator projects the game for the room. A new slot includes 20 fictional scenarios and four interactive boards. Participants can sign, speak, write, point, observe or pass. The Residence Coordinator (RC) operates the controls and decides when to close each activity.
 
@@ -24,7 +24,7 @@ Select a door to walk, then select it again for preparation. Hidden mode shows a
 - **Submission Shuffle** · Choose a system and action for each task, Check and retry or explicitly review unresolved rows. Play or skip Report Repo. In the optional round select phrases and discuss repairs, then close it at any time. It shares the original badge.
 - **Leadership Line-Up** · Use the fictional Practice clues or enter approved local display labels in a private setting before projection. Match cards, Check and discuss referrals. Resetting the deck clears only that board’s moves.
 
-For each board rotate proposers, checkers and the operator. Use Undo to go back or confirm Reset to start the board over. After the exercise the RC selects Complete and confirms who participated. Uncheck anyone who passed. Read the debrief and return for the checkmark and unlocks. Re-enter for read-only review. Leaving early earns nothing. Pause gives access to settings, backups and the session menu. Use Menu → Resume to return directly to the same floor with music uninterrupted. Return to File Select fades through black when motion is enabled. Each newly completed scenario plays the short debrief sound when SFX are on.
+For each board rotate proposers, checkers and the operator. Use Undo to go back or confirm Reset to start the board over. After the exercise the RC selects Complete and confirms who participated. Uncheck anyone who passed. Read the debrief and return for the checkmark and unlocks. Re-enter for read-only review. Leaving early earns nothing. During play, open **Pause → Options → Session** for Scenario Management, Export Save and Toggle Fullscreen. Use Menu → Resume to return directly to the same floor with music uninterrupted. Return to File Select fades through black when motion is enabled. Each newly completed scenario plays the short debrief sound when SFX are on.
 
 To recognize discussion contributions, open **Passports → Award Badges** on the debrief. Select one or more people and choose **Save badges**. To revisit a previous discussion, use **Session Summary → Award Badges**. These badges leave assigned turns, achievements and the RA rotation unchanged.
 

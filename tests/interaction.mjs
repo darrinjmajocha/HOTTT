@@ -101,7 +101,7 @@ for(const version of ['0.3.1','0.3.5']){
  for(const person of old.roster){person.stickers=person.activityBadges;delete person.activityBadges}
  for(const row of old.records){row.sticker=row.activityBadge;delete row.activityBadge;delete row.contributors}
  const restored=m.validateSave(old)
- assert.equal(restored.version,'0.3.3')
+ assert.equal(restored.version,'0.3.4')
  assert(!('verified' in restored))
  assert(!restored.settings.activityBadges&&!restored.settings.badgeNotice)
  assert.deepEqual(restored.records,s.records)
@@ -110,7 +110,7 @@ for(const version of ['0.3.1','0.3.5']){
  assert.deepEqual(restored.drawn,s.drawn)
 }
 const migrated=m.validateSave(legacy(s))
-assert.equal(migrated.version,'0.3.3')
+assert.equal(migrated.version,'0.3.4')
 assert.equal(migrated.round.page,1)
 assert.equal(migrated.round.styles[1],'avoidant')
 assert.equal(migrated.round.reactions[1],'defensive')
@@ -135,4 +135,4 @@ m.replaceContent(p,p.activities,true);assert.equal(p.doorRA,'');assert.deepEqual
 for(const change of [x=>x.drawn=['unknown'],x=>x.doorRA='p3',x=>x.round.interaction='invalid',x=>x.records[0].interaction='talk-through']){
  const bad=m.copy(migrated);change(bad);assert.throws(()=>m.validateSave(bad))
 }
-console.log('PASS 0.3.3 migration, all 20 Talk-Through casts, role credit, restarts, rotation, reroll and pass')
+console.log('PASS 0.3.4 migration, all 20 Talk-Through casts, role credit, restarts, rotation, reroll and pass')

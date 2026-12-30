@@ -1506,7 +1506,7 @@
             },
             {
               "id": "s4",
-              "text": "An RC asks for a check-in about missed classes"
+              "text": "An assignment due at 11:59 PM"
             },
             {
               "id": "s5",
@@ -1530,7 +1530,7 @@
             },
             {
               "id": "s10",
-              "text": "A reminder about an incident report your RC is waiting for"
+              "text": "A pending incident report to submit"
             }
           ],
           "discussion": [

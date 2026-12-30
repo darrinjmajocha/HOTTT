@@ -4,7 +4,7 @@ Each slot is a separate JSON object in localStorage. The key contains HOTTT, the
 
 | Fields | Meaning |
 | --- | --- |
-| type, schema, version | HOTTT-Save, integer 2, application 0.3.3 |
+| type, schema, version | HOTTT-Save, integer 2, application 0.3.4 |
 | name, created, lastPlayed | Display name and ISO dates. Last played is null before Play |
 | settings, activities | Per-slot preferences and complete training records |
 | seed, rooms | Null seed and empty object before play. Then an unsigned 32-bit seed and four ordered IDs per floor |
@@ -35,6 +35,8 @@ Schema 2 keeps the same path and four slot keys. The 0.2.0 migration initializes
 - Reset Completion clears records, board state, temporary assignments, activity starts, pending RA and invitation rotation. Material replacements remove affected history. Enabled and order changes alone keep credit.
 
 ## Migration
+
+Version 0.3.4 updates the default wording of cards s4 and s10 on A1 when loading earlier saves. Custom card text, current placements and undo history stay intact.
 
 Version 0.3.3 migrates earlier role-play assignments by appending empty narration slots, which default to the RC. It updates the original Taylor prompt and converts six-card timelines to five steps. Existing placements are mapped by card ID. The separate attendance task is folded into hosting. A solved QR board retains the fifth step. Conflicting placements return to the tray for another choice. Undo states migrate with the board. A visit in older saves is inferred from the current floor, a saved puzzle assignment, board moves or a puzzle completion. An earlier visit with no recorded activity may still trigger a reminder. Reset Completion clears the visit and reminder.
 

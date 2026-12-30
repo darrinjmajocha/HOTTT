@@ -1,7 +1,7 @@
 import {permit,setupTraining,validateConfig} from './training.js'
 // Session-only state lives in roster, records and round. Never attach it to a role definition.
 export const cfg={}
-export const version='0.3.3'
+export const version='0.3.4'
 export const noticeFor=(a,kind)=>kind==='talk-through'&&a.notice==='General role-play'?'General scenario':a.notice
 export const interactionNames={'role-play':'Role-Play','talk-through':'Talk-Through'}
 export const defaultInteraction=a=>a.floor==='A'?'puzzle':'role-play'
@@ -103,6 +103,15 @@ export function migrate(s){
   for(const row of s.records)expand(row,row.activity)
   s.tunnelVisited=s.floor==='A'||s.activities.some(a=>a.floor==='A'&&
    (s.completed.includes(a.id)||s.boards[a.id]||s.casts.some(row=>row.id===a.id)))
+  s.version='0.3.3'
+ }
+ if(s?.type==='HOTTT-Save'&&s.schema===2&&s.version==='0.3.3'){
+  // Keep custom wording, board positions and undo history intact.
+  const board=s.activities.find(a=>a.id==='A1')?.training?.board
+  if(board?.kind==='urgency')for(const card of board.cards){
+   if(card.id==='s4'&&card.text==='An RC asks for a check-in about missed classes')card.text='An assignment due at 11:59 PM'
+   if(card.id==='s10'&&card.text==='A reminder about an incident report your RC is waiting for')card.text='A pending incident report to submit'
+  }
   s.version=version
  }
  return s

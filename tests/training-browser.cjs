@@ -189,7 +189,7 @@ const bank=require('../examples/example-scenario-pack.json').activities
   const before=(await get()).boards[a.id]
   await go('leave');await go('dest',[0,1,3,4][a.order-1]);await go('begin')
   assert.deepEqual((await get()).boards[a.id],before)
-  await go('pause');const exported=await save('export')
+  await go('pause');await go('options');const exported=await save('export');await go('back')
   await go('files');await go('slot',1)
   await importData('import',exported)
   if(a.id!=='A1')await go('yes')
@@ -206,8 +206,8 @@ const bank=require('../examples/example-scenario-pack.json').activities
  }
  await go('board','saveDeck|');await go('yes')
  assert((await p.innerText('article')).includes('Local placeholder'))
- await go('pause')
- const data=await save('export');assert(data.missingDeck&&!JSON.stringify(data).includes('Local placeholder'))
+ await go('pause');await go('options')
+ const data=await save('export');await go('back');assert(data.missingDeck&&!JSON.stringify(data).includes('Local placeholder'))
  await go('files');await go('slot',2);await importData('import',data)
  await p.waitForFunction(()=>localStorage.getItem('HOTTT:1:/:2'))
  await go('play');await go('board','practice|');await go('yes');assert((await p.innerText('article')).includes('Practice'))

@@ -91,11 +91,12 @@ export function options(s){
  const select=(k,text,list)=>`<label>${text} <select name="${k}">${list.map(v=>`<option ${o[k]===v?'selected':''}>${v}</option>`).join('')}</select></label>`
  const audio=(k,text)=>toggle(k,text,o[k])+`<label>${text} volume <input type="range" name="${k}Volume" value="${o[k+'Volume']}"><output>${o[k+'Volume']}%</output></label>`
  return panel('Options',`<form id="options">
+ <fieldset><legend>Session</legend><nav>${button('manage','Scenario Management')}${button('export','Export Save')}${fullscreen()}</nav></fieldset>
  <fieldset><legend>Gameplay</legend>${select('visibility','Scenario visibility',['Hidden','Title Only','Title and Summary'])}${toggle('randomize','Randomize scenarios',o.randomize)}
  <p>Ordering applies on first play or explicit reshuffle. Turn randomization off to restore default order on reshuffle.</p>${button('shuffle','Reshuffle Rooms')}
  ${toggle('unlockAll','Unlock all floors',o.unlockAll)}
  <p>Scenarios required on each floor to open the next. Each threshold is capped at the enabled count. Empty floors are bypassed.</p><div class="grid">${o.requirements.map((v,i)=>num('req'+i,label(i+1),v,0,4)).join('')}</div><p>${limits(s)}</p></fieldset>
- <fieldset><legend>Presentation</legend>${select('textSize','Text size',['Standard','Large','Extra Large'])}${toggle('reduced','Reduced motion',o.reduced)}<p>System reduced motion also applies.</p>${select('timer','Timer',['Off','Elapsed','Countdown'])}${num('minutes','Countdown minutes',o.minutes,1,999)}<nav>${button('help','Replay Instructions')}${fullscreen()}</nav></fieldset>
+ <fieldset><legend>Presentation</legend>${select('textSize','Text size',['Standard','Large','Extra Large'])}${toggle('reduced','Reduced motion',o.reduced)}<p>System reduced motion also applies.</p>${select('timer','Timer',['Off','Elapsed','Countdown'])}${num('minutes','Countdown minutes',o.minutes,1,999)}<nav>${button('help','Replay Instructions')}</nav></fieldset>
  <fieldset><legend>Audio</legend>${audio('music','Music')}${audio('sfx','Sound effects')}</fieldset>
- ${settings(o)}<fieldset><legend>Training content</legend><nav>${button('manage','Scenario Management')}${packControls}${button('defaults','Restore Default Content')}${button('clear','Reset Completion')}</nav></fieldset>${back}</form>`,'Auto-apply / '+esc(s.name))
+ ${settings(o)}<fieldset><legend>Training content</legend><nav>${packControls}${button('defaults','Restore Default Content')}${button('clear','Reset Completion')}</nav></fieldset>${back}</form>`,'Auto-apply / '+esc(s.name))
 }

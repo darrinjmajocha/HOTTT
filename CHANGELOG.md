@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4 · Tunnel prompts, session options and check results
+
+- Update the Tunnel reminder and two Round and Round cards. Preserve custom wording, placements and progress in existing saves.
+- Group Scenario Management, Export Save and Toggle Fullscreen under Options on the pause menu.
+- Show the check name, roll and outcome without explanatory paragraphs. Keep reaction icons, action buttons and pre-roll guidance.
+
 ## 0.3.3 · Scenario controls, passports and Tunnel puzzles
 
 - Return to the passport list from an individual passport or QR view. Show three role counts and the six replacement achievement images on printed and digital passports.

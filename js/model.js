@@ -163,7 +163,7 @@ export function replaceContent(s,items,reset){
 export function validateSave(s){
  const upgrading=s?.version!==version
  migrate(s)
- check(s?.type==='HOTTT-Save'&&s.schema===2&&s.version===version,'Expected a HOTTT save from v0.1.0, v0.2.0, v0.3.0, v0.3.1, v0.3.2 or v0.3.3.')
+ check(s?.type==='HOTTT-Save'&&s.schema===2&&s.version===version,'Expected a HOTTT save from v0.1.0, v0.2.0, v0.3.0, v0.3.1, v0.3.2, v0.3.3 or v0.3.4.')
  validatePack({type:'HOTTT-Pack',schema:1,activities:s.activities},s.boards)
  validateSettings(s.settings)
  check(filled(s.name)&&str(s.created)&&Number.isFinite(Date.parse(s.created))&&floors.includes(s.floor)&&range(s.pos,0,4)&&[s.celebrate,s.intro].every(x=>typeof x==='boolean'),'Invalid file name, date or destination.')

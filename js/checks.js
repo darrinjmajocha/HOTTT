@@ -26,12 +26,12 @@ function result(s){
  if(kind==='reaction'){
   const f=face(value)
   const targets=target<0&&s.floor!=='A'?'<label>Apply to <select id="target"><option value="-1">Choose a character</option>'+roles(at(s)).map((r,i)=>'<option value="'+i+'">'+esc(((person(s,s.round.cast[i])&&nameOf(s,person(s,s.round.cast[i])))||r.characterName||'Character')+' · '+r.name+' '+(i+1))+'</option>').join('')+'</select></label>':''
-  return modal('Reaction Check','<div class="readingDie">'+title(s,target)+'<div id="die">'+icon(f)+'</div><h2>'+esc(f.name)+'</h2><p>'+esc(f.description)+'</p><p>'+esc(f.direction)+'</p>'+targets+'</div>',
+  return modal('Reaction Check','<div class="readingDie"><div id="die">'+icon(f)+'</div><h2>'+esc(f.name)+'</h2>'+targets+'</div>',
    (s.floor==='A'?'':b('applyFace','Apply to Character','gold',target))+again+b('manualFace','Choose Manually','',target)+dismiss)
  }
  if(kind==='free')return modal('Free Roll','<div id="die" role="status"><small>D'+max+'</small> '+value+'</div>'+freeButtons(),again+dismiss)
  const tier=interpret(kind,value,at(s)),show=x=>esc(substitute(s,at(s),x))
- modal(esc(name.title),'<div class="readingDie"><div id="die" role="status">'+value+'</div><h2>'+show(tier.title)+'</h2><p>'+show(tier.text)+'</p><p class="direction">'+esc(name.direction)+'</p>'+guidance(s,at(s))+'</div>',again+dismiss)
+ modal(esc(name.title),'<div class="readingDie"><div id="die" role="status">'+value+'</div><h2>'+show(tier.title)+'</h2></div>',again+dismiss)
 }
 const freeButtons=()=>'<nav>'+[4,6,8,10,12,20,100].map(n=>b('roll','D'+n,'',n)).join('')+'</nav>'
 export async function animate(s,heading,draw,reduced,t){
