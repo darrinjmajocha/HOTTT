@@ -6,25 +6,6 @@
     "Check sightlines, visual alerts and access to text.",
     "Invite people to sign, speak, point or write. Anyone may pass, observe or step out."
   ],
-  "access": {
-    "options": [
-      "ASL",
-      "Writing or text",
-      "One speaker at a time",
-      "Another preferred method"
-    ],
-    "window": [
-      3,
-      6
-    ],
-    "target": 2,
-    "suggestedPlays": [
-      3,
-      5
-    ],
-    "afterWindow": "Rotate resident encounters. Use the communication preference the group confirms.",
-    "prompt": "How does the resident prefer to communicate? Make the conversation accessible. Do not imitate hearing loss."
-  },
   "floorNames": {
     "1": "Floor 1",
     "2": "Floor 2",
@@ -38,6 +19,5 @@
     "Who, if anyone, would you contact for support?",
     "What report, if any, would you submit?"
   ],
-  "boardIntro": "Work together on one screen. Take turns suggesting, checking and entering moves. Sign, speak, point or write. The facilitator can operate the board.",
-  "simulationReminder": "Practice only. Use fictional details and simulate every contact."
+  "boardIntro": "Work together on one screen. Take turns suggesting, checking and entering moves. Sign, speak, point or write. The facilitator can operate the board."
 }

@@ -1,8 +1,8 @@
 import {validateTraining,validateProgress,setupTraining,sanitizeRoll} from './training.js'
 import {canFinish,validateState} from './boards.js'
-import {cfg,roles} from './tabletop.js'
-import {setup,migrate,validateOptions,validateSession,validateFields,record,recalculate,newRound} from './tabletop.js'
-export const version='0.3.0', floors=['1','2','3','4','5','A'], doors=[0,1,3,4]
+import {cfg,roles,setup,migrate,validateOptions,validateSession,validateFields,record,recalculate,version} from './tabletop.js'
+export {version}
+export const floors=['1','2','3','4','5','A'], doors=[0,1,3,4]
 export const copy=x=>JSON.parse(JSON.stringify(x))
 export const on=(s,f)=>s.activities.filter(a=>a.floor===f).sort((a,b)=>a.order-b.order)
 export const at=(s,i=s.pos)=>s.activities.find(a=>a.id===s.rooms[s.floor]?.[doors.indexOf(i)])
@@ -77,7 +77,7 @@ export const accessible=(s,f)=>s.settings.unlockAll||s.unlocked.includes(f)
 export function home(s){
  if(s.screen==='activity'&&s.round&&!s.completed.includes(s.active)&&at(s)?.training&&at(s).id===s.active){
   s.casts=s.casts.filter(x=>x.id!==s.active)
-  s.casts.push({id:s.active,cast:[...s.round.cast],optional:s.round.optional})
+  s.casts.push({id:s.active,interaction:s.round.interaction,cast:[...s.round.cast],optional:s.round.optional})
  }
  Object.assign(s,{screen:'floor',active:null,celebrate:false,round:null})}
 export function evaluate(s){
@@ -102,9 +102,9 @@ export function complete(s){
   if(!canFinish(a.training.board,w,deck))return false
  }else if(a.training){
   if(!s.starts.some(x=>x.id===a.id))return false
-  if(!s.round.optional)roles(a).forEach((r,i)=>{if(a.training.optionalRoleIds.includes(r.id))s.round.cast[i]=''})
+  if(!s.round.optional)roles(a,s.round.interaction).forEach((r,i)=>{if(a.training.optionalRoleIds.includes(r.id))s.round.cast[i]=''})
  }
- record(s,a,s.round.cast)
+ record(s,a,s.round.cast,s.round.interaction)
  s.casts=s.casts.filter(x=>x.id!==s.active)
  s.completed.push(s.active)
  s.celebrate=true
@@ -153,7 +153,7 @@ export function replaceContent(s,items,reset){
 }
 export function validateSave(s){
  migrate(s)
- check(s?.type==='HOTTT-Save'&&s.schema===2&&s.version===version,'Expected a HOTTT save from v0.1.0, v0.2.0 or v0.3.0.')
+ check(s?.type==='HOTTT-Save'&&s.schema===2&&s.version===version,'Expected a HOTTT save from v0.1.0, v0.2.0, v0.3.0 or v0.3.5.')
  validatePack({type:'HOTTT-Pack',schema:1,activities:s.activities})
  validateSettings(s.settings)
  check(filled(s.name)&&str(s.created)&&Number.isFinite(Date.parse(s.created))&&floors.includes(s.floor)&&range(s.pos,0,4)&&[s.celebrate,s.intro].every(x=>typeof x==='boolean'),'Invalid file name, date or destination.')

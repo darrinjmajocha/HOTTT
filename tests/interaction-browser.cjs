@@ -1,0 +1,121 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const server=require('./server.cjs')
+;(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+ const url='http://127.0.0.1:'+server.address().port+'/training-demo/'
+ const browser=await chromium.launch({channel:process.env.BROWSER||'chrome'})
+ const p=await browser.newPage({viewport:{width:1280,height:720},reducedMotion:'reduce'})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(7000)
+ const btn=(id,i)=>p.locator('[data-go="'+id+'"]'+(i==null?'':'[data-i="'+i+'"]')+':visible').last()
+ const settle=()=>p.waitForSelector('main:not([aria-busy])',{state:'attached'})
+ const go=async(...args)=>{await btn(...args).click();await settle()}
+ const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('HOTTT:1:/training-demo/:0')))
+ const reopen=async()=>{await p.reload();await go('start');await go('slot',0);await go('play')}
+ const snap=async name=>{if(process.env.HOTTT_SHOTS)await p.screenshot({path:process.env.HOTTT_SHOTS+'/'+name+'.png'})}
+ const enter=async pos=>{await go('dest',pos);await p.waitForTimeout(270);await go('dest',pos)}
+ try{
+  await p.route('**/config/transitions.json',route=>route.fulfill({json:{...require('../config/transitions.json'),floorBlack:15}}))
+  await p.goto(url)
+  await p.waitForSelector('.title span')
+  assert.equal(await p.innerText('.title span'),'v0.3.5')
+  await go('start');await go('slot',0);await go('options');await p.uncheck('[name=randomize]');await go('back');await go('play')
+  for(const name of ['Alex','Alex','Taylor','Sam']){await p.fill('#nickname',name);await go('join')}
+  await go('active',3);await go('startRoster');await go('dismiss')
+  await go('rollRA')
+  const first=(await state()).doorRA
+  assert((await state()).roster.some(x=>x.id===first&&x.active))
+  await snap('ra-draw')
+  await go('rollRA')
+  const second=(await state()).doorRA
+  assert(second&&second!==first)
+  await go('dismiss');await snap('ra-hall')
+  await go('pause');await go('options')
+  await p.selectOption('[name=timer]','Elapsed')
+  await go('back');await go('resume')
+  assert.equal((await state()).doorRA,second)
+  await reopen()
+  await enter(1)
+  assert.equal(await p.inputValue('[data-cast="0"]'),second)
+  assert.equal(await p.locator('[data-cast]').count(),3)
+  assert(!/Access check|Fictional resident preference|Resident rotation|Rachel/.test(await p.innerText('main')))
+  await go('randomCast')
+  const assigned=(await state()).round.cast
+  assert.equal(assigned[0],second)
+  await go('interaction','talk-through')
+  assert.deepEqual((await state()).round.cast,assigned.slice(0,2))
+  assert.equal(await p.locator('[data-cast]').count(),2)
+  await go('clearCast');await p.selectOption('[data-cast="0"]',first)
+  await go('randomCast')
+  const responders=(await state()).round.cast
+  assert.equal(responders.length,2);assert.equal(responders[0],first)
+  await snap('talk-cast')
+  await p.setViewportSize({width:390,height:844});await snap('talk-mobile')
+  assert(await p.evaluate(()=>document.querySelector('main').scrollWidth<=innerWidth+1))
+  await p.setViewportSize({width:1280,height:720});await go('begin')
+  assert.equal((await state()).doorRA,'')
+  assert.equal(await btn('page').count(),0)
+  await go('dice')
+  assert.equal(await btn('check','reaction').count(),0)
+  await go('dismiss')
+  await reopen()
+  assert((await p.innerText('article')).includes('Talk through what you would do'))
+  assert(!/Practice only|Observers|Interaction style/.test(await p.innerText('main')))
+  await snap('talk-room')
+  await go('tick');await p.waitForTimeout(1100);await go('pause');await go('resume')
+  assert.notEqual(await p.innerText('#clock'),'00:00')
+  assert.equal(await p.textContent('#tick'),'Pause')
+  await go('complete');assert.equal(await p.locator('[data-credit]').count(),2)
+  await go('yes');await go('leave');await go('ack')
+  assert.deepEqual((await state()).records[0].cast,responders)
+  await go('dest',1)
+  assert.equal(await btn('page').count(),0);assert.equal(await btn('complete').count(),0)
+  await go('leave')
+  await go('pause');await go('summary');await go('corrections');await go('fix',1)
+  assert.equal(await p.locator('[data-cast]').count(),2)
+  await go('saveCast');await go('back');await go('resume')
+  await enter(0)
+  await go('randomCast');await go('begin');await go('page')
+  for(const motion of ['reduce','no-preference']){
+   await p.emulateMedia({reducedMotion:motion})
+   await go('style',1)
+   await p.evaluate(()=>{
+    const dialog=document.querySelector('dialog')
+    window.shownMs=null
+    let start
+    const watch=new MutationObserver(()=>{
+     if(!start&&dialog.querySelector('.styleResult'))start=performance.now()
+     if(start&&!dialog.open){window.shownMs=performance.now()-start;watch.disconnect()}
+    })
+    watch.observe(dialog,{attributes:true,childList:true,subtree:true})
+   })
+   await btn('randomStyle',1).click()
+   await p.locator('dialog[open] .styleResult').waitFor()
+   assert((await p.innerText('dialog')).includes('Jordan'))
+   const name=await p.innerText('.styleResult')
+   const choice=(await state()).round.styles[1]
+   assert.equal(name.toLowerCase(),require('../config/interaction-styles.json').find(x=>x.id===choice).name.toLowerCase())
+   await snap('style-result')
+   await settle()
+   const shown=await p.evaluate(()=>window.shownMs)
+   assert(shown>=1900&&shown<=2800,'Style visible for '+shown+'ms')
+   assert((await p.innerText('.cards')).toLowerCase().includes(name.toLowerCase()))
+   console.log('PASS',motion,'style result',Math.round(shown),'ms')
+  }
+  await p.emulateMedia({reducedMotion:'reduce'})
+  await go('leave');await go('dest',0);await go('interaction','talk-through');await go('begin');await go('leave')
+  await go('dest',0)
+  assert.equal(await btn('interaction','talk-through').getAttribute('aria-pressed'),'true')
+  await go('interaction','role-play');assert.equal(await p.locator('[data-cast]').count(),2)
+  await go('back');await go('pause');await go('files');await go('slot',1);await go('play');await go('skip');await go('dismiss')
+  assert.equal(await btn('rollRA').count(),0)
+  await enter(0);await go('interaction','talk-through');await go('begin')
+  assert.equal(await btn('page').count(),0)
+  await go('complete');await go('yes')
+  assert.deepEqual(errors,[])
+  console.log('PASS door draw and pass, mode changes, prefill, Talk-Through, correction, no-roster, reload and review')
+ }catch(e){console.log((await p.innerText('body')).slice(-500),errors);await snap('interaction-failure');throw e}
+ finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close())

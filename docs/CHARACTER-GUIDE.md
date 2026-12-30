@@ -12,11 +12,21 @@ Assign responding RAs first, then other actors. Assignments are unique within an
 
 Hidden displays the room, role labels, content notice and assignment controls. Keep role labels and notices suitable for display before the reveal. Title Only adds the title. Title and Summary adds both. Press Begin Scenario to reveal the overview. Use the arrows to switch to Character Profiles. Changing pages leaves the timer, cast, styles and dice results in place. Passports can also be opened from the activity. Complete records the cast and opens the debrief. Returning to the floor preserves the unfinished training cast. Re-enter to check availability. Temporary reactions last during the active scene. Confirm actual participation at Complete, then use Session Summary → Correct Participation for later changes.
 
-## Access and optional roles
+## Choosing a door and interaction type
 
-Each first Begin of a different reviewed story counts once. Returning, visiting, reviewing and solving boards never advance the rotation. Resident rotation defaults to plays 3 and 5. Expand the schedule to adjust within plays 3–6. Choose a fictional communication preference and confirm two encounters during that window. Staff-only scenes carry a pending encounter forward. If the remaining plays are needed, use another room or confirm an eligible interaction. Rotation continues afterward. The setting describes a fictional resident. Never enter a participant’s disability information or ask anyone to imitate hearing loss.
+**Roll for RA** appears on numbered floors with profiles enabled and at least one active participant. The draw uses stable IDs, so duplicate aliases remain distinct. It draws randomly from people still awaiting an invitation this rotation, preferring those with the fewest completed RA turns. An invitation includes a door draw or beginning a room as a responding RA, including a co-lead. Once everyone active has been invited, another rotation can begin. An immediate reroll avoids the current pick when someone else is available. Passing costs no participation credit. A draw on its own never earns credit.
 
-Use the optional resident switch in S11 only if the RC wants that interaction. Confirm actual contact at completion. Unused optional roles earn nothing. Narration and offstage context never take roster positions. S13 has six slots. Floor 5 uses two responding leads with the RC reading the resident. The reviewed stories use fictional names alongside participant aliases. Use sign, speech, writing or pointing and allow people to pass, observe, pause or step out.
+The selected person chooses the door. The selection stays visible under the floor and fills the first RA slot. It survives backing out of preparation, going to the elevator, reviewing a completed activity and reloading. Begin consumes the selection for a new scenario. Clear the pick or choose a different RA before beginning. Deactivating the selected participant cancels their pending pick.
+
+- **Role-Play** is the default. Use the authored cast, character pages and permitted interaction styles. After a style roll, the selected name and description remain visible for two seconds.
+- **Talk-Through** keeps only the responding RA slots. Those participants talk through the scenario without actors or reaction controls. Switching formats before Begin retains assigned responders and clears actor slots. A custom story without a responding role gets one RA slot in Talk-Through.
+- Sessions remember the format for unfinished activities and completed reviews. Use Correct Participation to change the people credited in that format. A Talk-Through earns RA participation only.
+
+The per-story access check, communication preference and observer box have been removed. Keep the option to pass, observe or step out. Narration and offstage context are available when relevant.
+
+## Optional roles
+
+Use the optional resident switch in S11 only if the RC wants that interaction. In Role-Play, confirm actual contact at completion. Unused optional roles earn nothing. Narration and offstage context never take roster positions. S13 has six slots. Floor 5 uses two responding leads with the RC reading the resident. The reviewed stories use fictional names alongside participant aliases. Use sign, speech, writing or pointing and allow people to pass, observe, pause or step out.
 
 ## Write one role per character
 

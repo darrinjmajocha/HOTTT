@@ -10,7 +10,7 @@ The activity's allowed checks and the slot switches must both allow a roll. Stat
 | S13 | Actor Reaction for conversational tone only. Cup contents stay unknown. |
 | S11–S12, S14–S20 and the Tunnel | No checks, random styles or timers. |
 
-Only listed actors can receive reactions in this bank. S10 offers Priya a choice and Leo freestyle. The group can always improvise. Timers default off and only appear when the activity permits them. Legacy Free Roll retains D4, D6, D8, D10, D12, D20 and D100. Last result recalls the latest check during that activity. Three checks use a uniform D20 with four values per tier, giving each tier a 20% chance. Reroll only when the question or circumstances warrant it.
+Only listed actors in Role-Play can receive reactions in this bank. Talk-Through retains the allowed non-actor checks and hides reaction and style controls. Random style selection displays the final style and description for two seconds, including with reduced motion. Roll for RA is a separate roster draw on the floor. S10 offers Priya a choice and Leo freestyle. The group can always improvise. Timers default off and only appear when the activity permits them. Legacy Free Roll retains D4, D6, D8, D10, D12, D20 and D100. Last result recalls the latest check during that activity. Three checks use a uniform D20 with four values per tier, giving each tier a 20% chance. Reroll only when the question or circumstances warrant it.
 
 ## Context Check · What do I know?
 

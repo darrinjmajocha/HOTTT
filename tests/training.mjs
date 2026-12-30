@@ -23,7 +23,6 @@ function enter(s,id,start=true){
  assert.equal(m.at(s),a)
  s.active=id;s.screen='assignment';s.round=t.newRound(a,t.recordFor(s,a));r.prepare(s,a)
  if(start){
-  if(s.round.encounter)s.round.preference='Writing or text'
   r.begin(s,a);s.screen='activity'
  }
  return a
@@ -70,9 +69,8 @@ for(const s of seeds){assert.deepEqual(s.rooms.A,stable.A);assert.deepEqual(rest
 const s=fresh()
 enter(s,'S02',false);m.home(s);enter(s,'A1');m.home(s)
 for(const id of ['S01','S01','S02','S08','S03','S11','S16']){enter(s,id);m.home(s)}
-assert.deepEqual(s.starts.filter(x=>x.encounter).map(x=>x.id),['S03','S16'])
-assert.equal(s.starts.length,6)
-enter(s,'S03');assert.equal(s.round.preference,'Writing or text');m.home(s)
+assert.deepEqual(s.starts.map(x=>x.id),['S01','S02','S08','S03','S11','S16'])
+enter(s,'S03');assert(!('preference' in s.round));m.home(s)
 assert.deepEqual(restore(s).starts,s.starts)
 const opt=fresh()
 opt.roster=Array.from({length:5},(_,i)=>({name:'Alias',id:'p'+i,active:true,color:i,badges:[],stickers:[]}))
@@ -82,13 +80,7 @@ opt.round.optional=true
 assert.equal(t.assignRandom(opt,conditional,opt.round.cast).filter(Boolean).length,3)
 opt.round.optional=false;r.begin(opt,conditional);opt.screen='activity';opt.round.cast[2]='p2';m.complete(opt)
 assert(!opt.records[0].cast[2]);assert.equal(t.counts(opt,opt.roster[2]).total,0)
-const access=fresh()
-access.schedule=[4,6]
-for(const id of ['S01','S02','S03','S04']){enter(access,id);m.home(access)}
-assert.equal(access.starts[3].encounter,true)
-enter(access,'S05');m.home(access)
-const co=enter(access,'S08',false)
-assert.throws(()=>r.begin(access,co));assert.equal(access.starts.length,5)
+assert(!('schedule' in s))
 const x=fresh()
 for(const a of items){
  enter(x,a.id)
@@ -215,4 +207,4 @@ m.replaceContent(progress,next,false);assert.equal(progress.records.length,1)
 next[1].training.observer+=' Updated'
 m.replaceContent(progress,next,false);assert(!progress.records.length&&!progress.starts.length)
 m.replaceContent(local,items,true);assert(!local.starts.length&&!local.records.length&&!Object.keys(local.boards).length)
-console.log('PASS reviewed content, access rotation, restrictions, board paths, draft offsets, local transfer, malformed data, replacement and older saves')
+console.log('PASS reviewed content, uninterrupted starts, restrictions, board paths, draft offsets, local transfer, malformed data, replacement and older saves')

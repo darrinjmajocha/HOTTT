@@ -1,12 +1,11 @@
 import {prepare,begin,sanitizeRoll,portable} from './training.js'
 import {boardAction} from './board-view.js'
 import {canFinish} from './boards.js'
-import {roles,person,nameOf} from './tabletop.js'
 import {floors,copy,check,validatePack,validateSettings,validateSave,iso,fresh,assign,at,complete,home,evaluate,stats,accessible,label,needed,replaceContent} from './model.js'
 import {slots,broken,store,download,loadSlots} from './storage.js'
-import {configure,newRound,recordFor,beginStyles,recalculate,localDate} from './tabletop.js'
+import {configure,newRound,recordFor,beginStyles,recalculate,localDate,roles,person,nameOf,switchInteraction,drawDoorRA,doorPool,pick} from './tabletop.js'
 import * as people from './people.js'
-import {diceAction} from './checks.js'
+import {diceAction,animate} from './checks.js'
 import {button,modal,close,wait,esc,$} from './ui.js'
 import * as menus from './menus.js'
 import * as editor from './editor.js'
@@ -16,7 +15,7 @@ import * as play from './activity.js'
 
 const main=$('main'),dialog=$('dialog'),upload=$('#upload')
 let defaults,items,art,anim,t,s,index,page,filter='1',editing,dirty=false,busy=false
-let stack=[],confirmAction,importKind,dialogMode,origin,lastMove=0
+let paused,stack=[],confirmAction,importKind,dialogMode,origin,lastMove=0
 const reduced=()=>s?.settings.reduced||matchMedia('(prefers-reduced-motion: reduce)').matches
 const save=()=>store(index,s)
 const pack=activities=>({type:'HOTTT-Pack',schema:2,activities})
@@ -55,6 +54,10 @@ async function boot(){
  render('title')
 }
 function render(view,focus){
+ if(view==='pause'&&['floor','activity','debrief'].includes(page)){
+  paused={floor:s.floor,screen:page,id:s.active,scroll:$('article')?.scrollTop||0,clock:play.clockState()}
+ }
+ if(['files','file','title'].includes(view))paused=null
  close();dialogMode='';dirty=false;hall.stop();play.stopTimer()
  page=view
  if(['title','files','file','floor'].includes(view))stack=[]
@@ -142,10 +145,23 @@ async function resume(){
  if(!s.rosterReady&&s.settings.profiles)return navigate('setup')
  s.rosterReady=true
  s.sessionDate??=localDate()
- if(s.screen==='assignment'&&!s.settings.profiles)s.round.cast=s.floor==='A'?[]:roles(at(s)).map(()=>'')
+ if(s.screen==='assignment'&&!s.settings.profiles)s.round.cast=s.floor==='A'?[]:roles(at(s),s.round.interaction).map(()=>'')
  if(s.active)sanitizeRoll(s,at(s))
  if(s.seed===null)assign(s)
  s.lastPlayed=iso();evaluate(s);save()
+ // Menu → Resume on the same screen is not a new floor entrance.
+ const from=paused
+ paused=null
+ if(from&&from.floor===s.floor&&from.screen===s.screen&&from.id===s.active){
+  stack=[]
+  render(s.screen)
+  if(s.screen==='floor')floorReady()
+  else if($('article')){
+   $('article').scrollTop=from.scroll
+   play.restoreClock(from.clock)
+  }
+  return
+ }
  if(s.screen!=='floor'){
   audio.music(null)
   return fade(t.menu,()=>render(s.screen))
@@ -192,7 +208,7 @@ async function destination(i){
   s.active=a.id
   const review=s.completed.includes(a.id)
   s.round=newRound(a,recordFor(s,a))
-  s.screen=!review&&(a.training||s.settings.profiles)?'assignment':'activity'
+  s.screen=!review&&(s.floor!=='A'||a.training||s.settings.profiles)?'assignment':'activity'
   prepare(s,a)
   if(!review&&s.screen==='activity')beginStyles(a,s.round,s)
   save();render(s.screen)
@@ -254,7 +270,7 @@ function option(el){
  if(key.startsWith('req'))next.requirements[+key.slice(-1)]=value
  else next[key]=value
  try{validateSettings(next)}catch(e){el.value=s.settings[key];throw e}
- const apply=()=>{s.settings=next;evaluate(s);if(s.active)sanitizeRoll(s,at(s));if(key==='achievements')recalculate(s);save();audio.apply(next)}
+ const apply=()=>{s.settings=next;if(!next.profiles)s.doorRA='';evaluate(s);if(s.active)sanitizeRoll(s,at(s));if(key==='achievements')recalculate(s);save();audio.apply(next)}
  if(key.startsWith('req')||key==='unlockAll'){
   if(key.startsWith('req'))el.value=s.settings.requirements[+key.slice(-1)]
   else el.checked=s.settings.unlockAll
@@ -281,19 +297,27 @@ function finish(){
  const optional=a.training.optionalRoleIds||[]
  const cast=s.round.cast.map((id,i)=>{
   const p=person(s,id)
-  return p?'<label><input type="checkbox" data-credit="'+i+'" checked> '+esc(nameOf(s,p))+' · '+esc(roles(a)[i]?.name||'Puzzle')+'</label>':''
+  return p?'<label><input type="checkbox" data-credit="'+i+'" checked> '+esc(nameOf(s,p))+' · '+esc(roles(a,s.round.interaction)[i]?.name||'Puzzle')+'</label>':''
  }).join('')
  const confirm=optional.length&&s.round.optional?'<label><input type="checkbox" id="contact"> The optional resident participated</label>':''
  ask('RC · Complete activity?',cast?'Confirm who took part. Uncheck anyone who passed.':'Confirm the group has finished. No named participation will be recorded.',()=>{
   for(const field of dialog.querySelectorAll('[data-credit]'))if(!field.checked)s.round.cast[+field.dataset.credit]=''
   if(a.floor==='A')s.round.cast=s.round.cast.filter(Boolean)
-  if($('#contact')&&!$('#contact').checked){
-   s.round.optional=false;s.round.encounter=false
-   const entry=s.starts.find(x=>x.id===a.id)
-   entry.encounter=false;entry.preference=''
-  }
+  if($('#contact')&&!$('#contact').checked)s.round.optional=false
   commit()
  },'Complete',confirm+cast)
+}
+async function rollRA(){
+ if(page!=='floor'||s.screen!=='floor')return
+ const pool=doorPool(s)
+ if(!pool.length)return info('Add an active participant to the roster to roll for a responding RA.')
+ const p=drawDoorRA(s)
+ save()
+ await animate(s,'Who chooses the door?',()=>'<small>'+esc(nameOf(s,pick(pool)))+'</small>',reduced(),t)
+ render('floor')
+ dialogMode='doorDraw'
+ modal('Choose a door','<div class="readingDie" role="status">'+people.personTag(s,p)+'<p>Pick a door to lead as a responding RA. You can pass or change the roles before starting.</p></div>',
+  button('dismiss','Choose a door','gold')+(s.roster.filter(x=>x.active).length>1?button('rollRA','Roll again'):'')+button('clearRA','Clear pick'))
 }
 async function act(id,i,el){
  if(!['dest','travel','roll','complete','leave','dismiss','back','yes','play','resume'].includes(id))audio.cue('ui-confirm')
@@ -341,6 +365,12 @@ async function act(id,i,el){
  case 'clear':return ask('Reset Completion?','Remove all credit and milestones and return to Floor 1. Content and settings stay in place.',()=>changeContent(s.activities,true,page),'Reset')
  case 'shuffle':if(s.seed===null)return info('Room order will be set on first play using the current randomization preference.')
   return ask('Reassign rooms?',(s.settings.randomize?'Shuffle each numbered floor.':'Restore default room order.')+' This exits any open activity. Completion stays with the activity.',()=>{home(s);assign(s);save();info('Room assignments updated.')},'Apply')
+ case 'rollRA':return rollRA()
+ case 'clearRA':if(page==='floor'){s.doorRA='';save();render('floor')}return
+ case 'interaction':
+  if(page!=='assignment'||s.floor==='A')return
+  switchInteraction(at(s),s.round,i);save()
+  return render('assignment','[data-go="interaction"][data-i="'+s.round.interaction+'"]')
  case 'dest':return destination(+i)
  case 'travel':return travel(i)
  case 'board':return board(i,el)
@@ -351,7 +381,7 @@ async function act(id,i,el){
   if(page!=='assignment'||s.screen!=='assignment')return
   begin(s,at(s));beginStyles(at(s),s.round,s);sanitizeRoll(s,at(s))
   s.screen='activity';save();return render('activity')
- case 'page':s.round.page=1-s.round.page;save();return play.refresh(s,true)
+ case 'page':if(page!=='activity'||s.round.interaction==='talk-through'||s.floor==='A')return;s.round.page=1-s.round.page;save();return play.refresh(s,true)
  case 'dice':case 'roll':case 'free':case 'last':case 'again':case 'check':case 'outcomeRoll':
  case 'diceHelp':case 'style':case 'styles':case 'setStyle':case 'randomStyle':case 'resetStyle':
  case 'face':case 'manualFace':case 'faceRoll':case 'setFace':case 'applyFace':case 'pin':case 'clearFace':
@@ -388,11 +418,10 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  const el=e.target
  if(el.id==='verified'){s.verified=el.checked;save();return}
- if(page==='assignment'&&el.matches('[data-prep],[data-schedule]')){
+ if(page==='assignment'&&el.matches('[data-prep]')){
   const top=main.scrollTop
   people.prepChange(s,el);save()
-  render(page,el.dataset.prep?'[data-prep="'+el.dataset.prep+'"]':'[data-schedule="'+el.dataset.schedule+'"]')
-  if(el.dataset.schedule!==undefined){$('#rotation').open=true;$('[data-schedule="'+el.dataset.schedule+'"]').focus({preventScroll:true})}
+  render(page,'[data-prep="'+el.dataset.prep+'"]')
   main.scrollTop=top;return
  }
  if(el.matches('[data-cast],[data-puzzle]')){

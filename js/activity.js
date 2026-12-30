@@ -3,11 +3,23 @@ import {permit} from './training.js'
 import {at,label} from './model.js'
 import {room} from './hall.js'
 import {$,button,esc} from './ui.js'
-import {cfg,roles,person,substitute,style,face,recordFor,badge} from './tabletop.js'
+import {interactionNames,noticeFor,roles,person,substitute,style,face,recordFor,badge} from './tabletop.js'
 import {personTag} from './people.js'
 import {icon,diceEnabled} from './checks.js'
 let interval,elapsed,started,limit
 export function stopTimer(){clearInterval(interval)}
+export function clockState(){
+ if($('#clock'))return {limit,elapsed:elapsed+(started?Date.now()-started:0),running:!!started}
+}
+export function restoreClock(saved){
+ if(!saved||!$('#clock')||saved.limit!==limit)return
+ elapsed=saved.elapsed
+ if(saved.running)timer(null,false)
+ else{
+  if(elapsed)$('#tick').textContent='Resume'
+  update()
+ }
+}
 function update(){
  const seconds=Math.floor((elapsed+(started?Date.now()-started:0))/1000)
  const n=limit?Math.max(0,limit-seconds):seconds
@@ -63,15 +75,14 @@ export function body(s){
   const earned=s.celebrate&&s.settings.stickerNotice&&sticker&&row.cast.some(Boolean)
   return (earned?'<div class="earned" role="status"><span class="stickerFallback" hidden>★</span><img alt="'+esc(sticker.alt||sticker.name)+'" src="'+esc(sticker.image)+'">Sticker earned · '+esc(sticker.name)+'</div>':'')+'<h1>'+show(a.debriefTitle||'Things to Consider')+'</h1>'+block(show(a.title),a.debrief)+(s.boards[a.id]?.extension==='closed'?block('Report Repo',a.training.board.extension.debrief):'')
  }
- const t=a.training,entry=s.starts.find(x=>x.id===a.id)
- const shared=t&&!p?'<div class="brief">'+(entry?.preference?block('Communication',entry.preference):'')+
-  t.narrated.map(x=>block('RC reads · '+esc(x.name),x.cue)).join('')+
-  block('Offstage',t.offstage.join(', '))+block('Observers',t.observer)+'</div>':''
- if(!p&&s.round.page)return '<p>Use these cues in your own words. You can always pass.</p>'+profiles(s,a,review)+shared
+ const t=a.training,talk=s.round.interaction==='talk-through'
+ const context=t&&!p?t.narrated.map(x=>block('RC reads · '+esc(x.name),x.cue)).join('')+block('Offstage',t.offstage.join(', ')):''
+ const shared=context?'<div class="brief">'+context+'</div>':''
+ if(!p&&!talk&&s.round.page)return '<p>Use these cues in your own words. You can always pass.</p>'+profiles(s,a,review)+shared
  const cast=p?a.roles.map(r=>'<strong>'+r.quantity+' '+esc(r.name)+'</strong>').join('')+s.round.cast.map(id=>personTag(s,person(s,id))).join(''):
- roles(a).map((r,i)=>visible(s,a,r)?'<strong>'+castLabel(s,r,i)+'</strong>':'').join('')
- return '<h1>'+show(a.title)+'</h1>'+block('Content notice',a.notice)+(cast?'<div class="roles">'+cast+'</div>':'')+
-  block('Materials',a.materials)+block(p?'Instructions':'Scenario',a.description)+block('Known context',a.context)+block(p?'Additional information':'Additional instructions',a.extra)+shared+(t?.board?boardView(s,a,review):'')+(t?'<p class="sim">'+esc(cfg.training.simulationReminder)+'</p>':'')
+ roles(a,s.round.interaction).map((r,i)=>visible(s,a,r)?'<strong>'+castLabel(s,r,i)+'</strong>':'').join('')
+ return '<h1>'+show(a.title)+'</h1>'+block('Content notice',noticeFor(a,s.round.interaction))+(cast?'<div class="roles">'+cast+'</div>':'')+
+  block('Materials',a.materials)+block(p?'Instructions':'Scenario',a.description)+(talk?'<p class="talkPrompt">Talk through what you would do first, why, and what you would do next.</p>':'')+block('Known context',a.context)+block(p?'Additional information':'Additional instructions',a.extra)+shared+(t?.board?boardView(s,a,review):'')
 }
 function pageName(s){return s.round.page?'Character Profiles · 2 / 2':'Scenario Overview · 1 / 2'}
 export function refresh(s,turn=false){
@@ -85,9 +96,9 @@ export function activity(s){
  const p=s.floor==='A',review=s.completed.includes(s.active),deb=s.screen==='debrief'
  const clock=!review&&s.settings.timer!=='Off'&&at(s).training?.allowTimer!==false
  return `<section class="reading ${['normal','large','xl'][['Standard','Large','Extra Large'].indexOf(s.settings.textSize)]}">
- <header><small>${p?'Tunnel':label(s.floor)} / ${room(s)} / ${at(s).training?esc(s.active)+' / ':''} ${deb?'Debrief':review?'✓ Completed · Review':p?'Puzzle':'Scenario'}</small>
+ <header><small>${p?'Tunnel':label(s.floor)} / ${room(s)} / ${at(s).training?esc(s.active)+' / ':''} ${deb?'Debrief':review?'✓ Completed · Review':p?'Puzzle':interactionNames[s.round.interaction]}</small>
  ${s.roster.length?button('books','Passports'):''}${button('pause','Pause')}
- ${!p&&!deb?'<div class="pages">'+button('page','<span aria-label="Previous page">◀</span>')+'<b id="pageName" aria-live="polite">'+pageName(s)+'</b>'+button('page','<span aria-label="Next page">▶</span>')+'</div>':''}</header>
+ ${!p&&!deb&&s.round.interaction!=='talk-through'?'<div class="pages">'+button('page','<span aria-label="Previous page">◀</span>')+'<b id="pageName" aria-live="polite">'+pageName(s)+'</b>'+button('page','<span aria-label="Next page">▶</span>')+'</div>':''}</header>
  <article tabindex="0">${body(s)}</article>
  <nav>${clock?'<div class="timer"><b id="clock"></b><button id="tick" data-go="tick">Start</button>'+button('resetTimer','Reset')+'</div>':''}
  ${deb?'':review?button('review','View Debrief','gold'):(diceEnabled(s)?button('dice','Roll Dice'):'')+button('complete','Complete','gold')}

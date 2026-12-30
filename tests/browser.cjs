@@ -57,7 +57,7 @@ const server=require('./server.cjs')
  }
  await p.setViewportSize({width:1280,height:720})
  const move=async i=>{await go('dest',i);await p.waitForTimeout(300)}
- await move(0);await go('dest',0)
+ await move(0);await go('dest',0);await go('begin')
  assert.equal(await p.innerText('article h1'),'<b>Private title</b>')
  assert.equal(await p.locator('article h1 b').count(),0)
  await go('tick');await go('dice');await go('free')
@@ -66,7 +66,7 @@ const server=require('./server.cjs')
  }
  await p.waitForTimeout(1100);await go('dismiss');await go('tick');assert.notEqual(await p.innerText('#clock'),'00:00')
  await go('resetTimer');await go('leave');assert.equal((await state()).completed.length,0)
- await go('dest',0);await reopen();await go('complete')
+ await go('dest',0);await go('begin');await reopen();await go('complete')
  const before=await state()
  assert.deepEqual(before.pending,['2'])
  await reopen();await go('leave');await go('ack');await reopen()
@@ -92,7 +92,6 @@ const server=require('./server.cjs')
    await move(i);await go('dest',i)
    const a=(await state()).activities.find(a=>a.id===(f==='A'?'A'+([0,1,3,4].indexOf(i)+1):'S'+String((Number(f)-1)*4+[0,1,3,4].indexOf(i)+1).padStart(2,'0')))
    assert(!(await p.innerText('main')).replace(a.notice,'').includes(a.title),a.id)
-   if(await p.locator('[data-prep=encounter]:checked').count())await p.selectOption('[data-prep=preference]','ASL')
    await go('begin')
    assert.equal(await p.innerText('article h1'),a.title)
    assert((await p.innerText('article')).includes(a.description))
@@ -182,7 +181,17 @@ const server=require('./server.cjs')
   const actor=document.querySelector('#actor'),a=actor.getBoundingClientRect(),d=document.querySelector('.door[data-i="2"]').getBoundingClientRect()
   return actor.src.includes('01_walk')&&Math.abs(a.left+a.width/2-d.left-d.width/2)<1
  }))
- await click('pause');await entrance('resume')
+ const cueCount=await motion.evaluate(()=>window.cues.length)
+ await click('pause')
+ await motion.evaluate(()=>{
+  window.blackout=false
+  const main=document.querySelector('main')
+  new MutationObserver(()=>{if(main.classList.contains('black'))window.blackout=true}).observe(main,{attributes:true,attributeFilter:['class']})
+ })
+ await click('resume')
+ await motion.waitForSelector('main.floor:not([aria-busy])',{timeout:900})
+ assert.deepEqual(await motion.evaluate(()=>[window.blackout,window.cues.length]),[false,cueCount])
+ console.log('PASS immediate menu resume without blackout or audio restart')
  const walk=async(i,expected)=>{
   const ms=await motion.evaluate(i=>new Promise(resolve=>{
    const marker=document.querySelectorAll('.track i')[i]

@@ -1,6 +1,11 @@
 import {permit,setupTraining,validateConfig} from './training.js'
 // Session-only state lives in roster, records and round. Never attach it to a role definition.
 export const cfg={}
+export const version='0.3.5'
+export const noticeFor=(a,kind)=>kind==='talk-through'&&a.notice==='General role-play'?'General scenario':a.notice
+export const interactionNames={'role-play':'Role-Play','talk-through':'Talk-Through'}
+export const defaultInteraction=a=>a.floor==='A'?'puzzle':'role-play'
+export const validInteraction=(a,kind)=>kind===defaultInteraction(a)||a.floor!=='A'&&kind==='talk-through'
 export const modes=['predetermined','participant choice','facilitator choice','random','freestyle','open-ended']
 export const checks=['context','resource','outcome']
 export const flags=['profiles','randomRoles','prioritize','stickers','achievements','stickerNotice','weighted','downloads','qr','reaction','free',...checks]
@@ -42,8 +47,26 @@ export function migrate(s){
  }
  if(s?.type==='HOTTT-Save'&&s.schema===2&&s.version==='0.2.0'){
   setupTraining(s)
-  if(s.round)Object.assign(s.round,{optional:false,encounter:false,preference:''})
+  if(s.round)s.round.optional=false
   s.version='0.3.0'
+ }
+ if(s?.type==='HOTTT-Save'&&s.schema===2&&s.version==='0.3.0'){
+  // Preserve the authored bank, participation and board state. Old rooms used Role-Play.
+  const upgrade=(x,key)=>{
+   const a=s.activities.find(a=>a.id===key)
+   if(a)x.interaction=defaultInteraction(a)
+  }
+  if(s.round){
+   upgrade(s.round,s.active)
+   delete s.round.encounter
+   delete s.round.preference
+  }
+  for(const x of s.records)upgrade(x,x.activity)
+  for(const x of s.casts)upgrade(x,x.id)
+  for(const x of s.starts){delete x.encounter;delete x.preference}
+  delete s.schedule
+  s.doorRA='';s.drawn=[]
+  s.version=version
  }
  return s
 }
@@ -51,7 +74,7 @@ export function validateOptions(o){
  valid(flags.every(k=>typeof o[k]==='boolean')&&Number.isInteger(o.diceMin)&&Number.isInteger(o.diceMax)&&o.diceMin>=0&&o.diceMin<=o.diceMax&&o.diceMax<=10000,'Dice times must be ordered from 0 to 10000 ms. Check feature switches.')
 }
 // Expand legacy quantities on demand. Keep the original authored content untouched.
-export function roles(a){
+export function roles(a,interaction){
  const slots=[]
  let ra=0,actor=0
  for(const r of a.roles){
@@ -62,6 +85,11 @@ export function roles(a){
     motivations:r.motivations?.length?r.motivations:responder?['Respond to the concern.','Speak with those involved.']:['Describe what happened from your perspective.','Share what you hope will change.'],
     styleMode:r.styleMode||(responder?'freestyle':'open-ended'),interactionStyle:r.interactionStyle||''})
   }
+ }
+ if(interaction==='talk-through'){
+  const leads=slots.filter(r=>r.type==='responding-ra')
+  // Older custom scenarios can contain only actor labels.
+  return leads.length?leads:[{id:'ra1',type:'responding-ra',name:'Responding RA',motivations:[]}]
  }
  return slots.sort((a,b)=>Number(category(b)==='ra')-Number(category(a)==='ra'))
 }
@@ -75,12 +103,19 @@ export function validateFields(a){
  if(a.diceOverrides!==undefined)valid(obj(a.diceOverrides)&&Object.entries(a.diceOverrides).every(([k,tiers])=>checks.includes(k)&&obj(tiers)&&Object.entries(tiers).every(([i,v])=>/^[0-4]$/.test(i)&&obj(v)&&optText(v.title)&&optText(v.text))),'Invalid dice overrides.')
 }
 export function newRound(a,record){
- const cast=record?.cast.slice()||[]
- const list=a.floor==='A'?[]:roles(a)
- return {page:0,optional:!!record&&list.some((r,i)=>a.training?.optionalRoleIds?.includes(r.id)&&cast[i]),preference:'',encounter:false,cast:list.length?list.map((_,i)=>cast[i]||''):cast,styles:list.map(r=>r.styleMode==='predetermined'?r.interactionStyle:r.styleMode==='freestyle'?'freestyle':''),
+ const cast=record?.cast.slice()||[],interaction=record?.interaction||defaultInteraction(a)
+ const list=a.floor==='A'?[]:roles(a,interaction)
+ return {interaction,page:0,optional:!!record&&list.some((r,i)=>a.training?.optionalRoleIds?.includes(r.id)&&cast[i]),cast:list.length?list.map((_,i)=>cast[i]||''):cast,styles:list.map(r=>r.styleMode==='predetermined'?r.interactionStyle:r.styleMode==='freestyle'?'freestyle':''),
   reactions:list.map(()=>''),pinned:list.map(()=>false),result:null}
 }
+export function switchInteraction(a,round,kind){
+ if(!validInteraction(a,kind)||round.interaction===kind||a.floor==='A')return
+ // Responders always come first. Discard actor slots when changing format.
+ const leads=roles(a).filter(r=>r.type==='responding-ra').length
+ Object.assign(round,newRound(a,{interaction:kind,cast:round.cast.slice(0,leads)}))
+}
 export function beginStyles(a,round,s){
+ if(round.interaction==='talk-through')return
  roles(a).forEach((r,i)=>{if(r.styleMode==='random'&&!round.styles[i]&&permit(s,a,'reaction',i))round.styles[i]=pick(cfg.styles).id})
 }
 export const recordFor=(s,a)=>s.records.find(x=>x.activity===a.id)
@@ -101,18 +136,36 @@ export function history(s,p){
   const i=x.cast.indexOf(p.id)
   if(i<0)return []
   const a=s.activities.find(a=>a.id===x.activity)
-  const role=a.floor==='A'?null:roles(a)[i]
-  return [{a,role,kind:role?category(role):'puzzle',sticker:x.sticker}]
+  const role=a.floor==='A'?null:roles(a,x.interaction)[i]
+  return [{a,role,interaction:x.interaction,kind:role?category(role):'puzzle',sticker:x.sticker}]
  })
 }
 export function counts(s,p){
  const rows=history(s,p),count=k=>rows.filter(x=>x.kind===k).length
  return {ra:count('ra'),actor:count('actor'),puzzle:count('puzzle'),total:rows.length,floors:new Set(rows.map(x=>x.a.floor).filter(f=>f!=='A')).size}
 }
-export function assignRandom(s,a,cast){
+// A draw is an invitation. Only a confirmed participation record earns RA credit.
+export function doorPool(s){
+ if(!s.settings.profiles||s.floor==='A')return []
+ const active=s.roster.filter(p=>p.active)
+ let pool=active.filter(p=>!s.drawn.includes(p.id))
+ if(!pool.length)pool=active
+ if(pool.length>1)pool=pool.filter(p=>p.id!==s.doorRA)
+ const turns=pool.map(p=>counts(s,p).ra)
+ const min=Math.min(...turns)
+ return pool.filter((_,i)=>turns[i]===min)
+}
+export function drawDoorRA(s){
+ const p=pick(doorPool(s))
+ if(!p)return
+ if(s.drawn.includes(p.id))s.drawn=[]
+ s.drawn.push(p.id);s.doorRA=p.id
+ return p
+}
+export function assignRandom(s,a,cast,round=s.round){
  const used=new Set(cast)
- return roles(a).map((r,i)=>{
-  if(a.training?.optionalRoleIds?.includes(r.id)&&!s.round?.optional)return ''
+ return roles(a,round?.interaction).map((r,i)=>{
+  if(a.training?.optionalRoleIds?.includes(r.id)&&!round?.optional)return ''
   if(cast[i])return cast[i]
   let options=s.roster.filter(p=>p.active&&!used.has(p.id))
   if(s.settings.prioritize){
@@ -135,10 +188,11 @@ export function recalculate(s){
   p.badges=cfg.badges.filter(b=>b.requires&&b.enabled&&s.settings.achievements&&Object.entries(b.requires).every(([key,min])=>n[key]>=min)).map(b=>b.id)
  }
 }
-export function record(s,a,cast){
+export function record(s,a,cast,interaction=defaultInteraction(a)){
+ valid(validInteraction(a,interaction)&&(a.floor==='A'||cast.length===roles(a,interaction).length),'Check the participation format and roles.')
  valid(unique(cast.filter(Boolean))&&cast.every(x=>!x||person(s,x)),'Assign each person only once.')
  const sticker=stickerFor(a)
- const row={activity:a.id,cast:[...cast],sticker:s.settings.stickers&&sticker?.enabled?sticker.id:''}
+ const row={activity:a.id,interaction,cast:[...cast],sticker:s.settings.stickers&&sticker?.enabled?sticker.id:''}
  s.records=s.records.filter(x=>x.activity!==a.id)
  s.records.push(row)
  recalculate(s)
@@ -148,12 +202,13 @@ export function validateSession(s){
  const people=s.roster
  valid(Array.isArray(people)&&people.length<=cfg.people.maximum&&people.every(p=>id(p?.id)&&str(p.name)&&p.name.trim()&&p.name.length<=64&&Number.isInteger(p.color)&&cfg.people.colors[p.color]&&typeof p.active==='boolean'&&[p.stickers,p.badges].every(xs=>Array.isArray(xs)&&xs.every(id)))&&unique(people.map(p=>p.id)),'Invalid roster or participant colors.')
  valid(typeof s.rosterReady==='boolean'&&(s.sessionDate===null||str(s.sessionDate)&&/^\d{4}-\d\d-\d\d$/.test(s.sessionDate)&&Number.isFinite(Date.parse(s.sessionDate))&&new Date(s.sessionDate).toISOString().slice(0,10)===s.sessionDate),'Invalid training session date.')
- const castOK=(a,x)=>Array.isArray(x)&&unique(x.filter(Boolean))&&x.every(v=>v===''||person(s,v))&&(a.floor==='A'||x.length===roles(a).length)
- valid(Array.isArray(s.records)&&s.records.every(row=>s.completed.includes(row?.activity)&&castOK(s.activities.find(a=>a.id===row.activity),row.cast)&&(row.sticker===''||id(row.sticker)))&&unique(s.records.map(r=>r.activity)),'Invalid participation records.')
+ valid(Array.isArray(s.drawn)&&unique(s.drawn)&&s.drawn.every(k=>person(s,k))&&(s.doorRA===''||person(s,s.doorRA)?.active&&s.drawn.includes(s.doorRA)),'Invalid door draw.')
+ const castOK=(a,x,kind)=>validInteraction(a,kind)&&Array.isArray(x)&&unique(x.filter(Boolean))&&x.every(v=>v===''||person(s,v))&&(a.floor==='A'||x.length===roles(a,kind).length)
+ valid(Array.isArray(s.records)&&s.records.every(row=>s.completed.includes(row?.activity)&&castOK(s.activities.find(a=>a.id===row.activity),row.cast,row.interaction)&&(row.sticker===''||id(row.sticker)))&&unique(s.records.map(r=>r.activity)),'Invalid participation records.')
  const r=s.round
  if(s.active===null){valid(r===null,'Unexpected activity state.');return}
  const a=s.activities.find(a=>a.id===s.active)
- valid(r&&[0,1].includes(r.page)&&castOK(a,r.cast),'Invalid assignment or activity page.')
+ valid(r&&[0,1].includes(r.page)&&castOK(a,r.cast,r.interaction)&&(r.interaction!=='talk-through'||!r.optional&&r.page===0),'Invalid assignment or activity page.')
  const n=a.floor==='A'?0:r.cast.length
  valid([r.styles,r.reactions,r.pinned].every(xs=>Array.isArray(xs)&&xs.length===n)&&r.styles.every(v=>v===''||style(v))&&r.reactions.every(v=>v===''||face(v))&&r.pinned.every(v=>typeof v==='boolean'),'Invalid character settings.')
  const d=r.result

@@ -83,6 +83,7 @@ const bank=require('../examples/example-scenario-pack.json').activities
   await door(a,'Hidden',a.order!==2)
   const html=await p.locator('main').innerHTML()
   for(const secret of [a.title===a.notice?'':a.title,a.summary,a.training.prepTopic,a.badgeId,...a.roles.map(r=>r.characterName)].filter(Boolean))assert(!html.includes(secret),a.id+' leaked '+secret)
+  assert.equal(await p.locator('[data-prep=preference],[data-prep=encounter],[data-schedule],.access').count(),0)
   if(a.notice)assert((await p.innerText('.notice')).includes(a.notice))
   if(a.id==='S11'){await go('randomCast');assert.equal((await get()).round.cast.filter(Boolean).length,2);await p.check('[data-prep=optional]');await go('randomCast')}
   if(a.id==='S13')await go('randomCast')
@@ -94,7 +95,8 @@ const bank=require('../examples/example-scenario-pack.json').activities
   assert.equal(await btn('dice').count(),Number(!!a.training.allowChecks.length))
   assert.equal(await p.locator('#clock').count(),Number(a.training.allowTimer))
   if(a.floor!=='A'){
-   assert(text.includes(a.training.observer))
+   assert(!text.includes(a.training.observer))
+   assert(!text.includes('Practice only.'))
    for(const x of a.training.narrated)assert(text.includes(x.cue))
    await go('page')
    assert.equal(await p.locator('.character').count(),a.roles.length)

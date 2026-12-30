@@ -5,7 +5,6 @@ export function exercise(s){
  const a=at(s),b=a.training?.board
  if(s.completed.includes(a.id))return
  prepare(s,a)
- if(s.round.encounter)s.round.preference='ASL'
  begin(s,a)
  if(!b)return
  s.screen='activity'

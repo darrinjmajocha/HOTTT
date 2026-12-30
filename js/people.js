@@ -1,5 +1,4 @@
-import {cfg,person,roles,nameOf,history,counts,assignRandom,pick,recordFor,newRound,record} from './tabletop.js'
-import {accessPlan} from './training.js'
+import {cfg,interactionNames,noticeFor,person,roles,nameOf,history,counts,assignRandom,pick,recordFor,newRound,record} from './tabletop.js'
 import {at,check,label} from './model.js'
 import {esc,button as b,back,panel,$,modal} from './ui.js'
 import {downloadAll,showPassport,showQR,downloadFile,saveFile} from './passport.js'
@@ -47,42 +46,32 @@ export function corrections(s){
  return panel('Correct Participation','<p>Select a completed activity to change who took part. Corrections update stickers and badges.</p><div class="entries">'+s.activities.map((a,i)=>s.completed.includes(a.id)?b('fix',label(a.floor)+' · '+esc(a.title),'',i):'').join('')+'</div>'+back)
 }
 let correction
-function access(s,a){
- const r=s.round,p=accessPlan(s,a),v=cfg.training.access
- const plan=s.schedule.map((n,i)=>'<label>Encounter '+(i+1)+' <select data-schedule="'+i+'">'+Array.from({length:4},(_,k)=>'<option '+(n===k+3?'selected':'')+'>'+ (k+3)+'</option>').join('')+'</select></label>').join(' ')
- const preference='<label>Fictional resident preference <select data-prep="preference"><option value="">Confirm together</option>'+v.options.map(x=>'<option '+(r.preference===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'
- return '<fieldset class="access"><legend>Access check · Play '+p.play+(p.prior?' · Returning':'')+'</legend><p>Check sightlines, visible alerts, readable text and preferred language. Offer ASL, writing and one speaker at a time. '+esc(v.prompt)+'</p>'+
- '<details id="rotation"><summary>Resident rotation · '+p.count+' of '+v.target+' during plays 3–6</summary>'+plan+'<p>'+esc(v.afterWindow)+'</p></details>'+
- (p.required||p.due?'<p class="notice">'+(p.required?'Needed this play. ':'Scheduled encounter. ')+(p.eligible?'Confirm the fictional resident’s preference.':'Confirm a resident interaction if available or choose another room. The encounter carries forward.')+'</p>':'')+
- (p.eligible?preference+(p.window||p.play>v.window[1]?'<label><input type="checkbox" data-prep="encounter" '+(r.encounter?'checked ':'')+(p.prior||p.required?'disabled':'')+'> Deaf or hard-of-hearing resident encounter</label>':''):'')+'</fieldset>'
+function formatChoice(kind){
+ return '<div class="formatChoice" role="group" aria-label="Interaction type">'+
+  Object.entries(interactionNames).map(([key,label])=>
+   '<button type="button" data-go="interaction" data-i="'+key+'" aria-pressed="'+(kind===key)+'">'+label+
+   '<span>'+(key==='talk-through'?'Responding RAs explain what they would do.':'Assign the responding RAs and any actors.')+'</span></button>'
+  ).join('')+'</div>'
 }
 export function prepChange(s,el){
  const a=at(s),r=s.round,k=el.dataset.prep
- if(el.dataset.schedule!==undefined){
-  const i=+el.dataset.schedule
-  const other=s.schedule.indexOf(+el.value)
-  if(other!==-1)s.schedule[other]=s.schedule[i]
-  s.schedule[i]=+el.value
-  s.schedule.sort((x,y)=>x-y)
-  r.encounter=accessPlan(s,a).encounter
- }else if(k==='preference')r.preference=el.value
- else if(k==='optional'){
+ if(k==='optional'){
   r.optional=el.checked
   if(!r.optional)roles(a).forEach((role,i)=>{if(a.training.optionalRoleIds.includes(role.id))r.cast[i]=''})
-  r.encounter=accessPlan(s,a).encounter
- }else if(k==='encounter')r.encounter=el.checked
- else if(k==='reportRepo')s.reportRepo=el.checked
+ }else if(k==='reportRepo')s.reportRepo=el.checked
 }
 export function assignment(s,fix=false){
  const a=fix?correction.a:at(s),cast=fix?correction.cast:s.round.cast
  const people=fix?s.roster:s.settings.profiles?active(s):[]
- const puzzle=a.floor==='A',list=roles(a),t=a.training,optional=t?.optionalRoleIds||[]
+ const kind=(fix?correction:s.round).interaction,talk=kind==='talk-through'
+ const puzzle=a.floor==='A',list=roles(a,kind),t=a.training,optional=talk?[]:t?.optionalRoleIds||[]
  const visible=fix||s.settings.visibility!=='Hidden'
  const title=fix?'Correct participation':puzzle?'Puzzle participants':'Participants needed'
  const leads=list.filter(r=>r.type==='responding-ra').length
  const min=list.length-optional.length
- const preview=(a.notice?'<p class="notice">Content notice · '+esc(a.notice)+'</p>':'')+(visible?'<h2>'+esc(a.title)+'</h2>':'')+(s.settings.visibility==='Title and Summary'?'<p>'+esc(a.summary)+'</p>':'')
- const needs=puzzle?'<p>Whole room · Propose, check and operate in turns.</p>':'<p>'+min+(optional.length?'–'+list.length:'')+' participants · '+leads+' responding RA'+(leads===1?'':'s')+' · '+(min-leads)+' actor'+(min-leads===1?'':'s')+' · '+optional.length+' optional · '+(t?.narrated?.length||0)+' RC narrated</p>'
+ const preview=(a.notice?'<p class="notice">Content notice · '+esc(noticeFor(a,kind))+'</p>':'')+(visible?'<h2>'+esc(a.title)+'</h2>':'')+(s.settings.visibility==='Title and Summary'?'<p>'+esc(a.summary)+'</p>':'')
+ const mode=puzzle?'':fix?'<p>'+interactionNames[kind]+'</p>':formatChoice(kind)
+ const needs=talk?'<p>'+leads+' responding RA'+(leads===1?'':'s')+' · No actors needed</p>':puzzle?'<p>Whole room · Propose, check and operate in turns.</p>':'<p>'+min+(optional.length?'–'+list.length:'')+' participants · '+leads+' responding RA'+(leads===1?'':'s')+' · '+(min-leads)+' actor'+(min-leads===1?'':'s')+' · '+optional.length+' optional · '+(t?.narrated?.length||0)+' RC narrated</p>'
  const option=!fix&&optional.length?'<label><input type="checkbox" data-prep="optional" '+(s.round.optional?'checked':'')+'> Include optional resident if contacted · confirm interaction before counting</label>':''
  const choices=puzzle?
   '<div class="choiceGrid">'+people.map(p=>'<label><input type="checkbox" data-puzzle="'+esc(p.id)+'" '+(cast.includes(p.id)?'checked':'')+'>'+personTag(s,p)+'</label>').join('')+'</div>':
@@ -92,12 +81,11 @@ export function assignment(s,fix=false){
    return '<label class="member"><b>'+text+' · '+(i+1)+'</b>'+personTag(s,person(s,cast[i]))+
     '<select data-cast="'+i+'" aria-label="'+text+' '+(i+1)+'"><option value="">Untracked / facilitator</option>'+people.map(p=>'<option value="'+esc(p.id)+'" '+(cast[i]===p.id?'selected':cast.includes(p.id)?'disabled':'')+'>'+esc(nameOf(s,p))+(p.active?'':' (inactive)')+'</option>').join('')+'</select></label>'
   }).join('')
- return panel(title,preview+(fix?'':needs+'<p>Pass, observe, pause or step out at any time. Leave open roles untracked or have the RC cover them.</p>'+option)+
+ return panel(title,preview+mode+(fix?'':needs+'<p>Pass, observe, pause or step out at any time. Leave untracked roles blank.</p>'+option)+
  (!fix&&!puzzle&&people.length<min?'<p>Fewer participants than roles.</p>':'')+
- (people.length?choices+'<nav>'+(puzzle?b('everyone','Select all active'):s.settings.randomRoles?b('randomCast','Randomly fill open roles'):'')+b('clearCast','Clear assignments')+'</nav>':'<p>Playing without tracking.</p>')+
- (t&&!fix&&!puzzle?access(s,a):'')+
+ (people.length?choices+'<nav>'+(puzzle?b('everyone','Select all active'):s.settings.randomRoles?b('randomCast',talk?'Randomly fill RA slots':'Randomly fill open roles'):'')+b('clearCast','Clear assignments')+'</nav>':'<p>Playing without tracking.</p>')+
  (!fix&&t?.board?.extension?'<label><input data-prep="reportRepo" type="checkbox" '+(s.reportRepo?'checked':'')+'> Offer optional extra round</label>':'')+
- '<nav>'+back+(fix?b('saveCast','Save corrections','gold'):b('begin',puzzle?'Begin Puzzle':'Begin Scenario','gold'))+'</nav>',
+ '<nav>'+back+(fix?b('saveCast','Save corrections','gold'):b('begin',puzzle?'Begin Puzzle':talk?'Begin Talk-Through':'Begin Scenario','gold'))+'</nav>',
  fix?label(a.floor):puzzle?'Tunnel / Machine '+[1,2,0,3,4][s.pos]:'Room '+s.floor+'-'+[1,2,0,3,4][s.pos])
 }
 export function castChange(s,fix,el){
@@ -137,28 +125,29 @@ export async function action(id,i,{s,page,save,render,navigate,ask,back,resume,i
   }else Object.assign(p,{name,color})
   refresh();$('main #nickname')?.focus();return
  }
- case 'removePerson':return ask('Remove '+esc(p.name)+'?','Remove this participant from the roster?',()=>{s.roster.splice(i,1);refresh()},'Remove')
+ case 'removePerson':return ask('Remove '+esc(p.name)+'?','Remove this participant from the roster?',()=>{s.roster.splice(i,1);s.drawn=s.drawn.filter(id=>id!==p.id);if(s.doorRA===p.id)s.doorRA='';refresh()},'Remove')
  case 'active':
   p.active=!p.active
+  if(!p.active&&s.doorRA===p.id)s.doorRA=''
   if(!p.active&&s.screen==='assignment')s.round.cast=s.floor==='A'?s.round.cast.filter(x=>x!==p.id):s.round.cast.map(x=>x===p.id?'':x)
   refresh();return
- case 'history':return modal('Participation',personTag(s,p)+'<ul>'+history(s,p).map(({a,role})=>'<li>'+label(a.floor)+' · '+esc(a.title)+' — '+esc(role?.name||'Puzzle')+'</li>').join('')+'</ul>'+(!history(s,p).length?'<p>No recorded activities yet.</p>':''),availableActions(s,i)+b('dismiss','Back'))
+ case 'history':return modal('Participation',personTag(s,p)+'<ul>'+history(s,p).map(({a,role,interaction})=>'<li>'+label(a.floor)+' · '+esc(a.title)+' — '+esc(role?.name||'Puzzle')+(interaction==='talk-through'?' · Talk-Through':'')+'</li>').join('')+'</ul>'+(!history(s,p).length?'<p>No recorded activities yet.</p>':''),availableActions(s,i)+b('dismiss','Back'))
  case 'skip':case 'startRoster':
   if(id==='startRoster'&&$('main #nickname')?.value.trim())await action('join',0,{s,page,save,render})
   if(id==='startRoster'&&!active(s).length)return info('Add a participant or choose Play without roster.')
   s.settings.profiles=id!=='skip';s.rosterReady=true;save();return resume()
  case 'fix':{
   const a=s.activities[i]
-  correction={a,cast:newRound(a,recordFor(s,a)).cast}
+  correction={a,...newRound(a,recordFor(s,a))}
   return navigate('correction')
  }
  case 'saveCast':
-  record(s,correction.a,correction.cast)
+  record(s,correction.a,correction.cast,correction.interaction)
   if(s.active===correction.a.id)s.round.cast=[...correction.cast]
   save();return back()
  case 'everyone':case 'clearCast':case 'randomCast':{
   const target=fix?correction:s.round,a=fix?correction.a:at(s)
-  target.cast=id==='everyone'?active(s).map(p=>p.id):id==='randomCast'?assignRandom(s,a,target.cast):a.floor==='A'?[]:roles(a).map(()=>'')
+  target.cast=id==='everyone'?active(s).map(p=>p.id):id==='randomCast'?assignRandom(s,a,target.cast,target):a.floor==='A'?[]:roles(a,target.interaction).map(()=>'')
   return refresh()
  }
  case 'passport':return showPassport(s,p)

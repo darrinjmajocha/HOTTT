@@ -1,8 +1,21 @@
-.access,.brief,.board{border:2px solid #726182;background:#211d36;padding:.8em;margin:1em 0}
-.access label,.access details,dialog:has([data-credit]) label{display:block;margin:.5em 0}
-.access summary,.sim,.statusLine,.brief h3,.verify p{color:var(--mint)}
+.brief,.board{border:2px solid #726182;background:#211d36;padding:.8em;margin:1em 0}
+dialog:has([data-credit]) label{display:block;margin:.5em 0}
+.statusLine,.brief h3,.verify p{color:var(--mint)}
 .brief h3:first-child,.board>p:first-child{margin-top:0}
 .brief p{margin:.35em 0}
+.formatChoice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.8rem;margin:1rem 0}
+.formatChoice button{text-align:left;font-size:1.1rem}
+.formatChoice button[aria-pressed=true]{background:#17383e;border-color:var(--mint);color:var(--mint);box-shadow:inset 0 -.2em #0d2126,0 .22em #100e20}
+.formatChoice button[aria-pressed=true]:before{content:"✓ ";color:var(--mint)}
+.formatChoice span{display:block;color:var(--cream);margin-top:.4em;font:1rem/1.4 system-ui}
+.talkPrompt{border-left:.22em solid var(--mint);padding:.55em .8em;background:#211d36}
+.styleResult{color:var(--mint);font-size:1.45em;margin:1em auto .5em}
+.doorLead{display:flex;align-items:center;flex-wrap:wrap;gap:.4em;justify-content:center}
+.doorLead strong{color:var(--mint);overflow-wrap:anywhere}
+.doorLead button{font-size:.75rem;padding:.4em .7em}
+.hall:has(.doorLead) footer{gap:.35rem;padding-top:.65rem}
+.hall nav{gap:.55em}
+@media(max-width:760px){.hall nav button{padding:.6em;font-size:.82rem}}
 .board,.brief{font-size:.91em}
 .boardTools,.tray,.deckRow{display:flex;gap:.55em;flex-wrap:wrap;margin:.7em 0}
 .statusLine{background:#17132a;border-left:5px solid var(--mint);padding:.45em .65em;font-weight:bold}
@@ -31,7 +44,7 @@
 .board .phrase{padding:.24em .35em;margin:.12em .05em}
 .verify{padding:.4em 0}
 .verify button{margin:.3em}
-.board :focus-visible,.reading :focus-visible,.access :focus-visible{outline:3px solid white;outline-offset:2px}
+.board :focus-visible,.reading :focus-visible,.formatChoice :focus-visible{outline:3px solid white;outline-offset:2px}
 .board :focus,.board .tile{scroll-margin:5rem 0 1rem}
 .reading header small{max-width:100%}
 .reading .roles strong,.reading .tag,.character,.pages,.match b,.deckRow label{min-width:0;overflow-wrap:anywhere}

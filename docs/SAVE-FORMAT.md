@@ -4,7 +4,7 @@ Each slot is a separate JSON object in localStorage. The key contains HOTTT, the
 
 | Fields | Meaning |
 | --- | --- |
-| type, schema, version | HOTTT-Save, integer 2, application 0.3.0 |
+| type, schema, version | HOTTT-Save, integer 2, application 0.3.5 |
 | name, created, lastPlayed | Display name and ISO dates. Last played is null before Play |
 | settings, activities | Per-slot preferences and complete training records |
 | seed, rooms | Null seed and empty object before play. Then an unsigned 32-bit seed and four ordered IDs per floor |
@@ -25,11 +25,12 @@ Use Export Save for backups. Import Save validates before replacement. File Sele
 
 Schema 2 keeps the same path and four slot keys. The 0.2.0 migration initializes the new fields in memory. Only new slots receive the approved bank automatically. To adopt it, export a backup, open Scenario Management, choose Restore Default Content, read the preview and confirm. A similarly numbered legacy sticker cannot award a new story.
 
-- `starts` stores distinct reviewed story IDs in first-play order, fictional encounter flags and preferred communication options. `schedule` stores two target plays, and `verified` records the session checklist.
-- `round` keeps active cast, page, optional role, access choices and temporary cues. `casts` remembers unfinished assignments after returning to the floor. Disabled or disallowed checks cannot be restored.
+- `starts` stores the IDs of distinct reviewed stories in first-play order. The 0.3.0 migration retires the communication schedule and fictional preferences, retaining the IDs, progress, original bank, existing assignments, cues, records and board moves. `verified` stores the opening RC checklist.
+- `round`, `casts` and `records` carry an `interaction` value of `role-play`, `talk-through` or `puzzle`. Older story records default to Role-Play. Talk-Through stores just the responding slots. This also determines which assignments appear in corrections and reviews.
+- `doorRA` is the pending responder ID or an empty string. `drawn` lists IDs already invited this rotation. Each slot saves its own selection. These fields stay out of packs and passports. Only confirmed records count for participation.
 - `boards` is keyed by activity ID. It stores shuffled indices, choices, placements, attempts, attendance path, discussion and RC confirmations, optional report edits and up to 24 undo states. `reportRepo` controls the offer. Use only fictional text in proposals. Portable saves can include these proposals. Reusable packs and passports exclude them.
 - `localDeck` stays in browser storage. Export strips this deck, its matches and undo history and sets `missingDeck`. Transferred A4 credit remains valid. For unfinished play, use Practice or enter the approved deck again and restart A4.
-- Reset Completion clears records, board state, temporary assignments, activity starts and scheduling choices. Material replacements remove affected history. Enabled and order changes alone keep credit.
+- Reset Completion clears records, board state, temporary assignments, activity starts, pending RA and invitation rotation. Material replacements remove affected history. Enabled and order changes alone keep credit.
 
 ## Migration
 

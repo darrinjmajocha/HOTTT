@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.5 · Room formats and responder selection
+
+- Choose Role-Play or Talk-Through during scenario preparation. Carry the format through saves, corrections and review.
+- Roll for an active RA to choose a door, with rerolls, editable lead assignments and a per-slot rotation.
+- Show random interaction style results for two seconds and return directly from the menu without restarting floor music.
+- Remove per-room access prompts, observer panels and the practice footer. Keep older slots and scenario packs usable.
+
 ## 0.3.0 · Scenarios and Tunnel
 
 - Installed review 04, the 24 activity PNGs, public badge mapping and schema 2 example pack.
