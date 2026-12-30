@@ -11,7 +11,8 @@ export const diceEnabled=s=>['free',...Object.keys(cfg.dice)].some(k=>permit(s,a
 const guidance=(s,a)=>a.training?'<p>State an action and goal first. Give known facts and essential help freely. Never roll for access, safety, consent, privacy, policy or reporting. '+esc(s.round.interaction==='talk-through'&&/reaction/i.test(a.training.rollHint||'')?'':a.training.rollHint||'')+'</p>':''
 function title(s,i){
  const r=roles(at(s))[i]
- return r?personTag(s,person(s,s.round.cast[i]))+' · '+esc(r.name)+(r.characterName?' · '+esc(r.characterName):' '+(Number(i)+1)):'Open reaction'
+ const tag=personTag(s,person(s,s.round.cast[i]))
+ return r?(tag?tag+' · ':'')+esc(r.name)+(r.characterName?' · '+esc(r.characterName):' '+(Number(i)+1)):'Open reaction'
 }
 function menu(s){
  const a=at(s)
@@ -24,7 +25,7 @@ function result(s){
  const again=b('again','Roll Again')
  if(kind==='reaction'){
   const f=face(value)
-  const targets=target<0&&s.floor!=='A'?'<label>Apply to <select id="target"><option value="-1">Choose a character</option>'+roles(at(s)).map((r,i)=>'<option value="'+i+'">'+esc(((person(s,s.round.cast[i])&&nameOf(s,person(s,s.round.cast[i])))||r.characterName||'Untracked')+' · '+r.name+' '+(i+1))+'</option>').join('')+'</select></label>':''
+  const targets=target<0&&s.floor!=='A'?'<label>Apply to <select id="target"><option value="-1">Choose a character</option>'+roles(at(s)).map((r,i)=>'<option value="'+i+'">'+esc(((person(s,s.round.cast[i])&&nameOf(s,person(s,s.round.cast[i])))||r.characterName||'Character')+' · '+r.name+' '+(i+1))+'</option>').join('')+'</select></label>':''
   return modal('Reaction Check','<div class="readingDie">'+title(s,target)+'<div id="die">'+icon(f)+'</div><h2>'+esc(f.name)+'</h2><p>'+esc(f.description)+'</p><p>'+esc(f.direction)+'</p>'+targets+'</div>',
    (s.floor==='A'?'':b('applyFace','Apply to Character','gold',target))+again+b('manualFace','Choose Manually','',target)+dismiss)
  }

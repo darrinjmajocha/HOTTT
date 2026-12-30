@@ -1,6 +1,6 @@
 # HOTTT · Hands On Training Tabletop
 
-**Version 0.3.5 · Role-Play, Talk-Through and RA door selection**
+**Version 0.3.2 · Discussion badges and Talk-Through profiles**
 
 HOTTT is a facilitator-led residence life exercise for RIT. One operator projects the game for the room. A new slot includes 20 fictional scenarios and four interactive boards. Participants can sign, speak, write, point, observe or pass. The Residence Coordinator (RC) operates the controls and decides when to close each activity.
 
@@ -8,23 +8,25 @@ HOTTT is a facilitator-led residence life exercise for RIT. One operator project
 
 1. Verify current local contacts, duty and emergency procedures, reporting wording, event timelines, attendance methods, access needs and any staff list off the projector. Keep the separately supplied RC cards on the facilitator’s device. All calls, reports and check-ins in play are fictional.
 2. Choose a fresh slot to try the approved bank. To adopt it in an older file, first **Export Save**, then choose **Scenario Management → Restore Default Content**. Review the impact before applying. Unchanged entries keep credit. Replacing the old samples clears their credit. Cancel leaves the file alone.
-3. Select Play. Add up to 16 aliases or play without tracking. Read the “Say or sign” opening, confirm the RC checklist and review Help whenever needed. Check the projected display and sightlines. Test a board and a backup before the group arrives.
+3. Select Play. Add up to 16 aliases or choose Play without roster. Reopen the welcome instructions from the session menu whenever needed. Check the projected display and sightlines. Test a board and a backup before the group arrives.
 
 ## Operator walkthrough
 
 On a numbered floor, use **Roll for RA** with an active roster to invite someone to choose a door. The draw prioritizes people who have yet to respond. Reroll or clear the pick if someone passes. You can also select a door directly.
 
-Select a door to walk, then select it again for preparation. Hidden mode shows a topic notice and counts. The person drawn appears in the first RA slot. Change that assignment freely. Choose **Role-Play** to keep the cast and character cards, or **Talk-Through** to have only the responding RAs explain their next steps. The choice belongs to that room. Both formats work without a roster. Select Begin to see the ID, then use it to find the separate RC card. A shuffled door number can differ from the story ID. The elevator starts with Floor 1 and the Tunnel open.
+Select a door to walk, then select it again for preparation. Hidden mode shows a topic notice and lists each role individually. The person drawn appears in the first RA slot. Change that assignment freely. Choose **Role-Play** to assign the cast, or **Talk-Through** to have only the responding RAs explain their next steps. The choice belongs to that room. Both formats work without a roster. Select Begin to see the ID, then use it to find the separate RC card. A shuffled door number can differ from the story ID. The elevator starts with Floor 1 and the Tunnel open.
 
 - **Ordinary room** · In S01 use Scenario Overview, then Character Profiles. Give known facts freely. Ask for the action and goal before offering a permitted check. An actor may request a reaction cue.
-- **Talk-Through** · Choose this format in a room such as S02. Select the two responding RAs and ask what they would do and why. No actor needs to portray the resident. Complete and confirm participation as usual.
+- **Talk-Through** · Choose this format in a room such as S02. Select the two responding RAs and ask what they would do and why. Use the arrows to read Rachel’s profile on page 2. No actor, style roll or reaction roll is needed. Complete and confirm participation as usual.
 - **Guided scene** · In S12 cast the two leads and Lena. The RC narrates Eli. Keep the scene untimed, simulate contact and allow a pause or a pass.
 - **Round and Round** · Select each card and an urgency column. Move cards freely. Discuss all ten placements and confirm the discussion. Every arrangement is valid.
 - **Program Precipice** · Choose QR or Manual. Arrange the before-event sequence and place both concurrent tasks during the event. Manual attendance also requires follow-up. Switch paths to compare, then Check and confirm.
-- **Submission Shuffle** · Choose a system and action for each task, Check and retry or explicitly review unresolved rows. Play or skip Report Repo. In the optional round select phrases and discuss repairs, then close it at any time. It shares the original sticker.
+- **Submission Shuffle** · Choose a system and action for each task, Check and retry or explicitly review unresolved rows. Play or skip Report Repo. In the optional round select phrases and discuss repairs, then close it at any time. It shares the original badge.
 - **Leadership Line-Up** · Use the fictional Practice clues or enter approved local display labels in a private setting before projection. Match cards, Check and discuss referrals. Resetting the deck clears only that board’s moves.
 
 For each board rotate proposers, checkers and the operator. Use Undo to go back or confirm Reset to start the board over. After the exercise the RC selects Complete and confirms who participated. Uncheck anyone who passed. Read the debrief and return for the checkmark and unlocks. Re-enter for read-only review. Leaving early earns nothing. Pause gives access to settings, backups and the session menu. Use Menu → Resume to return directly to the same floor with music uninterrupted.
+
+To recognize discussion contributions, open **Passports → Award Badges** on the debrief. Select one or more people and choose **Save badges**. To revisit a previous discussion, use **Session Summary → Award Badges**. These badges leave assigned turns, achievements and the RA rotation unchanged.
 
 Use Tab, Shift+Tab or arrows to focus buttons, Enter or Space to activate, Esc to go back and F for fullscreen where supported. Focus the reading area to scroll. Both system and slot reduced motion suppress animation.
 
@@ -32,7 +34,7 @@ Use Tab, Shift+Tab or arrows to focus buttons, Enter or Space to activate, Esc t
 
 - [Character guide](docs/CHARACTER-GUIDE.md) covers the RA draw, interaction types, casting, aliases and corrections.
 - [Dice guide](docs/DICE-GUIDE.md) describes check limits, interpretations and reaction weights.
-- [Badge guide](docs/BADGE-GUIDE.md) and [asset manifest](docs/ASSET-MANIFEST.md) map all sticker PNGs.
+- [Badge guide](docs/BADGE-GUIDE.md) and [asset manifest](docs/ASSET-MANIFEST.md) map all badge PNGs.
 - [Passport guide](docs/PASSPORT-GUIDE.md) covers Session Summary, corrections, CSV, PNG, PDF, ZIP and individual QR snapshots.
 - [Save format](docs/SAVE-FORMAT.md) explains migration, local decks and portable files.
 
@@ -62,7 +64,7 @@ Keep the existing relative-path Pages setup. Review changes on a branch, inspect
 | config/audio.json, assets/audio | Per-track files, alternative codecs, loop samples or seconds, fades and replaceable effects |
 | data, examples | Twenty approved scenarios, four boards and an importable complete pack |
 | config/participants.json, interaction-styles.json, dice.json, reactions.json | Roster, behavioral choices and checks |
-| config/badges.json, passports.json | Sticker catalog, award thresholds, passport appearance and QR availability |
+| config/badges.json, passports.json | Badge catalog, award thresholds, passport appearance and QR availability |
 | vendor | Local QR, PDF and ZIP libraries with licenses |
 | js, css | Main controller, model and validation, storage, menus, editor, hall, activity, audio, shared controls and styling |
 | docs, tests | Owner guides, test results, optional development checks |

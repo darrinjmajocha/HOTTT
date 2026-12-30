@@ -8,7 +8,7 @@ const earned=d=>d.codes.map(code=>cfg.badges.find(x=>x.code===code))
 export function snapshot(s,p){
  const {ra,actor,puzzle}=counts(s,p)
  return {name:nameOf(s,p),color:p.color,session:s.name,date:s.sessionDate||localDate(),ra,actor,puzzle,
-  codes:[...p.stickers,...p.badges].map(id=>badge(id)?.code).filter(Boolean)}
+  codes:[...p.activityBadges,...p.badges].map(id=>badge(id)?.code).filter(Boolean)}
 }
 // A strict allowlist deliberately excludes file names, role text and roster IDs.
 export function encode(d){
@@ -36,7 +36,7 @@ export function showQR(s,p){
  url.hash='p='+encode(snapshot(s,p))
  const qr=qrcode(0,'M')
  qr.addData(url.href,'Byte');qr.make()
- modal('Scan for your passport','<div class="qr"><span class="tag"><i class="person" style="--person:'+cfg.people.colors[p.color].hex+'"></i>'+esc(nameOf(s,p))+'</span><a href="'+esc(url.href)+'" target="_blank" rel="noopener" aria-label="Open passport in new tab">'+qr.createSvgTag({cellSize:6,margin:24,scalable:true})+'</a><p>Anyone with this link can see this snapshot. Scan again after earning more stickers.</p></div>',b('dismiss','Back'))
+ modal('Scan for your passport','<div class="qr"><span class="tag"><i class="person" style="--person:'+cfg.people.colors[p.color].hex+'"></i>'+esc(nameOf(s,p))+'</span><a href="'+esc(url.href)+'" target="_blank" rel="noopener" aria-label="Open passport in new tab">'+qr.createSvgTag({cellSize:6,margin:24,scalable:true})+'</a><p>Anyone with this link can see this snapshot. Scan again after earning more badges.</p></div>',b('dismiss','Back'))
 }
 const images=new Map()
 function image(path){
@@ -47,7 +47,7 @@ function image(path){
  return images.get(path)
 }
 export function description(d){
- return d.name+' · '+d.session+' · '+d.date+' · '+(d.ra+d.actor+d.puzzle)+' activities · '+d.ra+' responding RA · '+d.actor+' acting · '+d.puzzle+' puzzles. '+earned(d).map(x=>x.name).join(', ')
+ return d.name+' · '+d.session+' · '+d.date+' · '+(d.ra+d.actor+d.puzzle)+' assigned turns · '+d.ra+' responding RA · '+d.actor+' acting · '+d.puzzle+' puzzles. '+earned(d).map(x=>x.name).join(', ')
 }
 export async function draw(d){
  const {paper,ink,accent,border,title}=cfg.passports
@@ -74,7 +74,7 @@ export async function draw(d){
  text(d.name,662,242,54,ink,868)
  text(d.session+'   /   '+d.date,662,297,33,border,870)
  rect(62,342,1076,94,ink)
- ;[[d.ra+d.actor+d.puzzle,'Activities'],[d.ra,'Responding RA'],[d.actor,'Acting'],[d.puzzle,'Puzzles']].forEach(([n,label],i)=>{
+ ;[[d.ra+d.actor+d.puzzle,'Assigned turns'],[d.ra,'Responding RA'],[d.actor,'Acting'],[d.puzzle,'Puzzles']].forEach(([n,label],i)=>{
   text(n,196+269*i,384,40,accent,220,true);text(label,196+269*i,418,24,paper,244,true)
  })
  async function stamp(b,x,y,w){
@@ -91,7 +91,7 @@ export async function draw(d){
   text(f==='A'?'Tunnel':'Floor '+f,150,y+14,30,border,176,true)
   for(const [j,b] of cfg.badges.filter(b=>b.floor===f).entries())await stamp(b,351+224*j,y,210)
  }
- rect(62,1294,1076,55,border);text('Participation badges',600,1333,32,paper,1000,true)
+ rect(62,1294,1076,55,border);text('Achievements',600,1333,32,paper,1000,true)
  for(const [i,b] of cfg.badges.filter(x=>x.requires).entries())await stamp(b,150+180*i,1425,164)
  return canvas
 }

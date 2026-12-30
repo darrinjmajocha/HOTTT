@@ -1,14 +1,14 @@
 import {permit,setupTraining,validateConfig} from './training.js'
 // Session-only state lives in roster, records and round. Never attach it to a role definition.
 export const cfg={}
-export const version='0.3.5'
+export const version='0.3.2'
 export const noticeFor=(a,kind)=>kind==='talk-through'&&a.notice==='General role-play'?'General scenario':a.notice
 export const interactionNames={'role-play':'Role-Play','talk-through':'Talk-Through'}
 export const defaultInteraction=a=>a.floor==='A'?'puzzle':'role-play'
 export const validInteraction=(a,kind)=>kind===defaultInteraction(a)||a.floor!=='A'&&kind==='talk-through'
 export const modes=['predetermined','participant choice','facilitator choice','random','freestyle','open-ended']
 export const checks=['context','resource','outcome']
-export const flags=['profiles','randomRoles','prioritize','stickers','achievements','stickerNotice','weighted','downloads','qr','reaction','free',...checks]
+export const flags=['profiles','randomRoles','prioritize','activityBadges','achievements','badgeNotice','weighted','downloads','qr','reaction','free',...checks]
 const str=v=>typeof v==='string'
 const id=v=>str(v)&&/^[A-Za-z][\w-]*$/.test(v)
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)
@@ -66,6 +66,24 @@ export function migrate(s){
   for(const x of s.starts){delete x.encounter;delete x.preference}
   delete s.schedule
   s.doorRA='';s.drawn=[]
+  s.version='0.3.1'
+ }
+ // The first 0.3.1 build was distributed with the version string 0.3.5.
+ if(s?.type==='HOTTT-Save'&&s.schema===2&&['0.3.1','0.3.5'].includes(s.version)){
+  const rename=(obj,old,key)=>{
+   if(Object.hasOwn(obj,old)){
+    obj[key]??=obj[old]
+    delete obj[old]
+   }
+  }
+  rename(s.settings,'stickers','activityBadges')
+  rename(s.settings,'stickerNotice','badgeNotice')
+  for(const p of s.roster)rename(p,'stickers','activityBadges')
+  for(const row of s.records){
+   rename(row,'sticker','activityBadge')
+   row.contributors=[]
+  }
+  delete s.verified
   s.version=version
  }
  return s
@@ -94,7 +112,7 @@ export function roles(a,interaction){
  return slots.sort((a,b)=>Number(category(b)==='ra')-Number(category(a)==='ra'))
 }
 export function validateFields(a){
- valid(optText(a.notice)&&optText(a.context)&&(a.useParticipantNames===undefined||typeof a.useParticipantNames==='boolean')&&(!a.badgeId||id(a.badgeId)&&badge(a.badgeId)?.activityId),'Check notice, name mode or sticker ID.')
+ valid(optText(a.notice)&&optText(a.context)&&(a.useParticipantNames===undefined||typeof a.useParticipantNames==='boolean')&&(!a.badgeId||id(a.badgeId)&&badge(a.badgeId)?.activityId),'Check notice, name mode or badge ID.')
  for(const r of a.roles){
   valid((r.id===undefined||id(r.id)&&r.quantity===1)&&(!r.type||['actor','responding-ra','resident'].includes(r.type))&&optText(r.characterName)&&(!r.styleMode||modes.includes(r.styleMode)),'Use unique role keys and valid styles.')
   valid((!r.interactionStyle&&r.styleMode!=='predetermined'||style(r.interactionStyle))&&(!r.motivations||Array.isArray(r.motivations)&&r.motivations.length<=4&&r.motivations.every(str)),'Check motivations and predetermined style.')
@@ -120,7 +138,7 @@ export function beginStyles(a,round,s){
 }
 export const recordFor=(s,a)=>s.records.find(x=>x.activity===a.id)
 export function displayName(s,a,r,i){
- const p=person(s,s.round.cast[i])
+ const p=s.round.interaction==='talk-through'&&r.type!=='responding-ra'?null:person(s,s.round.cast[i])
  if(a.useParticipantNames===false)return r.characterName||r.name
  return (p&&nameOf(s,p))||r.characterName||r.name
 }
@@ -137,7 +155,7 @@ export function history(s,p){
   if(i<0)return []
   const a=s.activities.find(a=>a.id===x.activity)
   const role=a.floor==='A'?null:roles(a,x.interaction)[i]
-  return [{a,role,interaction:x.interaction,kind:role?category(role):'puzzle',sticker:x.sticker}]
+  return [{a,role,interaction:x.interaction,kind:role?category(role):'puzzle'}]
  })
 }
 export function counts(s,p){
@@ -177,22 +195,35 @@ export function assignRandom(s,a,cast,round=s.round){
   return key
  })
 }
-export function stickerFor(a){
+export function activityBadgeFor(a){
  const choices=cfg.badges.filter(b=>b.activityId)
  return (a.badgeId?badge(a.badgeId):choices.find(b=>b.activityId===a.id))||choices[(a.floor==='A'?5:+a.floor-1)*4+a.order-1]
+}
+export const discussions=(s,p)=>s.records.filter(row=>row.contributors.includes(p.id))
+function contributorsOK(s,ids,cast){
+ return Array.isArray(ids)&&unique(ids)&&ids.every(k=>person(s,k)&&!cast.includes(k))
+}
+export function setContributors(s,a,ids){
+ const row=recordFor(s,a)
+ valid(s.completed.includes(a.id)&&s.settings.activityBadges&&badge(row?.activityBadge)?.enabled,'Choose a completed activity with badges enabled.')
+ valid(contributorsOK(s,ids,row.cast),'Check discussion participants.')
+ row.contributors=[...ids]
+ recalculate(s)
 }
 export function recalculate(s){
  for(const p of s.roster){
   const n=counts(s,p)
-  p.stickers=[...new Set(history(s,p).map(x=>x.sticker).filter(Boolean))]
+  p.activityBadges=[...new Set(s.records.filter(x=>x.cast.includes(p.id)||x.contributors.includes(p.id)).map(x=>x.activityBadge).filter(Boolean))]
   p.badges=cfg.badges.filter(b=>b.requires&&b.enabled&&s.settings.achievements&&Object.entries(b.requires).every(([key,min])=>n[key]>=min)).map(b=>b.id)
  }
 }
 export function record(s,a,cast,interaction=defaultInteraction(a)){
  valid(validInteraction(a,interaction)&&(a.floor==='A'||cast.length===roles(a,interaction).length),'Check the participation format and roles.')
  valid(unique(cast.filter(Boolean))&&cast.every(x=>!x||person(s,x)),'Assign each person only once.')
- const sticker=stickerFor(a)
- const row={activity:a.id,interaction,cast:[...cast],sticker:s.settings.stickers&&sticker?.enabled?sticker.id:''}
+ const previous=recordFor(s,a),reward=activityBadgeFor(a)
+ const activityBadge=previous?.activityBadge||(s.settings.activityBadges&&reward?.enabled?reward.id:'')
+ const contributors=(previous?.contributors||[]).filter(k=>!cast.includes(k))
+ const row={activity:a.id,interaction,cast:[...cast],activityBadge,contributors}
  s.records=s.records.filter(x=>x.activity!==a.id)
  s.records.push(row)
  recalculate(s)
@@ -200,15 +231,19 @@ export function record(s,a,cast,interaction=defaultInteraction(a)){
 }
 export function validateSession(s){
  const people=s.roster
- valid(Array.isArray(people)&&people.length<=cfg.people.maximum&&people.every(p=>id(p?.id)&&str(p.name)&&p.name.trim()&&p.name.length<=64&&Number.isInteger(p.color)&&cfg.people.colors[p.color]&&typeof p.active==='boolean'&&[p.stickers,p.badges].every(xs=>Array.isArray(xs)&&xs.every(id)))&&unique(people.map(p=>p.id)),'Invalid roster or participant colors.')
+ valid(Array.isArray(people)&&people.length<=cfg.people.maximum&&people.every(p=>id(p?.id)&&str(p.name)&&p.name.trim()&&p.name.length<=64&&Number.isInteger(p.color)&&cfg.people.colors[p.color]&&typeof p.active==='boolean'&&[p.activityBadges,p.badges].every(xs=>Array.isArray(xs)&&xs.every(id)))&&unique(people.map(p=>p.id)),'Invalid roster or participant colors.')
  valid(typeof s.rosterReady==='boolean'&&(s.sessionDate===null||str(s.sessionDate)&&/^\d{4}-\d\d-\d\d$/.test(s.sessionDate)&&Number.isFinite(Date.parse(s.sessionDate))&&new Date(s.sessionDate).toISOString().slice(0,10)===s.sessionDate),'Invalid training session date.')
  valid(Array.isArray(s.drawn)&&unique(s.drawn)&&s.drawn.every(k=>person(s,k))&&(s.doorRA===''||person(s,s.doorRA)?.active&&s.drawn.includes(s.doorRA)),'Invalid door draw.')
  const castOK=(a,x,kind)=>validInteraction(a,kind)&&Array.isArray(x)&&unique(x.filter(Boolean))&&x.every(v=>v===''||person(s,v))&&(a.floor==='A'||x.length===roles(a,kind).length)
- valid(Array.isArray(s.records)&&s.records.every(row=>s.completed.includes(row?.activity)&&castOK(s.activities.find(a=>a.id===row.activity),row.cast,row.interaction)&&(row.sticker===''||id(row.sticker)))&&unique(s.records.map(r=>r.activity)),'Invalid participation records.')
+ valid(Array.isArray(s.records)&&s.records.every(row=>
+  s.completed.includes(row?.activity)&&castOK(s.activities.find(a=>a.id===row.activity),row.cast,row.interaction)&&
+  (row.activityBadge===''||id(row.activityBadge))&&contributorsOK(s,row.contributors,row.cast)&&
+  (!row.contributors.length||badge(row.activityBadge)?.activityId)
+ )&&unique(s.records.map(r=>r.activity)),'Invalid participation records.')
  const r=s.round
  if(s.active===null){valid(r===null,'Unexpected activity state.');return}
  const a=s.activities.find(a=>a.id===s.active)
- valid(r&&[0,1].includes(r.page)&&castOK(a,r.cast,r.interaction)&&(r.interaction!=='talk-through'||!r.optional&&r.page===0),'Invalid assignment or activity page.')
+ valid(r&&[0,1].includes(r.page)&&castOK(a,r.cast,r.interaction)&&(r.interaction!=='talk-through'||!r.optional),'Invalid assignment or activity page.')
  const n=a.floor==='A'?0:r.cast.length
  valid([r.styles,r.reactions,r.pinned].every(xs=>Array.isArray(xs)&&xs.length===n)&&r.styles.every(v=>v===''||style(v))&&r.reactions.every(v=>v===''||face(v))&&r.pinned.every(v=>typeof v==='boolean'),'Invalid character settings.')
  const d=r.result

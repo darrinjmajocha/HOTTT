@@ -1,22 +1,24 @@
-# Sticker and badge guide
+# Badge guide
 
-Each completed activity records a cast against a stable activity ID. A participant gets one sticker per unique sticker ID. Reopening a completed activity never awards again. Each additional badge uses participation counts, independent of dice, style or preparation. The facilitator can use Session Summary → Correct Participation to change the recorded cast. That rebuilds each affected collection immediately. Inactive participants keep their records.
+Each completed activity records a cast against a stable activity ID. A participant gets one badge per unique badge ID. Reopening a completed activity never awards again. Each achievement uses assigned participation counts, independent of dice, style or preparation. The facilitator can use Session Summary → Correct Participation to change the recorded cast. That rebuilds each affected collection immediately. Inactive participants keep their records.
+
+Use **Passports → Award Badges** during the debrief to recognize others who contributed. The [passport guide](PASSPORT-GUIDE.md) describes how to add or remove discussion awards. These awards use the same 24 activity badges and leave achievement thresholds unchanged.
 
 ## Configuration
 
-Edit [badges.json](../config/badges.json). Keep id and numeric code stable because saves store IDs and portable QR snapshots store codes. Change name, description, image, enabled, activityId or requires as appropriate. Each requires property is a minimum. All properties must pass. Supported keys are ra, actor, puzzle, total and floors. Floors counts distinct numbered floors. Each achievement can be disabled separately. Options also has switches for stickers, badges and the debrief notification.
+Edit [badges.json](../config/badges.json). Keep id and numeric code stable because saves store IDs and portable QR snapshots store codes. Change name, description, image, enabled, activityId or requires as appropriate. Each requires property is a minimum. All properties must pass. Supported keys are ra, actor, puzzle, total and floors. Floors counts distinct numbered floors. Each achievement can be disabled separately. Options also has switches for activity badges, achievements and the debrief notification.
 
-For custom packs choose a sticker in the editor or map an activityId here. An explicit badgeId takes precedence. Otherwise an unknown activity uses its floor and default order in the four-position catalog. Randomization changes physical doors only. For 24 different rewards use a different ID for every activity. Keep four sticker positions per floor and six achievement positions in this layout.
+For custom packs choose a badge in the editor or map an activityId here. An explicit badgeId takes precedence. Otherwise an unknown activity uses its floor and default order in the four-position catalog. Randomization changes physical doors only. For 24 different rewards use a different ID for every activity. Keep four badge positions per floor and six achievement positions in this layout.
 
 Replace a PNG at its current path, leave the ID and code alone, then hard-refresh. Downloaded files remain snapshots. The [asset manifest](ASSET-MANIFEST.md) lists dimensions and transparency.
 
-## Activity stickers
+## Activity badges
 
-Earn each sticker by participating in the indicated completed activity. Paths are relative to `assets/badges/activities/`.
+Earn each badge by taking an assigned turn or contributing to the discussion for the indicated activity. Paths are relative to `assets/badges/activities/`.
 
 Report Repo shares A3 and code 23. Keep neutral labels in notices and portable snapshots. Historical numeric codes continue to resolve to the updated art. The [visual index](../reference/Badge-Guide.png) shows all 24 designs.
 
-| Code | ID | Activity | PNG | Neutral sticker | Alt text |
+| Code | ID | Activity | PNG | Neutral badge | Alt text |
 | --- | --- | --- | --- | --- | --- |
 | 1 | activity-01 | S01 | activity-01.png | Welcome In | Orange door ajar with warm light inside |
 | 2 | activity-02 | S02 | activity-02.png | Finding Your Way | Folded map and red location pin on a teal square |
@@ -56,4 +58,4 @@ Paths are relative to `assets/badges/`.
 | milestone-five | milestones/milestone-five.png | High Five | Take part in five activities. |
 | milestone-all-floors | milestones/milestone-all-floors.png | Floor Explorer | Participate on each numbered floor. |
 
-![All 24 activity stickers](../reference/Badge-Guide.png)
+![All 24 activity badges](../reference/Badge-Guide.png)

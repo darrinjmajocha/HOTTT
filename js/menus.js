@@ -28,9 +28,9 @@ export function elevator(s){
   return button('travel',`<span>${open?f==='A'?'🧩':'◆':'🔒'} ${f==='A'?'Tunnel':label(f)}</span><span>${here?'Here':open?'Open':'Locked'} · ${t.n}/${t.total} ${t.full?'✓':''}</span>`,here?'gold':open?'':'locked',f)
  }).join('')+'</div><p id="locked" role="status"></p>'
 }
-export function helpText(s){
+export function helpText(){
  const c=cfg.training
- return '<h3>Say or sign</h3><p>'+esc(c.opening)+'</p><ul>'+c.beforePlay.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>On numbered floors, Roll for RA invites someone on the roster to choose a door. Select a door or machine to move. Select it again to prepare. For scenarios, choose Role-Play or Talk-Through and adjust the responding RAs before starting. Use the elevator to change floors. The Tunnel is open from the start. The RC selects Complete after the activity. Checked rooms stay available for review.</p><p>Use arrows or Tab to focus, Enter to select, Esc for Back or Menu, and F for fullscreen.</p><label><input type="checkbox" id="verified" '+(s.verified?'checked':'')+'> RC checked local contacts, duty and emergency procedures, reporting wording, attendance and any staff list for this session.</label>'
+ return '<p>'+esc(c.opening)+'</p><ul>'+c.beforePlay.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>On numbered floors, Roll for RA invites someone on the roster to choose a door. Select a door or machine to move. Select it again to prepare. For scenarios, choose Role-Play or Talk-Through and adjust the responding RAs before starting. Use the elevator to change floors. The Tunnel is open from the start. The RC selects Complete after the activity. Checked rooms stay available for review.</p><p>Use arrows or Tab to focus, Enter to select, Esc for Back or Menu, and F for fullscreen.</p>'
 }
 export function notice(s,k){
  const t=stats(s),full=k==='full'

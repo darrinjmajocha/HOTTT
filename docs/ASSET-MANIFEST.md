@@ -1,6 +1,6 @@
 # Asset manifest · 0.3.0
 
-Review 04 replaces the 24 activity stickers and public visual guide. The existing milestone, participation and reaction images retain their filenames. The participant silhouette is a separate recolorable SVG.
+Review 04 replaces the 24 activity badges and public visual guide. The existing milestone, participation and reaction images retain their filenames. The participant silhouette is a separate recolorable SVG.
 
 ## Replacement
 

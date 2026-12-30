@@ -1,6 +1,6 @@
 # Artwork and movement
 
-See the [badge map](BADGE-GUIDE.md) for neutral sticker labels and alt text. Use the 128 × 128 transparent PNGs at their case-sensitive paths. Replace an individual PNG in place, update its alt text in config/badges.json and keep its ID and code stable. The reference sheets are visual indexes only. Test an earned notice, a missing-image fallback and a downloaded passport after editing.
+See the [badge map](BADGE-GUIDE.md) for neutral badge labels and alt text. Use the 128 × 128 transparent PNGs at their case-sensitive paths. Replace an individual PNG in place, update its alt text in config/badges.json and keep its ID and code stable. The reference sheets are visual indexes only. Test an earned notice, a missing-image fallback and a downloaded passport after editing.
 
 The five JPEGs are the original Pixelated/Floor N_P.jpg files renamed floor-N.jpg in this order.
 

@@ -1,12 +1,15 @@
-import {cfg,interactionNames,noticeFor,person,roles,nameOf,history,counts,assignRandom,pick,recordFor,newRound,record} from './tabletop.js'
+import {cfg,interactionNames,noticeFor,person,roles,nameOf,history,counts,assignRandom,pick,recordFor,newRound,record,badge,discussions,setContributors} from './tabletop.js'
 import {at,check,label} from './model.js'
 import {esc,button as b,back,panel,$,modal} from './ui.js'
 import {downloadAll,showPassport,showQR,downloadFile,saveFile} from './passport.js'
 
 const active=s=>s.roster.filter(p=>p.active)
+function personIcon(p){
+ return p?'<i aria-hidden="true" class="person" style="--person:'+cfg.people.colors[p.color].hex+'"></i>':''
+}
 export function personTag(s,p){
- if(!p)return '<span class="guest">Untracked</span>'
- return '<span class="tag"><i class="person" style="--person:'+cfg.people.colors[p.color].hex+'"></i>'+esc(nameOf(s,p))+'</span>'
+ if(!p)return ''
+ return '<span class="tag">'+personIcon(p)+esc(nameOf(s,p))+'</span>'
 }
 const available=s=>cfg.people.colors.map((_,i)=>i).filter(i=>!s.roster.some(p=>p.color===i))
 const colors=selected=>cfg.people.colors.map(({name},i)=>'<option value="'+i+'" '+(selected===i?'selected':'')+'>'+esc(name)+'</option>').join('')
@@ -18,7 +21,7 @@ export function roster(s,setup){
  const people=s.roster.map((p,i)=>`<div class="member">${personTag(s,p)}<span>${p.active?'':'Inactive'}</span>
  ${b('person','Edit','',i)}${b('history','History','',i)}
  ${b('active',p.active?'Deactivate':'Restore','',i)}
- ${history(s,p).length||s.round?.cast.includes(p.id)||s.casts.some(x=>x.cast.includes(p.id))?'':b('removePerson','Remove','',i)}</div>`).join('')
+ ${history(s,p).length||discussions(s,p).length||s.round?.cast.includes(p.id)||s.casts.some(x=>x.cast.includes(p.id))?'':b('removePerson','Remove','',i)}</div>`).join('')
  return panel(setup?'Who’s playing?':'Participants',`<p>Add participants joining today’s session. Use a last initial for shared names.</p>
  ${s.roster.length<cfg.people.maximum?'<div class="newperson">'+fields()+b('join','+ Add','gold')+'</div>':'<p>Roster at capacity.</p>'}
  <div class="members">${people}</div>
@@ -32,18 +35,18 @@ export function summary(s){
  const amount=(n,one,many=one+'s')=>n+' '+(n===1?one:many)
  const rows=s.roster.map((p,i)=>{
   const n=counts(s,p)
-  return `<div class="member summaryRow">${personTag(s,p)}<span>${n.ra} RA · ${n.actor} acting · ${amount(n.puzzle,'puzzle')}<br>${amount(n.total,'activity','activities')} · ${amount(p.stickers.length,'sticker')} ${p.active?'':'· inactive'}</span>
+  return `<div class="member summaryRow">${personTag(s,p)}<span>${n.ra} RA · ${n.actor} acting · ${amount(n.puzzle,'puzzle')}<br>${amount(n.total,'assigned turn')} · ${amount(p.activityBadges.length,'badge')}${discussions(s,p).length?' · '+discussions(s,p).length+' for discussion':''} ${p.active?'':'· inactive'}</span>
   ${b('history','History','',i)}${availableActions(s,i)}</div>`
  }).join('')
  const opportunities=key=>active(s).filter(p=>!counts(s,p)[key]).map(p=>personTag(s,p)).join(' ')||'Everyone has had a turn.'
- return panel('Session Summary',`<div class="members">${rows||'<p>No participants yet. Use Participants to add a roster at any time.</p>'}</div>
+ return panel('Session Summary',`${awardButton(s)}<div class="members">${rows||'<p>No participants yet. Use Participants to add a roster at any time.</p>'}</div>
  ${active(s).length?`<details><summary>Opportunities for the next activity</summary><p>Yet to respond as RA</p>${opportunities('ra')}<p>Yet to act</p>${opportunities('actor')}</details>`:''}
  <nav>${b('roster','Participants')}${s.completed.length?b('corrections','Correct Participation'):''}
  ${rows?b('report','Export Participation Summary')+(s.settings.downloads?b('allPass','Download All Passports'):''):''}
  ${s.lastPlayed?b('resume','Return to Game','gold'):''}${back}</nav>`,esc(s.name)+' / '+(s.sessionDate||'Session not started'))
 }
 export function corrections(s){
- return panel('Correct Participation','<p>Select a completed activity to change who took part. Corrections update stickers and badges.</p><div class="entries">'+s.activities.map((a,i)=>s.completed.includes(a.id)?b('fix',label(a.floor)+' · '+esc(a.title),'',i):'').join('')+'</div>'+back)
+ return panel('Correct Participation','<p>Select a completed activity to change who took part. Corrections update badges and achievements.</p><div class="entries">'+s.activities.map((a,i)=>s.completed.includes(a.id)?b('fix',label(a.floor)+' · '+esc(a.title),'',i):'').join('')+'</div>'+back)
 }
 let correction
 function formatChoice(kind){
@@ -66,24 +69,25 @@ export function assignment(s,fix=false){
  const kind=(fix?correction:s.round).interaction,talk=kind==='talk-through'
  const puzzle=a.floor==='A',list=roles(a,kind),t=a.training,optional=talk?[]:t?.optionalRoleIds||[]
  const visible=fix||s.settings.visibility!=='Hidden'
- const title=fix?'Correct participation':puzzle?'Puzzle participants':'Participants needed'
- const leads=list.filter(r=>r.type==='responding-ra').length
- const min=list.length-optional.length
+ const title=fix?'Correct participation':puzzle?'Puzzle participants':'Choose roles'
  const preview=(a.notice?'<p class="notice">Content notice · '+esc(noticeFor(a,kind))+'</p>':'')+(visible?'<h2>'+esc(a.title)+'</h2>':'')+(s.settings.visibility==='Title and Summary'?'<p>'+esc(a.summary)+'</p>':'')
  const mode=puzzle?'':fix?'<p>'+interactionNames[kind]+'</p>':formatChoice(kind)
- const needs=talk?'<p>'+leads+' responding RA'+(leads===1?'':'s')+' · No actors needed</p>':puzzle?'<p>Whole room · Propose, check and operate in turns.</p>':'<p>'+min+(optional.length?'–'+list.length:'')+' participants · '+leads+' responding RA'+(leads===1?'':'s')+' · '+(min-leads)+' actor'+(min-leads===1?'':'s')+' · '+optional.length+' optional · '+(t?.narrated?.length||0)+' RC narrated</p>'
- const option=!fix&&optional.length?'<label><input type="checkbox" data-prep="optional" '+(s.round.optional?'checked':'')+'> Include optional resident if contacted · confirm interaction before counting</label>':''
+ const option=!fix&&optional.length?'<label><input type="checkbox" data-prep="optional" '+(s.round.optional?'checked':'')+'> Include optional resident</label>':''
+ const narration=(t?.narrated||[]).map(x=>'<div class="member"><b>RC narration'+(visible?' · '+esc(x.name):'')+'</b></div>').join('')
+ const labels=list.map(r=>visible?r.name:r.type==='responding-ra'?'Responding RA':'Actor')
  const choices=puzzle?
   '<div class="choiceGrid">'+people.map(p=>'<label><input type="checkbox" data-puzzle="'+esc(p.id)+'" '+(cast.includes(p.id)?'checked':'')+'>'+personTag(s,p)+'</label>').join('')+'</div>':
   list.map((r,i)=>{
    if(!fix&&optional.includes(r.id)&&!s.round.optional)return ''
-   const text=visible?esc(r.name):r.type==='responding-ra'?'Responding RA':'Actor'
-   return '<label class="member"><b>'+text+' · '+(i+1)+'</b>'+personTag(s,person(s,cast[i]))+
-    '<select data-cast="'+i+'" aria-label="'+text+' '+(i+1)+'"><option value="">Untracked / facilitator</option>'+people.map(p=>'<option value="'+esc(p.id)+'" '+(cast[i]===p.id?'selected':cast.includes(p.id)?'disabled':'')+'>'+esc(nameOf(s,p))+(p.active?'':' (inactive)')+'</option>').join('')+'</select></label>'
+   const base=labels[i],number=labels.filter(x=>x===base).length>1?' '+labels.slice(0,i+1).filter(x=>x===base).length:''
+   const text=esc(base+number+(optional.includes(r.id)?' (optional)':''))
+   if(!people.length)return '<div class="member"><b>'+text+'</b></div>'
+   return '<label class="member"><b>'+text+'</b>'+personIcon(person(s,cast[i]))+
+    '<select data-cast="'+i+'" aria-label="'+text+'"><option value="">Select participant</option>'+people.map(p=>'<option value="'+esc(p.id)+'" '+(cast[i]===p.id?'selected':cast.includes(p.id)?'disabled':'')+'>'+esc(nameOf(s,p))+(p.active?'':' (inactive)')+'</option>').join('')+'</select></label>'
   }).join('')
- return panel(title,preview+mode+(fix?'':needs+'<p>Pass, observe, pause or step out at any time. Leave untracked roles blank.</p>'+option)+
- (!fix&&!puzzle&&people.length<min?'<p>Fewer participants than roles.</p>':'')+
- (people.length?choices+'<nav>'+(puzzle?b('everyone','Select all active'):s.settings.randomRoles?b('randomCast',talk?'Randomly fill RA slots':'Randomly fill open roles'):'')+b('clearCast','Clear assignments')+'</nav>':'<p>Playing without tracking.</p>')+
+ const guidance=puzzle?'Whole room · Propose, check and operate in turns.':'Pass, observe, pause or step out at any time.'
+ return panel(title,preview+mode+(fix?'':'<p>'+guidance+'</p>'+option)+choices+(fix?'':narration)+
+ (people.length?'<nav>'+(puzzle?b('everyone','Select all active'):s.settings.randomRoles?b('randomCast',talk?'Randomly fill RA slots':'Randomly fill open roles'):'')+b('clearCast','Clear assignments')+'</nav>':'')+
  (!fix&&t?.board?.extension?'<label><input data-prep="reportRepo" type="checkbox" '+(s.reportRepo?'checked':'')+'> Offer optional extra round</label>':'')+
  '<nav>'+back+(fix?b('saveCast','Save corrections','gold'):b('begin',puzzle?'Begin Puzzle':talk?'Begin Talk-Through':'Begin Scenario','gold'))+'</nav>',
  fix?label(a.floor):puzzle?'Tunnel / Machine '+[1,2,0,3,4][s.pos]:'Room '+s.floor+'-'+[1,2,0,3,4][s.pos])
@@ -102,15 +106,69 @@ function csv(s){
  const quote=v=>'"'+String(v).replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"'
  const lines=s.roster.map(p=>{
   const n=counts(s,p)
-  return [nameOf(s,p),cfg.people.colors[p.color].name,p.active,n.ra,n.actor,n.puzzle,n.total,p.stickers.length,p.badges.length].map(quote).join(',')
+  return [nameOf(s,p),cfg.people.colors[p.color].name,p.active,n.ra,n.actor,n.puzzle,n.total,p.activityBadges.length,p.badges.length,discussions(s,p).length].map(quote).join(',')
  })
- saveFile(new Blob(['\uFEFFName,Color,Active,Responding RA,Acting,Puzzles,Activities,Stickers,Badges\r\n'+lines.join('\r\n')],{type:'text/csv'}),'HOTTT-Participation.csv')
+ saveFile(new Blob(['\uFEFFName,Color,Active,Responding RA,Acting,Puzzles,Assigned turns,Activity badges,Achievements,Discussion contributions\r\n'+lines.join('\r\n')],{type:'text/csv'}),'HOTTT-Participation.csv')
+}
+function awardable(s,row){
+ return s.settings.activityBadges&&badge(row?.activityBadge)?.enabled
+}
+function awardButton(s,current){
+ if(!s.roster.length||!s.settings.activityBadges)return ''
+ const index=s.activities.findIndex(a=>a.id===current&&awardable(s,recordFor(s,a)))
+ if(index<0&&!s.records.some(row=>awardable(s,row)))return ''
+ return '<nav class="awardAction">'+b(index<0?'awardList':'award','Award Badges','gold',index)+'</nav>'
+}
+function books(s,message=''){
+ const controls=awardButton(s,s.active)
+ const note=controls||(!message&&s.settings.activityBadges&&!s.completed.length?'<p>Complete an activity to award discussion badges.</p>':'')
+ modal('Passports',message+note+s.roster.map((x,j)=>'<div class="member">'+personTag(s,x)+availableActions(s,j)+'</div>').join(''),b('dismiss','Back'))
+}
+function awardList(s){
+ const choices=s.completed.slice().reverse().map(key=>{
+  const i=s.activities.findIndex(a=>a.id===key),a=s.activities[i],row=recordFor(s,a)
+  if(!awardable(s,row))return ''
+  return b('award',esc(badge(row.activityBadge).name)+'<span>'+esc(a.id)+'</span>','',i)
+ }).join('')
+ modal('Award Badges','<p>Choose a completed activity.</p><div class="entries">'+choices+'</div>',b('dismiss','Cancel'))
+}
+function award(s,i){
+ const a=s.activities[i],row=recordFor(s,a)
+ check(awardable(s,row),'Choose a completed activity with badges enabled.')
+ const reward=badge(row.activityBadge)
+ const people=s.roster.map(p=>{
+  const automatic=row.cast.includes(p.id)
+  return '<label><input type="checkbox" data-contributor value="'+esc(p.id)+'" '+
+   (automatic?'checked disabled':row.contributors.includes(p.id)?'checked':'')+'>'+personTag(s,p)+
+   (p.active?'':' (inactive)')+(automatic?'<small>Earned in activity</small>':'')+'</label>'
+ }).join('')
+ const other=s.records.some(x=>x!==row&&awardable(s,x))?b('awardList','Other activities'):''
+ modal('Discussion badges','<div class="earned"><span hidden>★</span><img src="'+esc(reward.image)+'" alt="">'+esc(reward.name)+' · '+esc(a.id)+'</div>'+
+  '<p>Select everyone who contributed to the discussion. Uncheck a name to remove a discussion badge. Role counts stay the same.</p>'+
+  '<div class="choiceGrid contributors">'+people+'</div>',b('dismiss','Cancel')+other+b('saveAwards','Save badges','gold',i))
+}
+function participation(s,p,i){
+ const turns=history(s,p).map(({a,role,interaction})=>'<li>'+label(a.floor)+' · '+esc(a.title)+' — '+esc(role?.name||'Puzzle')+(interaction==='talk-through'?' · Talk-Through':'')+'</li>')
+ const extra=discussions(s,p).map(row=>'<li>'+esc(badge(row.activityBadge).name)+' · Discussion</li>')
+ const items=turns.concat(extra)
+ modal('Participation',personTag(s,p)+(items.length?'<ul>'+items.join('')+'</ul>':'<p>No recorded activities yet.</p>'),availableActions(s,i)+b('dismiss','Back'))
 }
 export async function action(id,i,{s,page,save,render,navigate,ask,back,resume,info}){
  const p=s.roster[i],fix=page==='correction'
  function refresh(){save();render(page)}
  switch(id){
- case 'books':return modal('Passports',s.roster.map((x,j)=>'<div class="member">'+personTag(s,x)+availableActions(s,j)+'</div>').join(''),b('dismiss','Back'))
+ case 'books':return books(s)
+ case 'awardList':return awardList(s)
+ case 'award':return award(s,i)
+ case 'saveAwards':{
+  const ids=Array.from(document.querySelectorAll('dialog [data-contributor]:checked:enabled'),el=>el.value)
+  const a=s.activities[i]
+  setContributors(s,a,ids)
+  save()
+  const message=esc(badge(recordFor(s,a).activityBadge).name)+' · '+ids.length+' discussion badge'+(ids.length===1?'':'s')+' saved.'
+  if(page==='summary'){render(page);return modal('Badges saved','<p>'+message+'</p>',b('dismiss','Done','gold'))}
+  return books(s,'<p role="status">'+message+'</p>')
+ }
  case 'roster':case 'summary':case 'corrections':return navigate(id)
  case 'person':return modal('Edit participant',fields(p),b('dismiss','Cancel')+b('editPerson','Save','gold',i))
  case 'join':case 'editPerson':{
@@ -120,7 +178,7 @@ export async function action(id,i,{s,page,save,render,navigate,ask,back,resume,i
   const color=field('palette').value===''?pick(available(s))??pick(cfg.people.colors.map((_,i)=>i)):+field('palette').value
   if(id==='join'){
    check(s.roster.length<cfg.people.maximum,'Roster is full.')
-   s.roster.push({id:'p'+crypto.getRandomValues(new Uint32Array(3)).join('-'),name,color,active:true,stickers:[],badges:[]})
+   s.roster.push({id:'p'+crypto.getRandomValues(new Uint32Array(3)).join('-'),name,color,active:true,activityBadges:[],badges:[]})
    s.settings.profiles=true
   }else Object.assign(p,{name,color})
   refresh();$('main #nickname')?.focus();return
@@ -131,7 +189,7 @@ export async function action(id,i,{s,page,save,render,navigate,ask,back,resume,i
   if(!p.active&&s.doorRA===p.id)s.doorRA=''
   if(!p.active&&s.screen==='assignment')s.round.cast=s.floor==='A'?s.round.cast.filter(x=>x!==p.id):s.round.cast.map(x=>x===p.id?'':x)
   refresh();return
- case 'history':return modal('Participation',personTag(s,p)+'<ul>'+history(s,p).map(({a,role,interaction})=>'<li>'+label(a.floor)+' · '+esc(a.title)+' — '+esc(role?.name||'Puzzle')+(interaction==='talk-through'?' · Talk-Through':'')+'</li>').join('')+'</ul>'+(!history(s,p).length?'<p>No recorded activities yet.</p>':''),availableActions(s,i)+b('dismiss','Back'))
+ case 'history':return participation(s,p,i)
  case 'skip':case 'startRoster':
   if(id==='startRoster'&&$('main #nickname')?.value.trim())await action('join',0,{s,page,save,render})
   if(id==='startRoster'&&!active(s).length)return info('Add a participant or choose Play without roster.')

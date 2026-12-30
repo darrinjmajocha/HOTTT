@@ -13,7 +13,7 @@ const items=m.validatePack(load('examples/example-scenario-pack'))
 const s=m.fresh('Group B',defaults,items)
 m.assign(s,709)
 s.sessionDate='2026-12-21';s.lastPlayed=m.iso()
-s.roster=['Alex M.','Alex R.','Zoë O’Neil'].map((name,i)=>({id:'p'+i,name,color:i,active:true,stickers:[],badges:[]}))
+s.roster=['Alex M.','Alex R.','Zoë O’Neil'].map((name,i)=>({id:'p'+i,name,color:i,active:true,activityBadges:[],badges:[]}))
 const p=s.roster[0]
 const empty=snapshot(s,p)
 assert.equal(decode('#p='+encode(empty)).codes.length,0)
@@ -25,20 +25,58 @@ for(const f of m.floors)for(const pos of m.doors){
  else s.round.cast[a.order===2&&t.roles(a).at(-1).type==='actor'?t.roles(a).length-1:0]=p.id
  exercise(s)
  m.complete(s);m.complete(s)
- assert(p.stickers.includes(t.stickerFor(a).id))
+ assert(p.activityBadges.includes(t.activityBadgeFor(a).id))
  m.validateSave(m.copy(s));m.home(s)
 }
-assert.equal(p.stickers.length,24)
+assert.equal(p.activityBadges.length,24)
 assert.deepEqual(t.counts(s,p),{ra:17,actor:3,puzzle:4,total:24,floors:5})
 assert.equal(p.badges.length,6)
 assert.equal(s.records.length,24)
+// A discussion badge is independent of assigned turns, achievements and invitations.
+const group=m.copy(s),guest=group.roster[1],away=group.roster[2]
+away.active=false
+const turns=t.counts(group,guest),draws=t.doorPool(group).map(x=>x.id)
+for(const a of group.activities){
+ t.setContributors(group,a,[guest.id,away.id])
+ t.setContributors(group,a,[guest.id,away.id])
+ for(const ids of [['unknown'],[guest.id,guest.id],[p.id]])assert.throws(()=>t.setContributors(group,a,ids))
+}
+assert.equal(guest.activityBadges.length,24)
+assert.deepEqual(guest.badges,[])
+assert.deepEqual(t.counts(group,guest),turns)
+assert.deepEqual(t.doorPool(group).map(x=>x.id),draws)
+assert.equal(decode('#p='+encode(snapshot(group,guest))).codes.length,24)
+assert.deepEqual(m.validateSave(m.copy(group)),group)
+for(const invalid of [['missing'],[p.id],[guest.id,guest.id],null]){
+ const bad=m.copy(group)
+ bad.records[0].contributors=invalid
+ assert.throws(()=>m.validateSave(bad))
+}
+const room=group.activities[0]
+t.record(group,room,[guest.id,''])
+assert.deepEqual(t.recordFor(group,room).contributors,[away.id])
+assert.equal(guest.activityBadges.length,24)
+assert.equal(t.counts(group,guest).ra,1)
+t.setContributors(group,room,[])
+assert.equal(away.activityBadges.length,23)
+group.settings.activityBadges=false
+assert.throws(()=>t.setContributors(group,room,[away.id]))
+group.settings.activityBadges=true
+const modified=m.copy(group.activities)
+modified[1].title+=' Revised'
+m.replaceContent(group,modified,false)
+assert.equal(guest.activityBadges.length,23)
+m.replaceContent(group,group.activities,true)
+assert.equal(guest.activityBadges.length,0)
+assert.throws(()=>t.setContributors(group,room,[guest.id]))
+console.log('PASS discussion badges on 24 activities, no extra credit, QR, corrections, reset and malformed data')
 const payload=encode(snapshot(s,p))
 assert.equal(decode('#p='+payload).codes.length,30)
 assert(!atob(payload.replaceAll('-','+').replaceAll('_','/')).includes('Alex R.'))
 for(const v of ['','#p=a','#p=invalid','#p='+btoa('[1]'),'#p='+btoa('[3,"a",0,"2026-01-01",0,0,0,[]]')])assert.throws(()=>decode(v))
 for(const a of items.filter(a=>a.floor==='3'))t.record(s,a,t.roles(a).map(()=>''))
 assert(!p.badges.includes('milestone-all-floors'))
-assert.equal(p.stickers.length,20)
+assert.equal(p.activityBadges.length,20)
 assert.throws(()=>t.record(s,items[0],['p1','p1']))
 s.roster[2].active=false
 const cast=t.assignRandom(s,items[1],['','',''])
@@ -97,4 +135,4 @@ assert.equal(m.validatePack({type:'HOTTT-Pack',schema:1,activities:old.activitie
 for(const change of [x=>x.round.cast=['bad'],x=>x.records=[{}],x=>x.round.styles[0]='unknown',x=>x.settings.diceMin=-2,x=>x.roster=[null],x=>x.activities[0].roles[0].id='<>']){
  const bad=m.copy(migrated);change(bad);assert.throws(()=>m.validateSave(bad))
 }
-console.log('PASS tabletop, 24 stickers, all six badges, correction, migration, probabilities, tiers, audio modes and QR payloads')
+console.log('PASS tabletop, 24 activity badges, all six achievements, correction, migration, probabilities, tiers, audio modes and QR payloads')

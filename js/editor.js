@@ -39,7 +39,7 @@ export function edit(a){
  const field=(key,title,required=false,lines=0)=>lines?'<label>'+title+'<textarea rows="'+lines+'" name="'+key+'" '+(required?'required':'')+'>'+esc(a[key]||'')+'</textarea></label>':input(key,title,a[key],required)
  return panel(puzzle?'Edit Puzzle':'Edit Scenario',`<form id="edit" data-puzzle="${puzzle}" data-id="${esc(a.id)}">${toggle('enabled','Enabled',a.enabled)}${field('title','Title',true)}${field('summary','Short summary',false,2)}
  ${field('notice','Content notice · visible before assignment')}
- ${select('badgeId','Activity sticker',[['','Automatic by activity ID'],...cfg.badges.filter(b=>b.activityId).map(b=>[b.id,b.name])],a.badgeId)}
+ ${select('badgeId','Activity badge',[['','Automatic by activity ID'],...cfg.badges.filter(b=>b.activityId).map(b=>[b.id,b.name])],a.badgeId)}
  <fieldset><legend>Required roles</legend><div id="roles">${(puzzle?a.roles:roles(a)).map(r=>role(r,puzzle)).join('')}</div>${button('add','+ Add role')}</fieldset>
  ${puzzle?field('materials','Materials',false,2):extraFields(a)}${field('description',puzzle?'Instructions':'Full scenario',true,6)}${field('extra',puzzle?'Additional information':'Additional instructions',false,3)}${field('debriefTitle','Debrief title')}${field('debrief','Debrief content',true,5)}
  <details><summary>Training rules and board JSON</summary><p>Update target and optional role IDs when changing role keys. Use fictional content only. Configure staff separately on the leadership board.</p>
@@ -76,7 +76,7 @@ export function readEdit(s,i,itemsDefault){
 function settings(o){
  const group=(title,options,extra='')=>'<fieldset><legend>'+title+'</legend>'+Object.entries(options).map(([key,text])=>toggle(key,text,o[key])).join('')+extra+'</fieldset>'
  return group('Participation',{profiles:'Participant profiles',randomRoles:'Allow random role assignment',prioritize:'Prioritize fewer turns in this role'},button('roster','Participants'))+
- group('Digital stickers',{stickers:'Activity stickers',achievements:'Additional badges',stickerNotice:'Show sticker notification'})+
+ group('Digital badges',{activityBadges:'Activity badges',achievements:'Achievements',badgeNotice:'Show badge notification'})+
  group('Dice',{context:'Context Check',resource:'Resource Check',reaction:'Reaction Check',outcome:'Outcome Check',free:'Free Roll',weighted:'Weight reactions by style'},num('diceMin','Shortest roll (ms)',o.diceMin,0,10000)+num('diceMax','Longest roll (ms)',o.diceMax,0,10000))+
  group('Passports',{downloads:'Enable downloads',qr:'Enable QR retrieval with profiles'})
 }

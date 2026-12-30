@@ -4,7 +4,7 @@
 
 Choose a file and press Play. Enter a nickname, select a color or leave Random unused selected, and press Add or Enter. Add initials for people with the same first name. Exact duplicates receive a visible number so they can be told apart. Continue to game starts tracking. Play without roster skips tracking. Reviewed rooms still open preparation before Begin.
 
-Participants is also available from the file and session menus and from Options. Add late arrivals, change a name or color, or choose History. Adding a participant enables profiles. Participants with no participation or current assignment can be removed. Deactivate anyone leaving early. History stays intact, and Restore makes the participant available again. Active and inactive participants together use the 16 places in config/participants.json. Increase maximum and expand colors together for larger groups. Keep existing palette positions stable.
+Participants is also available from the file and session menus and from Options. Add late arrivals, change a name or color, or choose History. Adding a participant enables profiles. Only participants without an assignment, recorded turn or discussion badge can be removed. Deactivate anyone leaving early. History stays intact, and Restore makes the participant available again. Active and inactive participants together use the 16 places in config/participants.json. Increase maximum and expand colors together for larger groups. Keep existing palette positions stable.
 
 ## At a door
 
@@ -19,8 +19,8 @@ Hidden displays the room, role labels, content notice and assignment controls. K
 The selected person chooses the door. The selection stays visible under the floor and fills the first RA slot. It survives backing out of preparation, going to the elevator, reviewing a completed activity and reloading. Begin consumes the selection for a new scenario. Clear the pick or choose a different RA before beginning. Deactivating the selected participant cancels their pending pick.
 
 - **Role-Play** is the default. Use the authored cast, character pages and permitted interaction styles. After a style roll, the selected name and description remain visible for two seconds.
-- **Talk-Through** keeps only the responding RA slots. Those participants talk through the scenario without actors or reaction controls. Switching formats before Begin retains assigned responders and clears actor slots. A custom story without a responding role gets one RA slot in Talk-Through.
-- Sessions remember the format for unfinished activities and completed reviews. Use Correct Participation to change the people credited in that format. A Talk-Through earns RA participation only.
+- **Talk-Through** keeps only the responding RA slots. Use the page arrows to see the full set of profiles and motivations, including fictional residents and any optional character. These cards have no interaction style or temporary reaction controls. Switching formats before Begin retains assigned responders and clears actor slots. A custom story without a responding role gets one RA slot in Talk-Through.
+- Sessions remember the format for unfinished activities and completed reviews. Use Correct Participation to change the people credited in that format. Talk-Through records only responding RA turns. Award badges for other contributions separately from Passports.
 
 The per-story access check, communication preference and observer box have been removed. Keep the option to pass, observe or step out. Narration and offstage context are available when relevant.
 
@@ -51,4 +51,4 @@ Use type `responding-ra` for a responding role. Other characters use `actor`. Le
 
 Edit config/interaction-styles.json for the six labels and descriptions. Valid styleMode choices are predetermined, participant choice, facilitator choice, random, freestyle and open-ended. For predetermined, select the required style. The operator must explicitly confirm any override. Reset restores that style. For either choice mode the named decision maker chooses and the facilitator operates the card. Random selects once at reveal for eligible actors only. Freestyle starts without a directional constraint. Open-ended starts blank. Use Choose or Roll to pick, randomize, change or clear a style.
 
-A temporary reaction changes the next moment. It never changes the general style or a real person's profile. See the [dice guide](DICE-GUIDE.md).
+Under Temporary reaction, use Choose or Roll to select a cue. A temporary reaction changes the next moment. It never changes the general style or a real person's profile. See the [dice guide](DICE-GUIDE.md).

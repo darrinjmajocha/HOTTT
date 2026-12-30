@@ -32,11 +32,11 @@ export function validateTraining(a,legacy=false){
   (number<11||t.allowChecks.every(k=>number===13&&k==='reaction')),'This activity cannot use that timer or check.')
 }
 export function setupTraining(s){
- return Object.assign(s,{starts:[],doorRA:'',drawn:[],verified:false,boards:{},casts:[],reportRepo:true,localDeck:null,missingDeck:false})
+ return Object.assign(s,{starts:[],doorRA:'',drawn:[],boards:{},casts:[],reportRepo:true,localDeck:null,missingDeck:false})
 }
 export function validateProgress(s){
  const get=id=>s.activities.find(a=>a.id===id)
- need(bool(s.verified)&&bool(s.reportRepo)&&bool(s.missingDeck)&&Array.isArray(s.starts)&&s.starts.every(x=>{
+ need(bool(s.reportRepo)&&bool(s.missingDeck)&&Array.isArray(s.starts)&&s.starts.every(x=>{
   const a=get(x?.id)
   return a?.training&&a.floor!=='A'
  })&&unique(s.starts.map(x=>x.id)),'Invalid story history.')

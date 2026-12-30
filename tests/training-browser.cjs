@@ -58,9 +58,11 @@ const bank=require('../examples/example-scenario-pack.json').activities
  await go('startRoster')
  const config=require('../config/training.json')
  assert((await p.innerText('dialog')).includes(config.opening))
- await p.check('#verified');await go('dismiss')
+ assert.equal(await p.locator('dialog input[type=checkbox]').count(),0)
+ assert(!/say or sign|RC checked/i.test(await p.innerText('dialog')))
+ await go('dismiss')
  const baseline=await get()
- assert.deepEqual(baseline.activities,bank);assert(baseline.verified)
+ assert.deepEqual(baseline.activities,bank);assert(!('verified' in baseline))
  // Seed only location and user options, then use the normal entry and completion paths.
  async function door(a,visibility='Hidden',profiles=true){
   const index=[0,1,3,4][a.order-1]
@@ -74,6 +76,8 @@ const bank=require('../examples/example-scenario-pack.json').activities
   const a=bank[3]
   await door(a,visibility,tracking)
   const view=await p.innerText('main')
+  assert(!/0 optional|0 RC narrated|participants ·|untracked|without tracking|fewer participants/i.test(view))
+  assert.deepEqual(await p.locator('main .member b').allTextContents(),visibility==='Hidden'?['Responding RA','Actor 1','Actor 2']:['Responding RA','Resident 1','Resident 2'])
   assert.equal(view.includes(a.title),visibility!=='Hidden')
   assert.equal(view.includes(a.summary),visibility==='Title and Summary')
   assert.equal(await p.locator('[data-cast]').count(),tracking?3:0)
@@ -85,6 +89,7 @@ const bank=require('../examples/example-scenario-pack.json').activities
   for(const secret of [a.title===a.notice?'':a.title,a.summary,a.training.prepTopic,a.badgeId,...a.roles.map(r=>r.characterName)].filter(Boolean))assert(!html.includes(secret),a.id+' leaked '+secret)
   assert.equal(await p.locator('[data-prep=preference],[data-prep=encounter],[data-schedule],.access').count(),0)
   if(a.notice)assert((await p.innerText('.notice')).includes(a.notice))
+  if(a.floor!=='A')assert.equal(await p.locator('main .member b').count(),a.roles.length-a.training.optionalRoleIds.length+a.training.narrated.length)
   if(a.id==='S11'){await go('randomCast');assert.equal((await get()).round.cast.filter(Boolean).length,2);await p.check('[data-prep=optional]');await go('randomCast')}
   if(a.id==='S13')await go('randomCast')
   if(a.floor==='A'&&a.order!==2)await go('everyone')
@@ -119,7 +124,7 @@ const bank=require('../examples/example-scenario-pack.json').activities
   const s=await get()
   if(a.id==='S11')assert(!s.records[0].cast[2])
   if(a.id==='S13')assert(!s.records[0].cast[0])
-  assert.equal(s.records[0].sticker,a.badgeId)
+  assert.equal(s.records[0].activityBadge,a.badgeId)
   assert.deepEqual(await p.evaluate(()=>window.soundLeaks),[])
   if(a.floor==='A'){
    await go('leave')
@@ -129,6 +134,21 @@ const bank=require('../examples/example-scenario-pack.json').activities
   }
  }
  console.log('PASS root subpath, every reviewed prompt and debrief, access notices, restrictions, participation, layouts, quiet screens, keyboard boards and read-only review')
+ for(const a of bank.slice(0,20)){
+  await door(a)
+  await go('interaction','talk-through')
+  assert.equal(await p.locator('[data-cast]').count(),a.roles.filter(r=>r.type==='responding-ra').length)
+  await go('begin');await go('page')
+  assert.equal(await p.locator('.character').count(),a.roles.length)
+  const cards=await p.textContent('.cards')
+  for(const role of a.roles){
+   if(role.characterName)assert(cards.includes(role.characterName))
+   for(const cue of role.motivations)assert(cards.includes(cue))
+  }
+  assert.equal(await p.locator('.cards button,.cards .style,.cards .reaction').count(),0)
+  assert.equal(await p.locator('main .talkPrompt').count(),0)
+ }
+ console.log('PASS all 20 Talk-Through profile pages with RA-only casting and no role-play rolls')
  for(const a of bank.slice(20)){
   await door(a);await go('begin')
   if(a.id==='A3'){await go('board','system|0');await go('board','portal|0|0')}
@@ -175,7 +195,7 @@ const bank=require('../examples/example-scenario-pack.json').activities
  await go('randomCast');await go('begin')
  await p.route('**/activity-01.png',route=>route.abort())
  await go('complete');await go('yes')
- await p.locator('.stickerFallback').waitFor({state:'visible'})
+ await p.locator('.badgeFallback').waitFor({state:'visible'})
  assert((await p.innerText('.earned')).includes('Welcome In'))
  assert.deepEqual(errors,[])
  console.log('PASS tap-only boards, reset cancellation, resume, slot isolation, active save transfers, staff redaction and import protection')

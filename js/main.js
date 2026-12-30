@@ -115,7 +115,7 @@ function ack(end){
 }
 function floorReady(){
  if(s.intro){
-  audio.music(s.floor);dialogMode='intro';modal('Welcome to HOTTT',menus.helpText(s),button('dismiss','Got it','gold'))
+  audio.music(s.floor);dialogMode='intro';modal('Welcome to HOTTT',menus.helpText(),button('dismiss','Got it','gold'))
  }else showNotice()
 }
 async function fade(ms,change){
@@ -333,7 +333,7 @@ async function act(id,i,el){
  case 'files':save();return render('files')
  case 'pause':return render('pause')
  case 'options':case 'manage':return navigate(id)
- case 'help':dialogMode='help';return modal('How to play',menus.helpText(s))
+ case 'help':dialogMode='help';return modal('How to play',menus.helpText())
  case 'fullscreen':return document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
  case 'rename':
   dialogMode='rename'
@@ -381,7 +381,7 @@ async function act(id,i,el){
   if(page!=='assignment'||s.screen!=='assignment')return
   begin(s,at(s));beginStyles(at(s),s.round,s);sanitizeRoll(s,at(s))
   s.screen='activity';save();return render('activity')
- case 'page':if(page!=='activity'||s.round.interaction==='talk-through'||s.floor==='A')return;s.round.page=1-s.round.page;save();return play.refresh(s,true)
+ case 'page':if(page!=='activity'||s.floor==='A')return;s.round.page=1-s.round.page;save();return play.refresh(s,true)
  case 'dice':case 'roll':case 'free':case 'last':case 'again':case 'check':case 'outcomeRoll':
  case 'diceHelp':case 'style':case 'styles':case 'setStyle':case 'randomStyle':case 'resetStyle':
  case 'face':case 'manualFace':case 'faceRoll':case 'setFace':case 'applyFace':case 'pin':case 'clearFace':
@@ -417,7 +417,6 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const el=e.target
- if(el.id==='verified'){s.verified=el.checked;save();return}
  if(page==='assignment'&&el.matches('[data-prep]')){
   const top=main.scrollTop
   people.prepChange(s,el);save()

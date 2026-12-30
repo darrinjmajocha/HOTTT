@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.3.5 · Room formats and responder selection
+## 0.3.2 · Discussion badges and character profiles
+
+- Award activity badges to discussion contributors through Passports or Session Summary. Edit selections later without changing the cast, role counts or RA rotation.
+- Show all character profiles in Talk-Through, including unassigned characters. Keep interaction styles and temporary reactions in Role-Play. Both controls read “Choose or Roll”.
+- List roles individually and omit empty categories, tracking messages, the opening RC checkbox and the facilitator heading.
+- Use badge terminology across the game, options, editor, passports, exports and guides. Preserve earlier badge collections, settings and QR codes.
+
+## 0.3.1 · Room formats and responder selection
+
+The original build was labeled 0.3.5 by mistake. Both version labels are accepted when loading saves.
 
 - Choose Role-Play or Talk-Through during scenario preparation. Carry the format through saves, corrections and review.
 - Roll for an active RA to choose a door, with rerolls, editable lead assignments and a per-slot rotation.
@@ -19,7 +28,7 @@
 - Added optional per-file rosters, color icons, role assignment, cast history and corrections.
 - Added overview and character pages, name substitution, configurable interaction styles, temporary reactions and editor fields.
 - Added interpreted Context, Resource and Outcome D20 checks and a weighted reaction die. Free Roll preserves all seven dice.
-- Added 24 activity stickers, six optional badges, session summaries, participation CSV, PNG and PDF passports, ZIP downloads and a standalone QR snapshot page.
+- Added 24 activity badges, six optional achievements, session summaries, participation CSV, PNG and PDF passports, ZIP downloads and a standalone QR snapshot page.
 - Added explicit source sample and seconds loop modes. Kept the existing recording boundaries, full-file Floor 2 loop, three-second blackout and audio defaults.
 - Added schema 2 saves and packs with support for 0.1.0 data. Preserved the existing browser storage namespace and deployment layout.
 - Included the development kit artwork, local library licenses, configuration guides and automated checks.

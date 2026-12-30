@@ -45,13 +45,16 @@ export function timer(o,reset=true){
  update()
 }
 function castLabel(s,r,i){
- return personTag(s,person(s,s.round.cast[i]))+' · '+esc(r.name)+(r.characterName&&at(s).useParticipantNames===false?' as '+esc(r.characterName):'')
+ const talk=s.round.interaction==='talk-through'
+ const p=talk&&r.type!=='responding-ra'?null:person(s,s.round.cast[i])
+ const character=r.characterName&&(!p||at(s).useParticipantNames===false)?r.characterName:''
+ return (p?personTag(s,p)+' · ':'')+esc(r.name)+(character?' · '+esc(character):'')
 }
 function visible(s,a,r){return !a.training?.optionalRoleIds?.includes(r.id)||s.round.optional}
 function profiles(s,a,review){
  const round=s.round
  return '<div class="cards">'+roles(a).map((r,i)=>{
-  if(!visible(s,a,r))return ''
+  if(round.interaction!=='talk-through'&&!visible(s,a,r))return ''
   const can=permit(s,a,'reaction',i)
   const v=style(round.styles[i]),f=face(round.reactions[i])
   return `<section class="character">
@@ -59,10 +62,10 @@ function profiles(s,a,review){
    <ul>${r.motivations.map(m=>'<li>'+esc(substitute(s,a,m))+'</li>').join('')}</ul>
    ${can?`<div class="style"><small>Interaction style · ${esc(r.styleMode)}</small>
     ${v?'<strong>'+esc(v.name)+'</strong><p>'+esc(v.description)+'</p>':''}
-    ${review?'':button('style',v?'Change style':'Choose or Roll','',i)}</div>`:''}
+    ${review?'':button('style','Choose or Roll','',i)}</div>`:''}
    ${can?`<div class="reaction"><small>Temporary reaction${round.pinned[i]?' · Pinned':''}</small>
    ${f?icon(f)+'<strong>'+esc(f.name)+'</strong><p>'+esc(f.direction)+'</p>':''}
-   ${review||!s.settings.reaction?'':button('face',f?'Edit reaction':'Roll or choose','',i)}</div>`:''}
+   ${review||!s.settings.reaction?'':button('face','Choose or Roll','',i)}</div>`:''}
    </section>`
  }).join('')+'</div>'
 }
@@ -71,14 +74,14 @@ export function body(s){
  const show=x=>esc(substitute(s,a,x))
  const block=(title,t)=>t?'<h3>'+title+'</h3><p>'+show(t)+'</p>':''
  if(deb){
-  const row=recordFor(s,a),sticker=badge(row?.sticker)
-  const earned=s.celebrate&&s.settings.stickerNotice&&sticker&&row.cast.some(Boolean)
-  return (earned?'<div class="earned" role="status"><span class="stickerFallback" hidden>★</span><img alt="'+esc(sticker.alt||sticker.name)+'" src="'+esc(sticker.image)+'">Sticker earned · '+esc(sticker.name)+'</div>':'')+'<h1>'+show(a.debriefTitle||'Things to Consider')+'</h1>'+block(show(a.title),a.debrief)+(s.boards[a.id]?.extension==='closed'?block('Report Repo',a.training.board.extension.debrief):'')
+  const row=recordFor(s,a),activityBadge=badge(row?.activityBadge)
+  const earned=s.celebrate&&s.settings.badgeNotice&&activityBadge&&row.cast.some(Boolean)
+  return (earned?'<div class="earned" role="status"><span class="badgeFallback" hidden>★</span><img alt="'+esc(activityBadge.alt||activityBadge.name)+'" src="'+esc(activityBadge.image)+'">Badge earned · '+esc(activityBadge.name)+'</div>':'')+'<h1>'+show(a.debriefTitle||'Things to Consider')+'</h1>'+block(show(a.title),a.debrief)+(s.boards[a.id]?.extension==='closed'?block('Report Repo',a.training.board.extension.debrief):'')
  }
  const t=a.training,talk=s.round.interaction==='talk-through'
  const context=t&&!p?t.narrated.map(x=>block('RC reads · '+esc(x.name),x.cue)).join('')+block('Offstage',t.offstage.join(', ')):''
  const shared=context?'<div class="brief">'+context+'</div>':''
- if(!p&&!talk&&s.round.page)return '<p>Use these cues in your own words. You can always pass.</p>'+profiles(s,a,review)+shared
+ if(!p&&s.round.page)return (talk?'':'<p>Use these cues in your own words. You can always pass.</p>')+profiles(s,a,review)+shared
  const cast=p?a.roles.map(r=>'<strong>'+r.quantity+' '+esc(r.name)+'</strong>').join('')+s.round.cast.map(id=>personTag(s,person(s,id))).join(''):
  roles(a,s.round.interaction).map((r,i)=>visible(s,a,r)?'<strong>'+castLabel(s,r,i)+'</strong>':'').join('')
  return '<h1>'+show(a.title)+'</h1>'+block('Content notice',noticeFor(a,s.round.interaction))+(cast?'<div class="roles">'+cast+'</div>':'')+
@@ -98,7 +101,7 @@ export function activity(s){
  return `<section class="reading ${['normal','large','xl'][['Standard','Large','Extra Large'].indexOf(s.settings.textSize)]}">
  <header><small>${p?'Tunnel':label(s.floor)} / ${room(s)} / ${at(s).training?esc(s.active)+' / ':''} ${deb?'Debrief':review?'✓ Completed · Review':p?'Puzzle':interactionNames[s.round.interaction]}</small>
  ${s.roster.length?button('books','Passports'):''}${button('pause','Pause')}
- ${!p&&!deb&&s.round.interaction!=='talk-through'?'<div class="pages">'+button('page','<span aria-label="Previous page">◀</span>')+'<b id="pageName" aria-live="polite">'+pageName(s)+'</b>'+button('page','<span aria-label="Next page">▶</span>')+'</div>':''}</header>
+ ${!p&&!deb?'<div class="pages">'+button('page','<span aria-label="Previous page">◀</span>')+'<b id="pageName" aria-live="polite">'+pageName(s)+'</b>'+button('page','<span aria-label="Next page">▶</span>')+'</div>':''}</header>
  <article tabindex="0">${body(s)}</article>
  <nav>${clock?'<div class="timer"><b id="clock"></b><button id="tick" data-go="tick">Start</button>'+button('resetTimer','Reset')+'</div>':''}
  ${deb?'':review?button('review','View Debrief','gold'):(diceEnabled(s)?button('dice','Roll Dice'):'')+button('complete','Complete','gold')}
