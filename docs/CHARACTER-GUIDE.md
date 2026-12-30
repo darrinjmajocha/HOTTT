@@ -2,7 +2,7 @@
 
 ## Before play
 
-Choose a file and press Play. Enter a nickname, select a color or leave Random unused selected, and press Add or Enter. Add initials for people with the same first name. Exact duplicates receive a visible number so they can be told apart. Continue to game starts tracking. Play without roster skips tracking. Reviewed rooms still open preparation before Begin.
+Choose a file and press Play. Enter a nickname, select a color or leave Random unused selected, and press Add or Enter. Add initials for people with the same first name. Exact duplicates receive a visible number so they can be told apart. Continue to game starts tracking. Play without roster asks for confirmation when at least one name has been entered or added. Cancel keeps the list and the current input. Reviewed rooms still open preparation before Begin.
 
 Participants is also available from the file and session menus and from Options. Add late arrivals, change a name or color, or choose History. Adding a participant enables profiles. Only participants without an assignment, recorded turn or discussion badge can be removed. Deactivate anyone leaving early. History stays intact, and Restore makes the participant available again. Active and inactive participants together use the 16 places in config/participants.json. Increase maximum and expand colors together for larger groups. Keep existing palette positions stable.
 
@@ -26,7 +26,13 @@ The per-story access check, communication preference and observer box have been 
 
 ## Optional roles
 
-Use the optional resident switch in S11 only if the RC wants that interaction. In Role-Play, confirm actual contact at completion. Unused optional roles earn nothing. Narration and offstage context never take roster positions. S13 has six slots. Floor 5 uses two responding leads with the RC reading the resident. The reviewed stories use fictional names alongside participant aliases. Use sign, speech, writing or pointing and allow people to pass, observe, pause or step out.
+Use the optional resident switch in S11 only if the RC wants that interaction. In Role-Play, confirm actual contact at completion. Unused optional roles earn nothing. Offstage context uses no roster position. S13 has six slots. Floor 5 uses two responding leads with the RC reading the resident. The reviewed stories use fictional names alongside participant aliases. Use sign, speech, writing or pointing and allow people to pass, observe, pause or step out.
+
+## Narrators and restarts
+
+In Role-Play each narrated character gets an actor slot with **RC Narrator** selected. Random filling leaves this choice alone. Choose a participant manually to read the cue and receive acting credit at completion. No named credit is given for the default RC choice. Keep the supplied narration boundaries, including no portrayal of a crisis or impairment. Talk-Through shows narrated characters and their cues with only the responding RA slots available for selection.
+
+Use **Reset Scenario** during play and confirm to return to role selection. The current format and available assignments are preserved. The next attempt starts on the overview with a fresh timer and no previous rolls or reactions. Completed reviews stay read-only.
 
 ## Write one role per character
 

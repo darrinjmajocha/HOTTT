@@ -3,32 +3,30 @@ import {cfg} from './tabletop.js'
 import {at} from './model.js'
 import {button as btn,esc,$,modal,close} from './ui.js'
 const action=(op,title,key='',cls='')=>btn('board',title,cls,op+'|'+key)
-const text=(b,w,c)=>esc(c.byMethod?.[w.method]||c.text)
+const text=c=>esc(c.text)
 const cancel=btn('dismiss','Cancel')
 function tile(b,w,c,i,review){
- const label=text(b,w,c)
+ const label=text(c)
  if(review)return '<p class="tile">'+label+'</p>'
- const status=w.checked&&!b.cards&&w.places[i]>=0?(correct(b,w,null,i)?' · Matched':' · Revisit'):''
+ const status=w.checked&&b.tiles&&w.places[i]>=0?
+  (correct(b,w,null,i)?'<span class="matchStatus">✓ Matched</span>':'<span class="matchStatus revisit">Revisit</span>'):''
  return action('pick',label+status,i,'tile')
 }
 function columns(b,w,deck,review){
  const rows=cards(b,deck),zones=destinations(b,w,deck)
  const card=i=>{
   if(!b.roles)return tile(b,w,rows[i],i,review)
-  const label=text(b,w,rows[i])+(w.checked&&w.places[i]>=0?(correct(b,w,deck,i)?' · Matched':' · Revisit'):'')
+  const label=text(rows[i])+(w.checked&&w.places[i]>=0?(correct(b,w,deck,i)?' · Matched':' · Revisit'):'')
   return review?'<p class="tile">'+label+'</p>':action('pick',label,i,'tile')
  }
  const tray=w.order.filter(i=>w.places[i]===-1&&!unused(b,w,i)).map(card).join('')
- const method=b.methods?'<p>Practice event · Friday, October 16 · '+esc(w.method)+' attendance</p>'+
-  (review?'':b.methods.map(m=>action('method',m,m,m===w.method?'gold':'')).join(' '))+
-  (w.method==='QR'?'<p>Step 6 · '+esc(b.zones[3])+' · Attendance is automatic.</p>':''):''
  const lane=zones.map((z,j)=>{
   const taken=w.order.filter(i=>w.places[i]===j),max=capacity(b,w,deck,j)
   const label=esc(z)+'<span>'+taken.length+(b.cards?' placed':' / '+max)+'</span>'
   return '<section class="lane">'+(review||!max?'<strong>'+label+'</strong>':action('place',label,j,'zone'))+taken.map(card).join('')+'</section>'
  }).join('')
- return method+(review?'':'<p>Choose a card, then a heading. Select a placed card to move it. A full destination swaps its first card.</p>'+
-  '<div class="tray">'+tray+'</div>')+'<div class="lanes">'+lane+'</div>'
+ return (review?'':'<p>Choose a card, then a heading. Select a placed card to move it. A full destination swaps its first card.</p>'+
+  '<div class="tray">'+tray+'</div>')+'<div class="lanes'+(b.tiles?' timeline':'')+'">'+lane+'</div>'
 }
 function matches(b,w,review){
  const row=i=>{
@@ -63,11 +61,17 @@ function report(e,w,review){
    (review?'':action('close','RC · End optional round','','gold'))
 }
 function verify(s,b,w,deck){
+ if(b.tiles){
+  if(!w.checked)return ''
+  if(solved(b,w,deck))return '<p>All five steps are in order. Select Complete.</p>'
+  const open=destinations(b,w,deck).filter((_,i)=>!w.places.includes(i))
+  return '<p>'+(open.length?'Place a card in '+open.join(', ')+'. ':'')+'Move any cards marked Revisit and check again.</p>'
+ }
  if(canFinish(b,w,deck))return '<p>RC confirmed. Select Complete to record participation.</p>'
  if(!w.checked)return ''
  if(b.cards)return '<p>'+b.discussion.map(esc).join(' ')+'</p>'+action('confirm','RC · Discussion complete','','gold')
  const success=solved(b,w,deck)
- if(!success&&!w.reviewed)return '<p>Review the open or flagged choices. '+(b.methods?'Check the planning sequence and the two tasks that happen together.':b.roles?'Compare the duties with each team’s responsibilities.':'')+'</p>'+
+ if(!success&&!w.reviewed)return '<p>Review the open or flagged choices. '+(b.roles?'Compare the duties with each team’s responsibilities.':'')+'</p>'+
   (b.matches&&full(b,w)?action('review','RC · Review unresolved rows'):'')
  if(b.matches&&s.reportRepo&&!w.extension)return '<p>Optional round · '+esc(b.extension.title)+'</p>'+action('open','Play Report Repo')+action('skip','Skip Report Repo')
  return '<p>'+(success?'All matches verified. ':'Unresolved rows reviewed with the RC. ')+esc(b.referral||'Discuss the group’s choices.')+'</p>'+
@@ -84,13 +88,14 @@ export function boardView(s,a,review){
  const tools=review?'':'<div class="boardTools">'+
   (w.history.length?action('undo','Undo'):'')+(extra?'':action('reset','Reset board'))+
   (!b.matches?action('place','Clear selected',-1):'')+
-  (b.cards?action('check','Discuss','','gold'):action('hint','Hint')+
-   (extra?'':action('check','Check','','gold'))+(w.checked?action('retry','Retry'):'')+action('reveal','RC reveal'))+'</div>'
+  (b.cards?'':action('hint','Hint')+(w.checked?action('retry','Retry'):'')+action('reveal','RC reveal'))+'</div>'
+ const check=review||extra?'':'<div class="verify" tabindex="-1">'+
+  (w.confirmed?'':action('check',b.cards?'Discuss':'Check','','gold'))+verify(s,b,w,deck)+'</div>'
  const content=extra?report(b.extension,w,false):(b.matches?matches(b,w,review):columns(b,w,deck,review))+
  (w.extension==='closed'?report(b.extension,w,true):'')
  return '<section class="board" tabindex="-1"><p>'+esc(cfg.training.boardIntro)+'</p><strong>'+esc(a.training.group)+'</strong>'+local+
   '<div class="statusLine" role="status">'+(extra?'Report Repo · '+w.edits.length+'/8 discussed':count+' / '+total+' placed')+'<span id="selection"></span></div>'+
-  tools+content+(review||extra?'':'<div class="verify" tabindex="-1">'+verify(s,b,w,deck)+'</div>')+'</section>'
+  tools+content+check+'</section>'
 }
 function deckDialog(b,deck){
  const rows=[...(deck||[]),...Array(6).fill(null)]
@@ -138,7 +143,7 @@ export function boardAction(key,{s,save,refresh,ask,info,el}){
  if(op==='reveal'){
   if(b.cards)return
   const lines=extra?b.extension.issues.map(x=>x.phrase+' → '+x.repair):b.matches?b.matches.map(x=>[x.task,x.portal,x.action].join(' → ')):
-   cards(b,deck).map((x,k)=>(x.byMethod?.[w.method]||x.text)+' → '+(destinations(b,w,deck)[expected(b,w,deck,k)]||b.zones[3]))
+   cards(b,deck).map((x,k)=>x.text+' → '+destinations(b,w,deck)[expected(b,w,deck,k)])
   return modal('RC review','<ol>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>')
  }
  if(op==='pick'||op==='phrase'){
@@ -151,12 +156,11 @@ export function boardAction(key,{s,save,refresh,ask,info,el}){
  }
  if(op==='review')return ask('Review unresolved rows?','Use RC reveal to discuss the correct routes. Confirm that every unresolved row has been reviewed. The original choices will remain visible.',()=>{move(s,a,op);update('.verify')},'Reviewed')
  if(op==='place')move(s,a,op,n,i)
- else if(op==='method')move(s,a,op,arg)
  else if(op==='portal'||op==='action'){move(s,a,op,i,+key.split('|')[2]);close()}
  else if(op==='repair'||op==='propose'){
   if(!selected)return info('Select a phrase first.')
   move(s,a,'edit',b.extension.issues.findIndex(x=>x.start===n),op==='repair'?i:$('#proposal').value)
  }else if(op==='retry'&&extra)return ask('Retry Report Repo?','Clear the proposals in this optional round?',()=>{move(s,a,op);update()},'Retry')
  else move(s,a,op)
- update(['check','skip','close','confirm'].includes(op)?'.verify':op==='place'?($('.tray .tile')?'.tray .tile':'.boardTools button.gold'):op==='portal'||op==='action'?'[data-i="'+(op==='portal'?'system':'form')+'|'+i+'"]':null)
+ update(['check','skip','close','confirm'].includes(op)?'.verify':op==='place'?(s.boards[a.id].places.includes(-1)?'.tray .tile':'.verify button.gold'):op==='portal'||op==='action'?'[data-i="'+(op==='portal'?'system':'form')+'|'+i+'"]':null)
 }

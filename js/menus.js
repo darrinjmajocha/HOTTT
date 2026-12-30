@@ -34,6 +34,7 @@ export function helpText(){
 }
 export function notice(s,k){
  const t=stats(s),full=k==='full'
+ if(k==='tunnel')return ['Explore the Tunnel!', '<p>You’ve completed '+t.r+' scenarios. Take the elevator to <strong>A · Tunnel</strong> for a team puzzle.</p>',button('ack','Continue','gold')]
  if(!full&&k!=='milestone')return [label(k)+' Unlocked!','<p>The elevator can now take you to '+label(k)+'.</p>',button('ack','Continue','gold')]
  return [full?'100% Complete!':'Training Milestone Reached!',`<p>${full?'Congratulations! You’ve completed every available activity.':'You’ve reached the Floor 5 goal. Keep exploring or finish here.'}</p><p>${t.r} scenarios · ${t.p} puzzles · ${t.total-t.n} remaining</p>${full?'<div class="grid">'+floors.map(f=>label(f)+' · '+stats(s,f).n+'/'+stats(s,f).total).map(x=>'<b>'+x+'</b>').join('')+'</div>':''}`,button('ack','Continue Exploring','gold')+button('noticeSummary','Session Summary')+button('end','Return to File Menu')+(full?button('export','Export Save'):'')]
 }

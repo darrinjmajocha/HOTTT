@@ -1,4 +1,4 @@
-import {prepare,begin,sanitizeRoll,portable} from './training.js'
+import {prepare,begin,resetScenario,sanitizeRoll,portable} from './training.js'
 import {boardAction} from './board-view.js'
 import {canFinish} from './boards.js'
 import {floors,copy,check,validatePack,validateSettings,validateSave,iso,fresh,assign,at,complete,home,evaluate,stats,accessible,label,needed,replaceContent} from './model.js'
@@ -95,6 +95,8 @@ function ask(title,text,fn,yes='Confirm',other=''){
 }
 function info(message){dialogMode='info';modal('HOTTT','<p>'+esc(message)+'</p>')}
 function dismiss(){
+ const books=$('dialog[open] [data-go="backToBooks"]')
+ if(books)return act('backToBooks',books.dataset.i,books)
  if(dialogMode==='notice')return ack(false)
  if(dialogMode==='intro'){s.intro=false;save();audio.music(s.floor)}
  close();dialogMode='';confirmAction=null
@@ -224,7 +226,7 @@ async function travel(f){
  if(f===s.floor)return
  hall.pose('back');audio.music(null);audio.restart();audio.cue('elevator-depart')
  if(!reduced())await wait(anim.back.ms)
- await loadFloor(f,()=>{s.floor=f;s.pos=2;save();audio.cue('elevator-arrive')})
+ await loadFloor(f,()=>{s.floor=f;s.pos=2;if(f==='A'){s.tunnelVisited=true;evaluate(s)}save();audio.cue('elevator-arrive')})
 }
 async function leave(){
  const celebrate=s.celebrate,quiet=at(s)?.training?.sensitive
@@ -286,11 +288,17 @@ function board(key,el){
 }
 function finish(){
  const a=at(s),w=s.boards[a.id]
- if(a.training?.board&&!canFinish(a.training.board,w,w?.local?s.localDeck:null))return info('Finish the board and confirm the discussion first.')
+ if(a.training?.board&&!canFinish(a.training.board,w,w?.local?s.localDeck:null)){
+  if(a.training.board.kind==='timeline'&&w){
+   board('check|')
+   return info(w.places.includes(-1)?'Place one card in each of the five steps.':'Some steps are out of order. Move the cards marked Revisit, then select Complete.')
+  }
+  return info('Use the controls below the puzzle to check the board and confirm the discussion.')
+ }
  const commit=()=>{
   if(!complete(s))return info('Finish the activity first.')
   save()
-  if(!a.training?.sensitive)audio.cue('scenario-complete')
+  audio.cue('scenario-complete')
   render('debrief')
  }
  if(!a.training)return commit()
@@ -330,7 +338,7 @@ async function act(id,i,el){
   if(broken.has(index))return ask('Unreadable slot','This local file could not be validated. Reset it or cancel and use Import Save to restore a backup.',()=>{store(index,null);render('files')},'Reset File')
   s=slots[index]||newSlot();audio.apply(s.settings);audio.restart();return fade(t.menu,()=>render('file'))
  case 'play':case 'resume':audio.cue('ui-confirm');return resume()
- case 'files':save();return render('files')
+ case 'files':save();audio.music(null);return fade(t.start,()=>render('files'))
  case 'pause':return render('pause')
  case 'options':case 'manage':return navigate(id)
  case 'help':dialogMode='help';return modal('How to play',menus.helpText())
@@ -374,6 +382,11 @@ async function act(id,i,el){
  case 'dest':return destination(+i)
  case 'travel':return travel(i)
  case 'board':return board(i,el)
+ case 'resetScenario':
+  if(page!=='activity'||s.floor==='A'||s.completed.includes(s.active))return
+  return ask('Reset scenario?','Return to role selection with the current assignments. The timer, rolls and reactions will start over. Other rooms will stay as they are.',()=>{
+   if(resetScenario(s,at(s))){save();render('assignment')}
+  },'Reset Scenario')
  case 'complete':if(page==='activity'&&s.screen==='activity'&&!s.completed.includes(s.active))return finish();return
  case 'review':if(!s.completed.includes(s.active))return;s.screen='debrief';save();return render('debrief')
  case 'leave':return leave()

@@ -40,7 +40,7 @@ export function edit(a){
  return panel(puzzle?'Edit Puzzle':'Edit Scenario',`<form id="edit" data-puzzle="${puzzle}" data-id="${esc(a.id)}">${toggle('enabled','Enabled',a.enabled)}${field('title','Title',true)}${field('summary','Short summary',false,2)}
  ${field('notice','Content notice · visible before assignment')}
  ${select('badgeId','Activity badge',[['','Automatic by activity ID'],...cfg.badges.filter(b=>b.activityId).map(b=>[b.id,b.name])],a.badgeId)}
- <fieldset><legend>Required roles</legend><div id="roles">${(puzzle?a.roles:roles(a)).map(r=>role(r,puzzle)).join('')}</div>${button('add','+ Add role')}</fieldset>
+ <fieldset><legend>Required roles</legend><div id="roles">${(puzzle?a.roles:roles(a).filter(r=>!r.narrated)).map(r=>role(r,puzzle)).join('')}</div>${button('add','+ Add role')}</fieldset>
  ${puzzle?field('materials','Materials',false,2):extraFields(a)}${field('description',puzzle?'Instructions':'Full scenario',true,6)}${field('extra',puzzle?'Additional information':'Additional instructions',false,3)}${field('debriefTitle','Debrief title')}${field('debrief','Debrief content',true,5)}
  <details><summary>Training rules and board JSON</summary><p>Update target and optional role IDs when changing role keys. Use fictional content only. Configure staff separately on the leadership board.</p>
  <label>Training definition<textarea name="training" rows="18" spellcheck="false">${esc(a.training?JSON.stringify(a.training,null,2):'')}</textarea></label></details>

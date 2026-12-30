@@ -104,6 +104,7 @@ const server=require('./server.cjs')
     await p.waitForSelector('main:not([aria-busy])',{state:'attached'})
     assert((await p.getAttribute('#actor','src')).includes('01_walk'))
    }else await go('leave')
+   if(f==='1'&&i===3)assert((await p.innerText('#dialogTitle')).includes('Tunnel'))
    if(await p.locator('dialog[open]').count())await go('ack')
   }
   assert.equal(await p.locator('.spot.done').count(),4)
@@ -116,7 +117,7 @@ const server=require('./server.cjs')
  }
  const end=await state()
  assert.equal(end.completed.length,24)
- assert.deepEqual(end.seen,['2','3','4','5','milestone','full'])
+ assert.deepEqual(end.seen,['2','tunnel','3','4','5','milestone','full'])
  console.log('PASS 24 activities and all notifications')
  await p.addInitScript(()=>{Storage.prototype.setItem=()=>{throw Error('quota')}})
  await p.goto(url);await go('start');await go('slot',3);await go('play');await go('skip');await go('dismiss')
@@ -235,6 +236,18 @@ const server=require('./server.cjs')
   }
   console.log('Decoded',key,actual.start,actual.end,actual.duration)
  }
+ await click('pause')
+ await motion.evaluate(()=>{
+  window.blackout=false
+  window.fadeFrames=[]
+  const main=document.querySelector('main')
+  main.addEventListener('transitionend',e=>{if(e.target===main&&e.propertyName==='opacity')window.fadeFrames.push(+getComputedStyle(main).opacity)})
+ })
+ await click('files')
+ await motion.waitForSelector('main.files:not([aria-busy])')
+ await motion.waitForFunction(()=>window.fadeFrames.includes(1))
+ assert(await motion.evaluate(()=>window.blackout&&document.querySelector('main.files')&&getComputedStyle(document.querySelector('main')).opacity==='1'))
+ console.log('PASS fade through black to File Select')
  assert.deepEqual(errors,[])
  console.log('PASS normal movement, wave, return, elevator frame and arrival')
  }finally{await browser.close()}

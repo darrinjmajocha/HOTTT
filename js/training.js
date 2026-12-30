@@ -21,7 +21,7 @@ export function validateTraining(a,legacy=false){
   need(!story.test(a.id)&&t.mode==='board'&&text(t.group)&&!t.allowTimer&&!t.allowChecks.length&&t.board,a.id+' needs a complete collaborative board.')
   validateBoard(a);return
  }
- const actors=roles(a).filter(r=>r.type==='actor').map(r=>r.id)
+ const actors=roles(a).filter(r=>r.type==='actor'&&!r.narrated).map(r=>r.id)
  const refs=xs=>unique(xs)&&xs.every(id=>actors.includes(id))
  need(!board.test(a.id)&&['guided','discussion','role-play'].includes(t.mode)&&!t.board&&(t.observer===undefined||text(t.observer))&&text(a.notice)&&bool(t.sensitive)&&(t.residentEncounter===undefined||bool(t.residentEncounter))&&
   strings(t.offstage)&&Array.isArray(t.narrated)&&t.narrated.every(x=>text(x?.name)&&text(x.cue))&&(t.rollHint===undefined||typeof t.rollHint==='string')&&
@@ -32,11 +32,11 @@ export function validateTraining(a,legacy=false){
   (number<11||t.allowChecks.every(k=>number===13&&k==='reaction')),'This activity cannot use that timer or check.')
 }
 export function setupTraining(s){
- return Object.assign(s,{starts:[],doorRA:'',drawn:[],boards:{},casts:[],reportRepo:true,localDeck:null,missingDeck:false})
+ return Object.assign(s,{starts:[],tunnelVisited:false,doorRA:'',drawn:[],boards:{},casts:[],reportRepo:true,localDeck:null,missingDeck:false})
 }
 export function validateProgress(s){
  const get=id=>s.activities.find(a=>a.id===id)
- need(bool(s.reportRepo)&&bool(s.missingDeck)&&Array.isArray(s.starts)&&s.starts.every(x=>{
+ need(bool(s.tunnelVisited)&&bool(s.reportRepo)&&bool(s.missingDeck)&&Array.isArray(s.starts)&&s.starts.every(x=>{
   const a=get(x?.id)
   return a?.training&&a.floor!=='A'
  })&&unique(s.starts.map(x=>x.id)),'Invalid story history.')
@@ -86,6 +86,7 @@ export function prepare(s,a){
 }
 export function begin(s,a){
  if(a.floor==='A'){
+  s.tunnelVisited=true
   if(a.training?.board&&!s.boards[a.id]&&!(s.missingDeck&&a.training.board.kind==='leadership')){
    s.boards[a.id]=makeBoard(a,a.training.board.kind==='leadership'?s.localDeck:null)
   }
@@ -98,6 +99,16 @@ export function begin(s,a){
  })
  s.doorRA=''
  if(a.training&&!s.starts.some(x=>x.id===a.id))s.starts.push({id:a.id})
+}
+export function resetScenario(s,a){
+ if(!a||s.active!==a.id||s.screen!=='activity'||a.floor==='A'||s.completed.includes(a.id))return false
+ const previous=s.round
+ s.round=newRound(a,previous)
+ s.round.optional=previous.optional
+ s.round.cast=s.round.cast.map(id=>s.settings.profiles&&person(s,id)?.active?id:'')
+ s.casts=s.casts.filter(row=>row.id!==a.id)
+ s.screen='assignment'
+ return true
 }
 export function permit(s,a,kind,target){
  if(!a||!s.settings[kind]||!['context','resource','outcome','reaction','free'].includes(kind))return false

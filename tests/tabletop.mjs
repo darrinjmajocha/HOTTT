@@ -22,7 +22,7 @@ for(const f of m.floors)for(const pos of m.doors){
  const a=m.at(s)
  s.active=a.id;s.screen='activity';s.round=t.newRound(a)
  if(f==='A')s.round.cast=[p.id]
- else s.round.cast[a.order===2&&t.roles(a).at(-1).type==='actor'?t.roles(a).length-1:0]=p.id
+ else s.round.cast[a.order===2&&a.roles.at(-1).type==='actor'?a.roles.length-1:0]=p.id
  exercise(s)
  m.complete(s);m.complete(s)
  assert(p.activityBadges.includes(t.activityBadgeFor(a).id))

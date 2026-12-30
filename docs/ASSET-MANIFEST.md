@@ -1,6 +1,6 @@
-# Asset manifest · 0.3.0
+# Asset manifest · 0.3.3
 
-Review 04 replaces the 24 activity badges and public visual guide. The existing milestone, participation and reaction images retain their filenames. The participant silhouette is a separate recolorable SVG.
+Review 04 replaces the 24 activity badges and public visual guide. Version 0.3.3 replaces the six milestone and participation images using HOTTT-Achievement-Badges.zip at their original paths. The participant silhouette is a separate recolorable SVG.
 
 ## Replacement
 
@@ -32,12 +32,12 @@ For each PNG below, replace the file in place with the same case-sensitive path,
 | assets/badges/activities/activity-22.png | Planning Ahead | Lavender calendar with four pale squares | PNG 128 × 128 | Alpha | Review 04 |
 | assets/badges/activities/activity-23.png | The Right Form | Orange folder with a sheet of paper | PNG 128 × 128 | Alpha | Review 04 |
 | assets/badges/activities/activity-24.png | Campus Connections | Ivory campus building on a green disc | PNG 128 × 128 | Alpha | Review 04 |
-| assets/badges/participation/role-responding-ra.png | Stepping Up | Respond as an RA. | PNG 128 × 128 | Alpha | Kit placeholder |
-| assets/badges/participation/role-actor.png | In Character | Portray a character. | PNG 128 × 128 | Alpha | Kit placeholder |
-| assets/badges/participation/role-puzzle.png | Puzzle Participant | Join a puzzle. | PNG 128 × 128 | Alpha | Kit placeholder |
-| assets/badges/milestones/milestone-versatile.png | Both Sides | Try both responding and acting. | PNG 128 × 128 | Alpha | Kit placeholder |
-| assets/badges/milestones/milestone-five.png | High Five | Take part in five activities. | PNG 128 × 128 | Alpha | Kit placeholder |
-| assets/badges/milestones/milestone-all-floors.png | Floor Explorer | Participate on each numbered floor. | PNG 128 × 128 | Alpha | Kit placeholder |
+| assets/badges/participation/role-responding-ra.png | Stepping Up | Respond as an RA. | PNG 128 × 128 | Alpha | Achievement artwork 0.3.3 |
+| assets/badges/participation/role-actor.png | In Character | Portray a character. | PNG 128 × 128 | Alpha | Achievement artwork 0.3.3 |
+| assets/badges/participation/role-puzzle.png | Puzzle Participant | Join a puzzle. | PNG 128 × 128 | Alpha | Achievement artwork 0.3.3 |
+| assets/badges/milestones/milestone-versatile.png | Both Sides | Try both responding and acting. | PNG 128 × 128 | Alpha | Achievement artwork 0.3.3 |
+| assets/badges/milestones/milestone-five.png | High Five | Take part in five activities. | PNG 128 × 128 | Alpha | Achievement artwork 0.3.3 |
+| assets/badges/milestones/milestone-all-floors.png | Floor Explorer | Participate on each numbered floor. | PNG 128 × 128 | Alpha | Achievement artwork 0.3.3 |
 | assets/reactions/defensive.png | Defensive | Reaction die and character cards | PNG 96 × 96 | Alpha | Kit placeholder |
 | assets/reactions/frustrated.png | Frustrated | Reaction die and character cards | PNG 96 × 96 | Alpha | Kit placeholder |
 | assets/reactions/withdrawn.png | Withdrawn | Reaction die and character cards | PNG 96 × 96 | Alpha | Kit placeholder |

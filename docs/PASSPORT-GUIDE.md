@@ -4,6 +4,8 @@
 
 Open Session Summary from a file, the in-game menu, the training milestone or full completion. The list stays in roster order. Expand Opportunities for the next activity to see who has yet to take a responding or acting turn. History shows completed activities and roles. Use Correct Participation to reassign a completed cast or change puzzle participants, then Save corrections. Inactive participants can be included in corrections. No replay is required.
 
+During a scenario or debrief, open **Passports → View Passport**. Back or Escape returns to the list so you can open the next passport. The same applies to Show QR Code. Passport images and text alternatives show responding RA, acting and puzzle counts. The combined turn count remains in Session Summary and the CSV.
+
 ## Recognize discussion contributions
 
 1. Complete the activity and confirm the cast. Open **Passports → Award Badges** on the debrief. For earlier activities, choose **Session Summary → Award Badges** and pick a completed activity by badge name and ID.
@@ -18,7 +20,7 @@ The summary offers a CSV participation export with separate columns for activity
 
 ## Reviewed badges
 
-Codes 1–24 use the updated neutral activity labels, and 25–30 keep the prior achievements. Older snapshots can show the new artwork. A3+ shares code 23. The snapshot excludes role dialogue, story titles, staff lists, communication choices and draft edits. The QR code is solely for viewing recognition. Program Precipice uses a fictional attendance method with no scan.
+Codes 1–24 use the updated neutral activity labels, and 25–30 use the new achievement artwork with the same thresholds. Older snapshots can show the new artwork. A3+ shares code 23. The snapshot excludes role dialogue, story titles, staff lists, communication choices and draft edits. The QR code is solely for viewing recognition. Program Precipice uses a fictional attendance method with no scan.
 
 ## QR snapshots
 

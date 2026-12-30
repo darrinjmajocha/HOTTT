@@ -42,6 +42,11 @@ dialog:has([data-credit]) label{display:block;margin:.5em 0}
 .match small:empty{display:none}
 .draft{line-height:2.45}
 .board .phrase{padding:.24em .35em;margin:.12em .05em}
+.timeline .lane{container-type:inline-size}
+.timeline .lane .tile{font-size:clamp(.92rem,11cqi,1em);padding:.5em .35em;text-wrap:pretty}
+.timeline .matchStatus{display:block;color:var(--mint);font-weight:bold;margin-top:.4em}
+.timeline .revisit{color:var(--yellow)}
+.timeline [aria-pressed=true] .matchStatus{color:inherit}
 .verify{padding:.4em 0}
 .verify button{margin:.3em}
 .board :focus-visible,.reading :focus-visible,.formatChoice :focus-visible{outline:3px solid white;outline-offset:2px}

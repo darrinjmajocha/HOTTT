@@ -47,6 +47,7 @@ export function timer(o,reset=true){
 function castLabel(s,r,i){
  const talk=s.round.interaction==='talk-through'
  const p=talk&&r.type!=='responding-ra'?null:person(s,s.round.cast[i])
+ if(r.narrated)return (p?personTag(s,p):'RC Narrator')+' · '+esc(r.characterName)
  const character=r.characterName&&(!p||at(s).useParticipantNames===false)?r.characterName:''
  return (p?personTag(s,p)+' · ':'')+esc(r.name)+(character?' · '+esc(character):'')
 }
@@ -79,11 +80,13 @@ export function body(s){
   return (earned?'<div class="earned" role="status"><span class="badgeFallback" hidden>★</span><img alt="'+esc(activityBadge.alt||activityBadge.name)+'" src="'+esc(activityBadge.image)+'">Badge earned · '+esc(activityBadge.name)+'</div>':'')+'<h1>'+show(a.debriefTitle||'Things to Consider')+'</h1>'+block(show(a.title),a.debrief)+(s.boards[a.id]?.extension==='closed'?block('Report Repo',a.training.board.extension.debrief):'')
  }
  const t=a.training,talk=s.round.interaction==='talk-through'
- const context=t&&!p?t.narrated.map(x=>block('RC reads · '+esc(x.name),x.cue)).join('')+block('Offstage',t.offstage.join(', ')):''
+ const offstage=t&&!p?block('Offstage',t.offstage.join(', ')):''
+ const context=t&&!p?t.narrated.map(x=>block('Narration · '+esc(x.name),x.cue)).join('')+offstage:''
  const shared=context?'<div class="brief">'+context+'</div>':''
- if(!p&&s.round.page)return (talk?'':'<p>Use these cues in your own words. You can always pass.</p>')+profiles(s,a,review)+shared
+ if(!p&&s.round.page)return (talk?'':'<p>Use these cues in your own words. You can always pass.</p>')+profiles(s,a,review)+offstage
+ const overview=talk?[...roles(a,'talk-through'),...roles(a).filter(r=>r.narrated)]:roles(a)
  const cast=p?a.roles.map(r=>'<strong>'+r.quantity+' '+esc(r.name)+'</strong>').join('')+s.round.cast.map(id=>personTag(s,person(s,id))).join(''):
- roles(a,s.round.interaction).map((r,i)=>visible(s,a,r)?'<strong>'+castLabel(s,r,i)+'</strong>':'').join('')
+ overview.map((r,i)=>visible(s,a,r)?'<strong>'+castLabel(s,r,i)+'</strong>':'').join('')
  return '<h1>'+show(a.title)+'</h1>'+block('Content notice',noticeFor(a,s.round.interaction))+(cast?'<div class="roles">'+cast+'</div>':'')+
   block('Materials',a.materials)+block(p?'Instructions':'Scenario',a.description)+(talk?'<p class="talkPrompt">Talk through what you would do first, why, and what you would do next.</p>':'')+block('Known context',a.context)+block(p?'Additional information':'Additional instructions',a.extra)+shared+(t?.board?boardView(s,a,review):'')
 }
@@ -105,5 +108,6 @@ export function activity(s){
  <article tabindex="0">${body(s)}</article>
  <nav>${clock?'<div class="timer"><b id="clock"></b><button id="tick" data-go="tick">Start</button>'+button('resetTimer','Reset')+'</div>':''}
  ${deb?'':review?button('review','View Debrief','gold'):(diceEnabled(s)?button('dice','Roll Dice'):'')+button('complete','Complete','gold')}
+ ${!p&&!review&&!deb?button('resetScenario','Reset Scenario'):''}
  ${button('leave',p?'Return to Tunnel':'Return to Floor')}</nav></section>`
 }

@@ -1,5 +1,5 @@
 import {validateTraining,validateProgress,setupTraining,sanitizeRoll} from './training.js'
-import {canFinish,validateState} from './boards.js'
+import {canFinish,validateState,upgradeTimeline} from './boards.js'
 import {cfg,roles,setup,migrate,validateOptions,validateSession,validateFields,record,recalculate,version} from './tabletop.js'
 export {version}
 export const floors=['1','2','3','4','5','A'], doors=[0,1,3,4]
@@ -11,7 +11,7 @@ export const iso=()=>new Date().toISOString()
 export function check(ok,message='Invalid data'){if(!ok)throw Error(message)}
 const str=x=>typeof x==='string', filled=x=>str(x)&&x.trim(), range=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
 function unique(xs,allowed){return Array.isArray(xs)&&new Set(xs).size===xs.length&&xs.every(x=>allowed.includes(x))}
-export function validatePack(p){
+export function validatePack(p,boards={}){
  check(p?.type==='HOTTT-Pack'&&[1,2].includes(p.schema),'Expected a HOTTT-Pack, schema 1 or 2.')
  check(Array.isArray(p.activities)&&p.activities.length===24,'Expected 20 scenarios and four puzzles.')
  const legacy=p.activities.every(a=>a&&a.training===undefined)
@@ -24,6 +24,11 @@ export function validatePack(p){
   check(Array.isArray(a.roles)&&(a.floor==='A'||a.roles.length)&&a.roles.every(r=>filled(r?.name)&&range(r.quantity,1,999)),'Check role names and quantities for '+a.id)
   validateFields(a)
   validateTraining(a,legacy)
+  if(a.training?.board?.kind==='timeline'&&a.training.board.methods)upgradeTimeline(a,boards[a.id])
+  if(a.id==='S19'&&a.training){
+   a.description=a.description.replace('Your facilitator identifies this as an emergency. Talk through the first minute together.', 'In this exercise, Taylor needs emergency help now. What would you say to Taylor, and how would the two of you arrange help in the first minute?')
+   for(const x of a.training.narrated)if(x.cue==='The facilitator narrates. No one performs a crisis.')x.cue='Read Taylor’s part as narration. No one performs a crisis.'
+  }
  }
  for(const f of floors)check(on(p,f).every((a,i)=>a.order===i+1)&&on(p,f).length===4,label(f)+' needs four entries ordered 1 to 4.')
  return p.activities
@@ -80,6 +85,9 @@ export function home(s){
   s.casts.push({id:s.active,interaction:s.round.interaction,cast:[...s.round.cast],optional:s.round.optional})
  }
  Object.assign(s,{screen:'floor',active:null,celebrate:false,round:null})}
+function tunnelDue(s){
+ return !s.tunnelVisited&&stats(s).r>=3&&stats(s,'A').total>0
+}
 export function evaluate(s){
  if(s.seed===null)return
  s.unlocked=earned(s)
@@ -90,6 +98,7 @@ export function evaluate(s){
   events.push('full')
   if(!s.seen.includes('milestone'))s.seen.push('milestone')
  }else if(goal&&stats(s,'5').n>=goal)events.push('milestone')
+ if(tunnelDue(s))events.push('tunnel')
  s.pending=events.filter(k=>!s.seen.includes(k))
 }
 export function complete(s){
@@ -152,18 +161,20 @@ export function replaceContent(s,items,reset){
  evaluate(s)
 }
 export function validateSave(s){
+ const upgrading=s?.version!==version
  migrate(s)
- check(s?.type==='HOTTT-Save'&&s.schema===2&&s.version===version,'Expected a HOTTT save from v0.1.0, v0.2.0, v0.3.0, v0.3.1 or v0.3.2.')
- validatePack({type:'HOTTT-Pack',schema:1,activities:s.activities})
+ check(s?.type==='HOTTT-Save'&&s.schema===2&&s.version===version,'Expected a HOTTT save from v0.1.0, v0.2.0, v0.3.0, v0.3.1, v0.3.2 or v0.3.3.')
+ validatePack({type:'HOTTT-Pack',schema:1,activities:s.activities},s.boards)
  validateSettings(s.settings)
  check(filled(s.name)&&str(s.created)&&Number.isFinite(Date.parse(s.created))&&floors.includes(s.floor)&&range(s.pos,0,4)&&[s.celebrate,s.intro].every(x=>typeof x==='boolean'),'Invalid file name, date or destination.')
- const events=['2','3','4','5','milestone','full']
+ const events=['2','3','4','5','milestone','full','tunnel']
  check(unique(s.completed,s.activities.map(a=>a.id))&&unique(s.unlocked,floors)&&unique(s.pending,events)&&unique(s.seen,events)&&s.rooms&&typeof s.rooms==='object'&&!Array.isArray(s.rooms),'Invalid progress or notification records.')
  if(s.seed===null){
   check(s.lastPlayed===null&&!Object.keys(s.rooms).length&&!s.completed.length&&!s.pending.length&&!s.seen.length&&s.pos===2&&s.floor==='1'&&s.screen==='floor'&&s.unlocked.join()==='1,A','Invalid fresh file.')
  }else{
   check(range(s.seed,0,4294967295)&&str(s.lastPlayed)&&Number.isFinite(Date.parse(s.lastPlayed))&&s.unlocked.join()===earned(s).join()&&accessible(s,s.floor),'Inconsistent session progress.')
   for(const f of floors)check(unique(s.rooms[f],on(s,f).map(a=>a.id))&&s.rooms[f].length===4,'Invalid assignments on '+label(f))
+  if(upgrading&&tunnelDue(s)&&!s.seen.includes('tunnel')&&!s.pending.includes('tunnel'))s.pending.push('tunnel')
   const expected=copy(s);evaluate(expected)
   check(expected.pending.join()===s.pending.join()&&expected.seen.join()===s.seen.join(),'Inconsistent notifications.')
  }

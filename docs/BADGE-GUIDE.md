@@ -45,9 +45,9 @@ Report Repo shares A3 and code 23. Keep neutral labels in notices and portable s
 | 23 | activity-23 | A3 | activity-23.png | The Right Form | Orange folder with a sheet of paper |
 | 24 | activity-24 | A4 | activity-24.png | Campus Connections | Ivory campus building on a green disc |
 
-## Additional badges
+## Achievement badges
 
-Paths are relative to `assets/badges/`.
+The six 0.3.3 images use the existing award rules and passport codes 25–30. Paths are relative to `assets/badges/`.
 
 | Configuration key | Filename | Badge | Requirement |
 | --- | --- | --- | --- |

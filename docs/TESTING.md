@@ -1,4 +1,16 @@
-# Acceptance record · HOTTT 0.3.2
+# Acceptance record · HOTTT 0.3.3
+
+All four Node suites and all four Chrome suites passed using the commands below. The interaction suite also passed in Edge. Tests used synthetic participants, temporary profiles and local storage. The projection checks used browser viewports. No physical projector, room speaker or mobile device was used.
+
+| Area | Verification |
+| --- | --- |
+| Passports | Checked Back and Escape from the debrief, the three remaining role totals, the completed passport, rendering, QR scan, PNG, PDF and ZIP. Compared all six replacement PNGs byte for byte with HOTTT-Achievement-Badges.zip. All are 128 × 128 RGBA. |
+| Session | Tested names entered with Enter, cancel and confirm when skipping, an unsaved name, no roster, scenario reset and cancellation, timer and roll reset, saved credit, immediate Resume and a separate file-select fade. |
+| Scenarios | Checked Eli’s RC assignment, optional reassignment to a named narrator and acting credit. Checked the revised S19 prompt. Tested every profile page in both formats and verified the configured completion effect in all 24 debriefs via Web Audio. |
+| Tunnel | Tested the third-scenario reminder, prior visit suppression and reset. Checked all four boards with the bottom controls. Verified a five-step finish with and without Check, rejection of missing or misplaced cards, swapping, retry, undo and read-only review. |
+| Compatibility | Ran 321 synthetic save checks using the 0.3.0, 0.3.1 and 0.3.2 implementations. Covered both earlier attendance paths, partial and completed boards, all 24 activities, optional round edits, role order, discussion awards and save round trips. |
+
+# Historical results · HOTTT 0.3.2
 
 Use the commands below for the four Node and four browser suites. The interaction browser test also runs on Edge.
 

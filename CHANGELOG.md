@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3 · Scenario controls, passports and Tunnel puzzles
+
+- Return to the passport list from an individual passport or QR view. Show three role counts and the six replacement achievement images on printed and digital passports.
+- Give narrated characters their own cards and editable actor slots with RC Narrator as the default. Make the emergency premise in Taylor’s scenario explicit.
+- Reset an unfinished scenario to role selection. Confirm roster skipping after a name is entered. Fade through black on Return to File Select.
+- Play the completion cue at every new debrief, including sensitive scenarios. Retain the quiet return to the floor for those scenarios.
+- Put puzzle checks below the board. Give Program Precipice five numbered steps and allow a correct sequence to finish directly. Remind groups about the Tunnel after three scenarios if they have yet to visit.
+- Migrate older narration slots, attendance boards and saved moves. Keep participation, discussion awards, achievement requirements and passport codes.
+
 ## 0.3.2 · Discussion badges and character profiles
 
 - Award activity badges to discussion contributors through Passports or Session Summary. Edit selections later without changing the cast, role counts or RA rotation.

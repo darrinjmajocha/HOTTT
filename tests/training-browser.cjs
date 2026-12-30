@@ -44,6 +44,12 @@ const bank=require('../examples/example-scenario-pack.json').activities
  await p.route('**/config/transitions.json',route=>route.fulfill({json:{...require('../config/transitions.json'),floorBlack:10}}))
  await p.addInitScript(()=>{
   window.soundLeaks=[]
+  window.sounds=[]
+  const tone=OscillatorNode.prototype.start
+  OscillatorNode.prototype.start=function(...args){
+   window.sounds.push(this.frequency.value)
+   return tone.apply(this,args)
+  }
   const start=AudioBufferSourceNode.prototype.start
   AudioBufferSourceNode.prototype.start=function(...args){
    if(this.loop&&document.querySelector('main.activity,main.debrief'))window.soundLeaks.push(location.pathname)
@@ -91,6 +97,12 @@ const bank=require('../examples/example-scenario-pack.json').activities
   if(a.notice)assert((await p.innerText('.notice')).includes(a.notice))
   if(a.floor!=='A')assert.equal(await p.locator('main .member b').count(),a.roles.length-a.training.optionalRoleIds.length+a.training.narrated.length)
   if(a.id==='S11'){await go('randomCast');assert.equal((await get()).round.cast.filter(Boolean).length,2);await p.check('[data-prep=optional]');await go('randomCast')}
+  if(a.id==='S12'){
+   assert.equal(await p.innerText('[data-cast="3"] option:checked'),'RC Narrator')
+   await go('randomCast')
+   assert.equal(await p.inputValue('[data-cast="3"]'),'')
+   await snap('eli-setup')
+  }
   if(a.id==='S13')await go('randomCast')
   if(a.floor==='A'&&a.order!==2)await go('everyone')
   await go('begin')
@@ -102,9 +114,15 @@ const bank=require('../examples/example-scenario-pack.json').activities
   if(a.floor!=='A'){
    assert(!text.includes(a.training.observer))
    assert(!text.includes('Practice only.'))
-   for(const x of a.training.narrated)assert(text.includes(x.cue))
+   for(const x of a.training.narrated){
+    assert(text.includes(x.cue))
+    assert((await p.innerText('.roles')).includes('RC Narrator · '+x.name))
+   }
+   if(a.id==='S12')await snap('eli-room')
+   if(a.id==='S19')assert(text.includes('Taylor needs emergency help now'))
    await go('page')
-   assert.equal(await p.locator('.character').count(),a.roles.length)
+   assert.equal(await p.locator('.character').count(),a.roles.length+a.training.narrated.length)
+   for(const x of a.training.narrated)assert((await p.textContent('.cards')).includes(x.cue))
    for(const r of a.roles)for(const line of r.motivations)assert((await p.textContent('.cards')).includes(line))
    assert.equal(await p.locator('[data-go=face]').count(),a.training.reactionTargets.length)
    if(a.id==='S13'){
@@ -115,10 +133,13 @@ const bank=require('../examples/example-scenario-pack.json').activities
   }else{
    if(a.id==='A4')await layout('sixRoles')
    await play(p,a.id,'key',true)
+   if(a.id==='A2')await snap('steps')
   }
   await go('complete')
   if(a.id==='S13')await p.uncheck('[data-credit="0"]')
+  await p.evaluate(()=>window.sounds=[])
   await go('yes')
+  await p.waitForFunction(notes=>window.sounds.slice(-notes.length).join()===notes.join(),require('../config/audio.json').effects['scenario-complete'].notes)
   assert((await p.textContent('article')).includes(a.debrief))
   if(a.id==='A3')assert((await p.textContent('article')).includes(a.training.board.extension.debrief))
   const s=await get()
@@ -134,12 +155,24 @@ const bank=require('../examples/example-scenario-pack.json').activities
   }
  }
  console.log('PASS root subpath, every reviewed prompt and debrief, access notices, restrictions, participation, layouts, quiet screens, keyboard boards and read-only review')
+ const narrated=bank[11]
+ await door(narrated)
+ await p.selectOption('[data-cast="3"]',baseline.roster[0].id)
+ await go('randomCast');await go('begin')
+ assert((await p.innerText('.roles')).includes('Alias · 1 · Eli'))
+ await go('page')
+ assert.equal(await p.locator('.character').last().locator('button').count(),0)
+ await go('complete');await go('yes')
+ assert.equal((await get()).records[0].cast[3],baseline.roster[0].id)
+ await go('books');await go('passport',0)
+ assert((await p.getAttribute('canvas','aria-label')).includes('1 acting'))
+ await go('backToBooks');await go('dismiss')
  for(const a of bank.slice(0,20)){
   await door(a)
   await go('interaction','talk-through')
   assert.equal(await p.locator('[data-cast]').count(),a.roles.filter(r=>r.type==='responding-ra').length)
   await go('begin');await go('page')
-  assert.equal(await p.locator('.character').count(),a.roles.length)
+  assert.equal(await p.locator('.character').count(),a.roles.length+a.training.narrated.length)
   const cards=await p.textContent('.cards')
   for(const role of a.roles){
    if(role.characterName)assert(cards.includes(role.characterName))

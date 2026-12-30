@@ -30,13 +30,13 @@ export function decode(hash){
   !Array.isArray(codes)||new Set(codes).size!==codes.length||!earned({codes}).every(Boolean))fail()
  return {name,color,date,ra,actor,puzzle,codes,session:'HOTTT training'}
 }
-export function showQR(s,p){
+export function showQR(s,p,backButton=b('dismiss','Back')){
  if(!s.settings.qr||!s.settings.profiles||!cfg.passports.qrEnabled)return
  const url=new URL('passport.html',location.href)
  url.hash='p='+encode(snapshot(s,p))
  const qr=qrcode(0,'M')
  qr.addData(url.href,'Byte');qr.make()
- modal('Scan for your passport','<div class="qr"><span class="tag"><i class="person" style="--person:'+cfg.people.colors[p.color].hex+'"></i>'+esc(nameOf(s,p))+'</span><a href="'+esc(url.href)+'" target="_blank" rel="noopener" aria-label="Open passport in new tab">'+qr.createSvgTag({cellSize:6,margin:24,scalable:true})+'</a><p>Anyone with this link can see this snapshot. Scan again after earning more badges.</p></div>',b('dismiss','Back'))
+ modal('Scan for your passport','<div class="qr"><span class="tag"><i class="person" style="--person:'+cfg.people.colors[p.color].hex+'"></i>'+esc(nameOf(s,p))+'</span><a href="'+esc(url.href)+'" target="_blank" rel="noopener" aria-label="Open passport in new tab">'+qr.createSvgTag({cellSize:6,margin:24,scalable:true})+'</a><p>Anyone with this link can see this snapshot. Scan again after earning more badges.</p></div>',backButton)
 }
 const images=new Map()
 function image(path){
@@ -47,7 +47,7 @@ function image(path){
  return images.get(path)
 }
 export function description(d){
- return d.name+' · '+d.session+' · '+d.date+' · '+(d.ra+d.actor+d.puzzle)+' assigned turns · '+d.ra+' responding RA · '+d.actor+' acting · '+d.puzzle+' puzzles. '+earned(d).map(x=>x.name).join(', ')
+ return d.name+' · '+d.session+' · '+d.date+' · '+d.ra+' responding RA · '+d.actor+' acting · '+d.puzzle+' puzzles. '+earned(d).map(x=>x.name).join(', ')
 }
 export async function draw(d){
  const {paper,ink,accent,border,title}=cfg.passports
@@ -74,8 +74,8 @@ export async function draw(d){
  text(d.name,662,242,54,ink,868)
  text(d.session+'   /   '+d.date,662,297,33,border,870)
  rect(62,342,1076,94,ink)
- ;[[d.ra+d.actor+d.puzzle,'Assigned turns'],[d.ra,'Responding RA'],[d.actor,'Acting'],[d.puzzle,'Puzzles']].forEach(([n,label],i)=>{
-  text(n,196+269*i,384,40,accent,220,true);text(label,196+269*i,418,24,paper,244,true)
+ ;[[d.ra,'Responding RA'],[d.actor,'Acting'],[d.puzzle,'Puzzles']].forEach(([n,label],i)=>{
+  text(n,242+358*i,384,40,accent,220,true);text(label,242+358*i,418,24,paper,244,true)
  })
  async function stamp(b,x,y,w){
   if(!d.codes.includes(b.code)){
@@ -102,11 +102,11 @@ export function saveFile(blob,filename){
 }
 const filename=d=>'HOTTT-Passport-'+(d.name.replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-+|-+$/g,'')||'Participant')
 const png=canvas=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image export failed.'))))
-export async function showPassport(s,p){
+export async function showPassport(s,p,backButton=b('dismiss','Back')){
  const d=snapshot(s,p)
  const canvas=await draw(d)
  current={canvas,d}
- modal('Passport','<div class="book"></div>',(s.settings.downloads?b('png','Download PNG','gold')+b('pdf','Download PDF'):'')+b('dismiss','Back'))
+ modal('Passport','<div class="book"></div>',(s.settings.downloads?b('png','Download PNG','gold')+b('pdf','Download PDF'):'')+backButton)
  $('.book').append(canvas)
 }
 export async function downloadFile(kind,{canvas,d}=current){

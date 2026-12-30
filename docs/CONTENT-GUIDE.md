@@ -19,7 +19,7 @@ Seeded first-play assignments shuffle each numbered floor once. A1 through A4 st
 
 The editable [training configuration](../config/training.json) supplies the opening, before-play reminders, group questions, floor names and board introduction. Scenario debrief strings already contain the three common questions around one unique question. For fresh defaults and Restore Default the configuration supplies the three common lines around the second paragraph. Keep the example pack synchronized. Imported packs and saved edits retain their own text.
 
-Each reviewed activity includes version 1, mode, workbookPage, prepTopic, allowTimer and allowChecks. Prep topics are excluded from previews. Scenario modes are role-play, guided and discussion. The interaction type selected in the room is independent of the authored mode. Earlier observer and residentEncounter fields are accepted for pack compatibility and stay off the shared screen. Include a sensitive flag, narrated entries with name and cue, offstage labels, optionalRoleIds and reactionTargets. Reference individual actor IDs only. When removing or renaming a role, update these arrays. The editor rejects dangling references. See [check rules](DICE-GUIDE.md). Use the supplied definitions as templates.
+Each reviewed activity includes version 1, mode, workbookPage, prepTopic, allowTimer and allowChecks. Prep topics are excluded from previews. Scenario modes are role-play, guided and discussion. The interaction type selected in the room is independent of the authored mode. Earlier observer and residentEncounter fields are accepted for pack compatibility and stay off the shared screen. Include a sensitive flag, narrated entries with name and cue, offstage labels, optionalRoleIds and reactionTargets. Narrated entries generate their own actor slots. Edit their name and cue here. Reference individual non-narrated actor IDs only for optional roles or reaction targets. When removing or renaming a role, update these arrays. The editor rejects dangling references. See [check rules](DICE-GUIDE.md). Use the supplied definitions as templates.
 
 ## Board definitions
 
@@ -28,7 +28,7 @@ Set mode to board with a group instruction, empty allowChecks and allowTimer fal
 | Kind | Required structure |
 | --- | --- |
 | urgency | Ten cards with id and text, three column labels, two discussion questions and scored false. Every complete arrangement is valid. |
-| timeline | Six named tiles. Retain the solution IDs, three beforeOrdered and two duringUnordered tasks, four zones and QR and Manual branches. Edit attendance wording in byMethod. Keep checkDates false. |
+| timeline | Five cards in `tiles`, each with a unique ID and text. Put their IDs in `solution` in the correct order. Steps 1–5 each accept one card. Select Check for feedback or Complete with the correct sequence. |
 | submission | Five unique task, portal and action rows, three headings and an optional extension. Choosing an option already placed swaps choices. Review unresolved rows explicitly. |
 | leadership | Six fixed roles with one Practice clue each, a hint and a referral prompt. Enter approved local labels only through Local deck during play. Repeated roles change capacities. Deck changes reset this board. |
 

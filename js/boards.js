@@ -27,6 +27,12 @@ export function validateBoard(a){
   need(b.scored===false&&labels(b.columns,3)&&labels(b.discussion,2)&&items(b.cards,10)&&b.cards.every(c=>text(c.text))&&!('solution' in b),'Use ten unscored cards, three columns and two discussion questions.')
   break
  case 'timeline':{
+  if(!('methods' in b)){
+   need(!('zones' in b)&&!('checkDates' in b)&&items(b.tiles,5)&&b.tiles.every(t=>text(t.text)&&!t.byMethod)&&
+    labels(b.solution,5)&&b.solution.every(id=>b.tiles.some(t=>t.id===id)),'Use five timeline cards and order their five IDs in the solution.')
+   break
+  }
+  // Validate older definitions before converting their saved moves.
   const sol=b.solution,m=sol?.byMethod
   need(same(b.methods,['QR','Manual'])&&labels(b.zones,4)&&items(b.tiles,6)&&b.tiles.every(t=>text(t.text))&&b.checkDates===false,'Use QR and Manual, four zones and six tiles.')
   const attendance=b.tiles.find(t=>t.id==='attendance')
@@ -51,6 +57,40 @@ export function validateBoard(a){
   need(same(b.roles,roles)&&items(b.practice,6)&&b.practice.every(x=>text(x.text)&&roles.includes(x.role)&&Object.keys(x).every(k=>['id','text','role'].includes(k)))&&distinct(b.practice.map(x=>x.role))&&text(b.referral),'Use one fictional practice clue per leadership role.')
   break
  }
+}
+// Collapse the old simultaneous hosting and attendance tasks into one step.
+// Map by card ID, including the undo stack. A completed QR path keeps its credit.
+export function upgradeTimeline(a,w){
+ const t=a.training,b=t.board
+ if(w)validateState(a,w,null)
+ const ids=['proposal','logistics','advertise','host','submit']
+ const at=id=>b.tiles.findIndex(tile=>tile.id===id)
+ const tiles=ids.map(id=>({...b.tiles[at(id)]}))
+ if(tiles[3].text==='Host the program.')tiles[3].text='Host the program and record attendance.'
+ if(tiles[4].text==='Submit the names collected by hand.')tiles[4].text='Submit attendance on CampusGroups if a QR code was not used.'
+ if(w){
+  const kept=ids.map(at)
+  w.order=w.order.filter(i=>kept.includes(i)).map(i=>kept.indexOf(i))
+  for(const v of [w,...w.history]){
+   const mapped=kept.map(i=>v.places[i])
+   // In QR mode there was no submission card. Only infer its spot for a solved path.
+   const done=solved(b,v,null)
+   if(done)mapped[4]=4
+   const used=new Set()
+   v.places=mapped.map(pos=>{
+    if(pos===-1||used.has(pos))return -1
+    used.add(pos)
+    return pos
+   })
+   v.method=''
+  }
+ }
+ if(a.summary==='Build an event timeline with QR or manual attendance.')a.summary='Put five steps for a floor program in order.'
+ if(a.description==='You’re hosting a floor program. Rebuild the timeline together and choose how you’ll record attendance. Which tasks happen during the event? Do you need to submit anything afterward?')a.description='You’re hosting a floor program. Put one card in each step, from planning through attendance follow-up.'
+ if(a.debrief==='If you switched from QR check-in to a handwritten list, what would change during and after the event?')a.debrief='How would you record attendance during the event? What would you need to do afterward if you didn’t use a QR code?'
+ if(t.prepTopic==='Fictional event date and attendance method')t.prepTopic='Planning a floor program'
+ t.board={kind:'timeline',tiles,solution:ids,hint:b.hint==='Which jobs take place while residents are at the event?'?'Start with the proposal. What must you confirm before advertising? What follows the event?':b.hint}
+ validateBoard(a)
 }
 export function validateDeck(xs,b){
  need(Array.isArray(xs)&&xs.length>0&&xs.length<=48&&xs.every(c=>text(c?.text)&&c.text.length<=80&&b.roles.includes(c.role)&&Object.keys(c).every(k=>['text','role'].includes(k)))&&distinct(xs.map(c=>c.text.trim())),'Enter 1–48 different display labels (up to 80 characters) and select a role for each.')
@@ -79,17 +119,19 @@ export function makeBoard(a,deck=null){
 export function destinations(b,w,deck){
  if(b.columns&&!b.matches)return b.columns
  if(b.methods)return [...[1,2,3].map(i=>b.zones[0]+' '+i),b.zones[1],b.zones[2]]
+ if(b.tiles)return b.tiles.map((_,i)=>'Step '+(i+1))
  return b.roles||b.columns
 }
 export function capacity(b,w,deck,i){
  if(b.roles)return cards(b,deck).filter(c=>c.role===b.roles[i]).length
- if(b.methods)return i===3?2:1
+ if(b.tiles)return b.methods&&i===3?2:1
  return b.cards.length
 }
 export const unused=(b,w,i)=>b.methods&&b.solution.byMethod[w.method].notNeeded.includes(b.tiles[i].id)
 export function expected(b,w,deck,i){
  if(b.matches)return i
  if(b.roles)return b.roles.indexOf(cards(b,deck)[i].role)
+ if(b.tiles&&!b.methods)return b.solution.indexOf(b.tiles[i].id)
  const {beforeOrdered,duringUnordered}=b.solution,id=b.tiles[i].id
  return unused(b,w,i)?-1:duringUnordered.includes(id)?3:beforeOrdered.includes(id)?beforeOrdered.indexOf(id):4
 }
@@ -100,6 +142,7 @@ export const full=(b,w)=>w.places.every((x,i)=>unused(b,w,i)||x>=0&&(!b.matches|
 export const solved=(b,w,deck)=>full(b,w)&&w.places.every((_,i)=>correct(b,w,deck,i))
 const ready=(b,w,deck)=>w.checked&&(solved(b,w,deck)||!!b.matches&&full(b,w)&&w.reviewed)
 export function canFinish(b,w,deck){
+ if(b.tiles&&!b.methods)return !!w&&solved(b,w,deck)
  return !!w&&ready(b,w,deck)&&w.confirmed&&(!b.matches||['closed','skipped','disabled'].includes(w.extension))
 }
 export function validateState(a,w,deck){
@@ -156,12 +199,6 @@ export function move(s,a,op,i,j){
     if(j>=0&&other!==-1)field[other]=field[i]
     field[i]=j
    }
-   invalidate();break
-  case 'method':
-   need(b.methods?.includes(i),'Choose QR or Manual.')
-   if(i===w.method)return
-   next.method=i
-   next.places=next.places.map((v,k)=>unused(b,next,k)?-1:v)
    invalidate();break
   case 'check':
    need(!b.cards||full(b,w),'Place all ten before discussing.')

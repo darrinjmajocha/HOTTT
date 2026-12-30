@@ -1361,7 +1361,7 @@
         "interactionStyle": ""
       }
     ],
-    "description": "It’s Monday afternoon. Taylor asks you to meet in the lounge. They’ve stopped coming to class regularly. Taylor tells you they’re thinking about suicide. Your facilitator identifies this as an emergency. Talk through the first minute together.",
+    "description": "It’s Monday afternoon. Taylor asks you to meet in the lounge. They’ve stopped coming to class regularly. Taylor tells you they’re thinking about suicide. In this exercise, Taylor needs emergency help now. What would you say to Taylor, and how would the two of you arrange help in the first minute?",
     "materials": "",
     "extra": "",
     "context": "",
@@ -1384,7 +1384,7 @@
       "narrated": [
         {
           "name": "Taylor",
-          "cue": "The facilitator narrates. No one performs a crisis."
+          "cue": "Read Taylor’s part as narration. No one performs a crisis."
         }
       ],
       "reactionTargets": [],

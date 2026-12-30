@@ -21,11 +21,19 @@ module.exports=async function play(p,id,mode='click',extended=false){
    if(i===0&&k==='portal'&&extended){await op('undo');await choose()}
   }
  }else{
-  const dest={A1:[0,2,0,1,0,2,1,1,0,2],A2:[0,1,2,3,3],A4:[0,1,2,3,4,5]}[id]
+  const dest={A1:[0,2,0,1,0,2,1,1,0,2],A2:[0,1,2,3,4],A4:[0,1,2,3,4,5]}[id]
   for(const [i,j] of dest.entries()){
    await place(i,j)
    if(i===0&&extended){await op('undo');await place(i,j)}
   }
+ }
+ assert(await p.locator('[data-i="check|"]').evaluate(el=>!!el.closest('.verify')&&!!el.closest('.board').querySelector('.lanes,.match')&&(el.closest('.board').querySelector('.lanes,.match').compareDocumentPosition(el)&4)!==0))
+ if(id==='A2'){
+  assert.deepEqual(await p.locator('.zone').evaluateAll(xs=>xs.map(x=>x.firstChild.textContent)),['Step 1','Step 2','Step 3','Step 4','Step 5'])
+  assert.equal(await p.locator('[data-i^="method|"]').count(),0)
+  assert((await p.innerText('.lane:last-child')).includes('Submit attendance on CampusGroups if a QR code was not used.'))
+  if(extended){await op('check');assert((await p.innerText('.verify')).includes('All five steps'))}
+  return
  }
  await op('check')
  if(id==='A3'){

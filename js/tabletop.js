@@ -1,7 +1,7 @@
 import {permit,setupTraining,validateConfig} from './training.js'
 // Session-only state lives in roster, records and round. Never attach it to a role definition.
 export const cfg={}
-export const version='0.3.2'
+export const version='0.3.3'
 export const noticeFor=(a,kind)=>kind==='talk-through'&&a.notice==='General role-play'?'General scenario':a.notice
 export const interactionNames={'role-play':'Role-Play','talk-through':'Talk-Through'}
 export const defaultInteraction=a=>a.floor==='A'?'puzzle':'role-play'
@@ -84,6 +84,25 @@ export function migrate(s){
    row.contributors=[]
   }
   delete s.verified
+  s.version='0.3.2'
+ }
+ if(s?.type==='HOTTT-Save'&&s.schema===2&&s.version==='0.3.2'){
+  // Append narration slots without shifting any existing actor or RA indices.
+  function expand(row,key){
+   const a=s.activities.find(x=>x.id===key)
+   if(row.interaction!=='role-play'||!a?.training?.narrated?.length)return
+   const count=a.training.narrated.length
+   if(row.cast.length!==roles(a).length-count)return
+   for(let i=0;i<count;i++){
+    row.cast.push('')
+    if(row===s.round){row.styles.push('');row.reactions.push('');row.pinned.push(false)}
+   }
+  }
+  if(s.round)expand(s.round,s.active)
+  for(const row of s.casts)expand(row,row.id)
+  for(const row of s.records)expand(row,row.activity)
+  s.tunnelVisited=s.floor==='A'||s.activities.some(a=>a.floor==='A'&&
+   (s.completed.includes(a.id)||s.boards[a.id]||s.casts.some(row=>row.id===a.id)))
   s.version=version
  }
  return s
@@ -109,7 +128,13 @@ export function roles(a,interaction){
   // Older custom scenarios can contain only actor labels.
   return leads.length?leads:[{id:'ra1',type:'responding-ra',name:'Responding RA',motivations:[]}]
  }
- return slots.sort((a,b)=>Number(category(b)==='ra')-Number(category(a)==='ra'))
+ slots.sort((a,b)=>Number(category(b)==='ra')-Number(category(a)==='ra'))
+ // Narrators read the supplied cue. An empty slot represents the RC.
+ for(const [i,x] of (a.training?.narrated||[]).entries()){
+  slots.push({id:'narrator'+(i+1),name:'Actor',type:'actor',narrated:true,quantity:1,
+   characterName:x.name,motivations:[x.cue],styleMode:'open-ended',interactionStyle:''})
+ }
+ return slots
 }
 export function validateFields(a){
  valid(optText(a.notice)&&optText(a.context)&&(a.useParticipantNames===undefined||typeof a.useParticipantNames==='boolean')&&(!a.badgeId||id(a.badgeId)&&badge(a.badgeId)?.activityId),'Check notice, name mode or badge ID.')
@@ -185,6 +210,7 @@ export function assignRandom(s,a,cast,round=s.round){
  return roles(a,round?.interaction).map((r,i)=>{
   if(a.training?.optionalRoleIds?.includes(r.id)&&!round?.optional)return ''
   if(cast[i])return cast[i]
+  if(r.narrated)return ''
   let options=s.roster.filter(p=>p.active&&!used.has(p.id))
   if(s.settings.prioritize){
    const n=p=>counts(s,p)[category(r)],min=Math.min(...options.map(n))

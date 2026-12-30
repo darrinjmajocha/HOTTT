@@ -73,20 +73,19 @@ export function assignment(s,fix=false){
  const preview=(a.notice?'<p class="notice">Content notice · '+esc(noticeFor(a,kind))+'</p>':'')+(visible?'<h2>'+esc(a.title)+'</h2>':'')+(s.settings.visibility==='Title and Summary'?'<p>'+esc(a.summary)+'</p>':'')
  const mode=puzzle?'':fix?'<p>'+interactionNames[kind]+'</p>':formatChoice(kind)
  const option=!fix&&optional.length?'<label><input type="checkbox" data-prep="optional" '+(s.round.optional?'checked':'')+'> Include optional resident</label>':''
- const narration=(t?.narrated||[]).map(x=>'<div class="member"><b>RC narration'+(visible?' · '+esc(x.name):'')+'</b></div>').join('')
- const labels=list.map(r=>visible?r.name:r.type==='responding-ra'?'Responding RA':'Actor')
+ const labels=list.map(r=>visible?r.narrated?'Actor · '+r.characterName:r.name:r.type==='responding-ra'?'Responding RA':'Actor')
  const choices=puzzle?
   '<div class="choiceGrid">'+people.map(p=>'<label><input type="checkbox" data-puzzle="'+esc(p.id)+'" '+(cast.includes(p.id)?'checked':'')+'>'+personTag(s,p)+'</label>').join('')+'</div>':
   list.map((r,i)=>{
    if(!fix&&optional.includes(r.id)&&!s.round.optional)return ''
    const base=labels[i],number=labels.filter(x=>x===base).length>1?' '+labels.slice(0,i+1).filter(x=>x===base).length:''
    const text=esc(base+number+(optional.includes(r.id)?' (optional)':''))
-   if(!people.length)return '<div class="member"><b>'+text+'</b></div>'
+   if(!people.length)return '<div class="member"><b>'+text+'</b>'+(r.narrated?'<span>RC Narrator</span>':'')+'</div>'
    return '<label class="member"><b>'+text+'</b>'+personIcon(person(s,cast[i]))+
-    '<select data-cast="'+i+'" aria-label="'+text+'"><option value="">Select participant</option>'+people.map(p=>'<option value="'+esc(p.id)+'" '+(cast[i]===p.id?'selected':cast.includes(p.id)?'disabled':'')+'>'+esc(nameOf(s,p))+(p.active?'':' (inactive)')+'</option>').join('')+'</select></label>'
+    '<select data-cast="'+i+'" aria-label="'+text+'"><option value="">'+(r.narrated?'RC Narrator':'Select participant')+'</option>'+people.map(p=>'<option value="'+esc(p.id)+'" '+(cast[i]===p.id?'selected':cast.includes(p.id)?'disabled':'')+'>'+esc(nameOf(s,p))+(p.active?'':' (inactive)')+'</option>').join('')+'</select></label>'
   }).join('')
  const guidance=puzzle?'Whole room · Propose, check and operate in turns.':'Pass, observe, pause or step out at any time.'
- return panel(title,preview+mode+(fix?'':'<p>'+guidance+'</p>'+option)+choices+(fix?'':narration)+
+ return panel(title,preview+mode+(fix?'':'<p>'+guidance+'</p>'+option)+choices+
  (people.length?'<nav>'+(puzzle?b('everyone','Select all active'):s.settings.randomRoles?b('randomCast',talk?'Randomly fill RA slots':'Randomly fill open roles'):'')+b('clearCast','Clear assignments')+'</nav>':'')+
  (!fix&&t?.board?.extension?'<label><input data-prep="reportRepo" type="checkbox" '+(s.reportRepo?'checked':'')+'> Offer optional extra round</label>':'')+
  '<nav>'+back+(fix?b('saveCast','Save corrections','gold'):b('begin',puzzle?'Begin Puzzle':talk?'Begin Talk-Through':'Begin Scenario','gold'))+'</nav>',
@@ -190,10 +189,17 @@ export async function action(id,i,{s,page,save,render,navigate,ask,back,resume,i
   if(!p.active&&s.screen==='assignment')s.round.cast=s.floor==='A'?s.round.cast.filter(x=>x!==p.id):s.round.cast.map(x=>x===p.id?'':x)
   refresh();return
  case 'history':return participation(s,p,i)
- case 'skip':case 'startRoster':
-  if(id==='startRoster'&&$('main #nickname')?.value.trim())await action('join',0,{s,page,save,render})
-  if(id==='startRoster'&&!active(s).length)return info('Add a participant or choose Play without roster.')
-  s.settings.profiles=id!=='skip';s.rosterReady=true;save();return resume()
+ case 'skip':{
+  const skip=()=>{s.settings.profiles=false;s.rosterReady=true;save();return resume()}
+  if(s.roster.length||$('#nickname')?.value.trim()){
+   return ask('Play without roster?','You entered a name. Added participants will stay in this file, but role assignments will be off. Cancel to continue with the roster.',skip,'Play without roster')
+  }
+  return skip()
+ }
+ case 'startRoster':
+  if($('main #nickname')?.value.trim())await action('join',0,{s,page,save,render})
+  if(!active(s).length)return info('Add a participant or choose Play without roster.')
+  s.settings.profiles=true;s.rosterReady=true;save();return resume()
  case 'fix':{
   const a=s.activities[i]
   correction={a,...newRound(a,recordFor(s,a))}
@@ -208,8 +214,15 @@ export async function action(id,i,{s,page,save,render,navigate,ask,back,resume,i
   target.cast=id==='everyone'?active(s).map(p=>p.id):id==='randomCast'?assignRandom(s,a,target.cast,target):a.floor==='A'?[]:roles(a,target.interaction).map(()=>'')
   return refresh()
  }
- case 'passport':return showPassport(s,p)
- case 'qr':return showQR(s,p)
+ case 'passport':case 'qr':{
+  const fromBooks=page==='activity'||page==='debrief'
+  const backButton=b(fromBooks?'backToBooks':'dismiss','Back','',i)
+  return id==='passport'?showPassport(s,p,backButton):showQR(s,p,backButton)
+ }
+ case 'backToBooks':
+  books(s)
+  $('dialog [data-go="passport"][data-i="'+i+'"]')?.focus()
+  return
  case 'png':case 'pdf':return downloadFile(id)
  case 'allPass':return downloadAll(s)
  case 'report':return csv(s)

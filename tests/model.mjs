@@ -33,6 +33,10 @@ for(const [i,count] of [1,1,2,2,2].entries()){
  for(let n=0;n<count;n++){
   finish(s,String(i+1),n)
   const event=i===4?'milestone':String(i+2)
+  if(s.completed.length===3){
+   assert.deepEqual(s.pending,['tunnel'])
+   s.seen.push(s.pending.shift())
+  }else assert(!s.pending.includes('tunnel'))
   assert.equal(s.pending.includes(event),n===count-1)
   if(n===count-1)s.seen.push(s.pending.shift())
  }
@@ -43,8 +47,18 @@ assert.equal(m.stats(s).n,20);assert.deepEqual(s.pending,[])
 for(let i=0;i<4;i++)finish(s,'A',i)
 assert.deepEqual(s.pending,['full']);assert.equal(m.stats(s).percent,100)
 s.seen.push(s.pending.shift());m.evaluate(s);assert.deepEqual(s.pending,[])
+const visited=start()
+visited.tunnelVisited=true
+for(let i=0;i<3;i++)finish(visited,'1',i)
+assert(!visited.pending.includes('tunnel'))
+m.replaceContent(visited,visited.activities,true)
+assert(!visited.tunnelVisited)
+for(let i=0;i<3;i++)finish(visited,'1',i)
+assert(visited.pending.includes('tunnel'))
+assert.deepEqual(m.validateSave(m.copy(visited)).pending,visited.pending)
 const reverse=start()
 for(const f of ['A','1','2','3','4','5'])for(let i=0;i<4;i++)finish(reverse,f,i)
+assert(reverse.tunnelVisited&&!reverse.pending.includes('tunnel'))
 assert.equal(reverse.pending.at(-1),'full');assert(!reverse.pending.includes('milestone'))
 const custom=start()
 custom.settings.requirements[0]=4

@@ -61,6 +61,25 @@ assert.equal(items[7].roles[1].name,'Co-RA')
 assert.equal(items[11].training.narrated[0].name,'Eli')
 assert.equal(items[12].roles.length,6)
 assert(items.slice(16,20).every(a=>a.roles.length===2&&a.roles.every(x=>x.type==='responding-ra')&&a.training.narrated.length===1))
+const narration=fresh()
+narration.roster=[{id:'p1',name:'Person',active:true,color:0,badges:[],activityBadges:[]}]
+const story=enter(narration,'S12')
+r.sanitizeRoll(narration,story)
+assert(t.roles(story).at(-1).narrated)
+assert(!r.permit(narration,story,'reaction',3))
+assert.equal(narration.round.cast[3],'')
+assert(m.complete(narration))
+assert.equal(t.counts(narration,narration.roster[0]).actor,0)
+assert.equal(r.resetScenario(narration,story),false)
+const older=m.copy(narration)
+older.version='0.3.2'
+delete older.tunnelVisited
+older.records[0].cast.pop()
+for(const k of ['cast','styles','reactions','pinned'])older.round[k].pop()
+assert.deepEqual(restore(older),narration)
+t.record(narration,story,['','','','p1'])
+assert.equal(t.counts(narration,narration.roster[0]).actor,1)
+assert.deepEqual(restore(narration).records[0].cast,['','','','p1'])
 const stable=fresh().rooms
 for(const f of m.floors)assert.deepEqual(stable[f],items.filter(a=>a.floor===f).map(a=>a.id))
 const seeds=Array.from({length:30},(_,i)=>fresh(i,true))
@@ -111,21 +130,19 @@ for(const col of [0,2]){
  assert.throws(()=>g.move('undo'));assert(!g.finish())
  assert.deepEqual(restore(g.s).boards,g.s.boards)
 }
-for(const method of ['Manual','QR']){
+for(const checkFirst of [true,false]){
  const g=game('A2')
- g.move('method',method)
+ assert.deepEqual(b.destinations(g.a.training.board),['Step 1','Step 2','Step 3','Step 4','Step 5'])
+ assert.throws(()=>g.move('method','QR'))
  for(const [i,j] of [1,0,2,3].entries())g.move('place',i,j)
- g.move('check');assert.throws(()=>g.move('confirm'))
- g.move('place',4,3);g.move('check');assert(!g.finish())
+ g.move('check');assert.throws(()=>g.move('confirm'));assert(!g.finish())
+ g.move('place',4,4);g.move('check');assert(!g.finish())
+ g.move('retry');assert.deepEqual(g.state().places,[-1,-1,2,3,4]);g.move('undo')
  g.move('place',0,0)
- if(method==='Manual'){g.move('check');assert.throws(()=>g.move('confirm'));g.move('place',5,4)}
- g.move('check');g.move('confirm')
- g.move('method',method==='QR'?'Manual':'QR')
- assert(!g.finish());assert.equal(g.state().places[5],-1)
+ assert.deepEqual(g.state().places,[0,1,2,3,4])
+ if(checkFirst)g.move('check')
+ assert(g.finish());assert(!g.finish())
  assert.deepEqual(restore(g.s).boards,g.s.boards)
- g.move('method',method)
- if(method==='Manual')g.move('place',5,4)
- g.move('check');g.move('confirm');assert(g.finish())
 }
 for(const status of ['off','skip','early','all','review']){
  const g=game('A3'),e=g.a.training.board.extension

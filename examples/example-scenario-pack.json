@@ -1364,7 +1364,7 @@
           "interactionStyle": ""
         }
       ],
-      "description": "It’s Monday afternoon. Taylor asks you to meet in the lounge. They’ve stopped coming to class regularly. Taylor tells you they’re thinking about suicide. Your facilitator identifies this as an emergency. Talk through the first minute together.",
+      "description": "It’s Monday afternoon. Taylor asks you to meet in the lounge. They’ve stopped coming to class regularly. Taylor tells you they’re thinking about suicide. In this exercise, Taylor needs emergency help now. What would you say to Taylor, and how would the two of you arrange help in the first minute?",
       "materials": "",
       "extra": "",
       "context": "",
@@ -1387,7 +1387,7 @@
         "narrated": [
           {
             "name": "Taylor",
-            "cue": "The facilitator narrates. No one performs a crisis."
+            "cue": "Read Taylor’s part as narration. No one performs a crisis."
           }
         ],
         "reactionTargets": [],
@@ -1547,16 +1547,16 @@
       "floor": "A",
       "order": 2,
       "title": "Program Precipice",
-      "summary": "Build an event timeline with QR or manual attendance.",
+      "summary": "Put five steps for a floor program in order.",
       "roles": [],
-      "description": "You’re hosting a floor program. Rebuild the timeline together and choose how you’ll record attendance. Which tasks happen during the event? Do you need to submit anything afterward?",
+      "description": "You’re hosting a floor program. Put one card in each step, from planning through attendance follow-up.",
       "materials": "",
       "extra": "",
       "context": "",
       "notice": "",
       "useParticipantNames": false,
       "debriefTitle": "Things to Consider",
-      "debrief": "If you switched from QR check-in to a handwritten list, what would change during and after the event?",
+      "debrief": "How would you record attendance during the event? What would you need to do afterward if you didn’t use a QR code?",
       "enabled": true,
       "badgeId": "activity-22",
       "training": {
@@ -1568,16 +1568,6 @@
         "group": "Whole room • planning, event and follow-up teams",
         "board": {
           "kind": "timeline",
-          "methods": [
-            "QR",
-            "Manual"
-          ],
-          "zones": [
-            "Before",
-            "During",
-            "After",
-            "Not needed"
-          ],
           "tiles": [
             {
               "id": "proposal",
@@ -1593,50 +1583,23 @@
             },
             {
               "id": "host",
-              "text": "Host the program."
-            },
-            {
-              "id": "attendance",
-              "text": "Record attendance.",
-              "byMethod": {
-                "QR": "Residents scan the QR code. Attendance is recorded automatically.",
-                "Manual": "RAs write down residents’ names while hosting."
-              }
+              "text": "Host the program and record attendance."
             },
             {
               "id": "submit",
-              "text": "Submit the names collected by hand."
+              "text": "Submit attendance on CampusGroups if a QR code was not used."
             }
           ],
-          "solution": {
-            "beforeOrdered": [
-              "proposal",
-              "logistics",
-              "advertise"
-            ],
-            "duringUnordered": [
-              "host",
-              "attendance"
-            ],
-            "byMethod": {
-              "QR": {
-                "after": [],
-                "notNeeded": [
-                  "submit"
-                ]
-              },
-              "Manual": {
-                "after": [
-                  "submit"
-                ],
-                "notNeeded": []
-              }
-            }
-          },
-          "hint": "Which jobs take place while residents are at the event?",
-          "checkDates": false
+          "solution": [
+            "proposal",
+            "logistics",
+            "advertise",
+            "host",
+            "submit"
+          ],
+          "hint": "Start with the proposal. What must you confirm before advertising? What follows the event?"
         },
-        "prepTopic": "Fictional event date and attendance method"
+        "prepTopic": "Planning a floor program"
       }
     },
     {
